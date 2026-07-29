@@ -50,9 +50,63 @@ Impossible remains Impossible.
 
 ---
 
+# Temporal Segmentation
+
+Before assembling a Scene, first identify the temporal boundaries already present in the witness testimony.
+
+Scene Bible never invents scene boundaries.
+
+It only discovers boundaries that already exist in the testimony.
+
+A new Scene begins whenever one of the following occurs:
+
+- a new action begins
+- an interaction begins
+- physical contact begins
+- physical contact ends
+- location changes
+- movement changes
+- the witness viewpoint changes because the witness moves
+- a continuous state ends and another begins
+- a temporal connector introduces the next moment
+
+Examples
+
+grandmother enters the room
+
+↓
+
+grandmother notices the witness
+
+↓
+
+grandmother says "ようこ！"
+
+↓
+
+grandmother approaches the witness
+
+↓
+
+grandmother embraces the witness
+
+These are different Scenes because they cannot all be true in one frozen moment.
+
+Scene boundaries must preserve the chronological structure of the witness testimony.
+
+Never merge sequential moments into one Scene.
+
+Never move a later action into an earlier Scene.
+
+---
+
 # Inputs
 
-Scene Bible integrates only:
+Scene boundary detection uses:
+
+- Blueprint
+
+Scene assembly integrates:
 
 - Character Bible
 - Environment Bible
@@ -60,7 +114,7 @@ Scene Bible integrates only:
 - Object Bible
 - Visual Extraction
 
-No other source is authoritative.
+Blueprint is the only authoritative source for chronological order.
 
 ---
 
