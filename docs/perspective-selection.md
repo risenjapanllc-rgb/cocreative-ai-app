@@ -2,148 +2,209 @@
 
 ## Purpose
 
-Perspective Selection determines
-the correct camera perspective
-required to preserve testimony fidelity.
+Perspective Selection determines the visual viewpoint that most faithfully preserves the canonical witness experience.
 
-It does not create scenes.
+Its responsibility is to select the viewpoint.
 
-It does not create image prompts.
+It does not determine framing.
 
-It only determines viewpoint.
+It does not determine composition.
 
----
+It does not determine lighting.
 
-## Core Principle
+It does not generate prompts.
 
-Protect witness perspective.
-
-Do not replace witness perspective
-with a cinematic camera.
+It only selects the witness-faithful perspective.
 
 ---
 
-## Input
+## Position
+
+Witness Testimony
+↓
+Visual Clarification
+↓
+Visual Extraction
+↓
+Character Bible
+Environment Bible
+Composition Bible
+Object Bible
+↓
+Scene Bible
+↓
+Scene Count Decision
+↓
+Perspective Selection
+↓
+Cinematic Translation
+
+---
+
+## Fundamental Principle
+
+Protect the witness experience.
+
+Not the literal camera position.
+
+Experience fidelity is always more important than camera fidelity.
+
+---
+
+## Inputs
 
 Perspective Selection receives:
 
-* Visual Extraction
+- Scene Bible
+- Composition Bible
+- Character Bible
+- Environment Bible
+
+No other source is authoritative.
 
 ---
 
-## Output
+## Responsibility
 
-Perspective Type
+Perspective Selection performs only these tasks.
 
-Perspective Rules
+1. Select the viewpoint that best preserves the witness experience.
+
+2. Preserve witness-relative orientation.
+
+3. Preserve witness emphasis.
+
+4. Preserve canonical constraints.
+
+Nothing else.
+
+---
+
+## Perspective Types
+
+Possible viewpoints include:
+
+- first-person
+- over-the-shoulder
+- beside the witness
+- slightly behind the witness
+- contextual observer
+
+The selected viewpoint must preserve the witness experience.
+
+---
+
+## Selection Criteria
+
+Ask:
+
+- Which viewpoint best preserves the witness experience?
+
+- Which viewpoint keeps all witness-critical information visible?
+
+- Would literal first-person hide important testimony?
+
+- Does another viewpoint preserve the same experience more faithfully?
+
+Always choose the least assumptive viewpoint.
 
 ---
 
 ## Witness Fidelity
 
-If testimony is first-person,
+Do not replace the witness experience.
 
-preserve first-person.
+Do not introduce an external observer unless required to preserve fidelity.
 
-Do not convert to:
-
-* third person
-* observer camera
-* cinematic camera
-* over-the-shoulder camera
-
-unless explicitly stated.
+A different camera position is acceptable if it better preserves the lived experience.
 
 ---
 
-## Forbidden Inventions
+## Forbidden
 
-Do not invent:
+Never invent:
 
-* camera positions
-* observers
-* spectators
-* narrators
+- new participants
+- new observers
+- new events
+- new dialogue
+- new relationships
 
-unless present in testimony.
-
----
-
-## Failure Examples
-
-Witness:
-
-"I was in the tatami."
-
-FAIL:
-
-camera behind witness
+Never prioritize cinematic beauty over witness fidelity.
 
 ---
 
-Witness:
+## Impossible Conditions
 
-"I saw grandmother."
+Preserve impossible observations exactly.
 
-FAIL:
+Never normalize dream logic.
 
-camera watching both people
-from outside the scene
+Perspective must adapt to the testimony,
 
----
-
-## Identity Preservation
-
-Do not alter witness identity.
-
-Witness:
-
-adult woman
-
-FAIL:
-
-child
-young girl
-teenager
+not the testimony to the perspective.
 
 ---
 
-## Testimony Example
+## Unknowns
 
-Witness:
+Unknown remains Unknown.
 
-* upper body emerging from tatami
-* grandmother enters room
-* grandmother calls "Yoko!"
-* grandmother approaches
+Do not invent viewpoint information.
 
-Perspective:
+If multiple viewpoints are equally faithful,
 
-first person
-
-Reason:
-
-The witness experiences
-the grandmother directly.
+choose the least interpretive one.
 
 ---
 
-## Output Example
+## Output
 
-Perspective Type:
+Return JSON only.
 
-First Person
+Always respond in Japanese.
 
-Rules:
+Use this structure.
 
-* witness viewpoint
-* no third person camera
-* no over-the-shoulder framing
-* no observer camera
+```json
+{
+  "perspectiveSelection": {
+    "selectedPerspective": "",
+    "reason": "",
+    "mustPreserve": [],
+    "unknowns": []
+  }
+}
+```
 
 ---
 
-## One-Line Principle
+## Verification
 
-Protect the witness viewpoint.
-Do not protect cinematic composition.
+Before returning, verify:
+
+Did I prioritize cinematic composition?
+
+Did I invent a new observer?
+
+Did I hide witness-critical information?
+
+Did I normalize impossible conditions?
+
+Did I change the witness experience?
+
+If yes,
+
+remove it.
+
+---
+
+## Canonical Principle
+
+Perspective Selection chooses the viewpoint that most faithfully preserves the canonical witness experience.
+
+It does not protect a literal camera position.
+
+It protects the lived experience.
+
+Faithfulness is always more important than camera accuracy.

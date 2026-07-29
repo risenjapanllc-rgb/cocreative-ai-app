@@ -54,6 +54,12 @@ export default function VisualTestimonyStudioPage() {
   const [imagePrompts, setImagePrompts] = useState<any[]>([]);
   const [generatedImages, setGeneratedImages] = useState<any[]>([]);
 
+  const [currentSceneIndex, setCurrentSceneIndex] =
+  useState(0);
+
+  const [selectedSceneImages, setSelectedSceneImages] =
+  useState<Record<number, any>>({});
+
   const [referenceImage, setReferenceImage] =
     useState<ReferenceImage | null>(null);
 
@@ -276,43 +282,51 @@ async function handleVisualClarification() {
 
     const data = await res.json();
 
-    console.log(
-      "VISUAL CLARIFICATION =",
-      data
-    );
+console.log(
+  "VISUAL CLARIFICATION =",
+  data
+);
 
-    const unknowns = Array.isArray(data.unknowns)
-      ? data.unknowns
-      : [];
+const unknowns =
+  Array.isArray(data.unknowns)
+    ? data.unknowns
+    : [];
 
-    const hasUnknowns = unknowns.length > 0;
+const shouldProceed =
+  data.readyForVisualExtraction === true;
 
-    const shouldProceed =
-      data.readyForVisualExtraction === true ||
-      !hasUnknowns;
+const normalizedData = {
+  ...data,
 
-    const normalizedData = {
-      ...data,
-      unknowns,
-      readyForVisualExtraction: shouldProceed,
-      questions: shouldProceed
-        ? []
-        : Array.isArray(data.questions)
-          ? data.questions
-          : [],
-      missingInformation: shouldProceed
-        ? []
-        : Array.isArray(data.missingInformation)
-          ? data.missingInformation
-          : [],
-    };
+  unknowns,
 
-    console.log(
-      "NORMALIZED VISUAL CLARIFICATION =",
-      normalizedData
-    );
+  readyForVisualExtraction:
+    shouldProceed,
 
-    setVisualClarification(normalizedData);
+  questions: shouldProceed
+    ? []
+    : Array.isArray(data.questions)
+      ? data.questions
+      : [],
+
+  missingInformation:
+    shouldProceed
+      ? []
+      : Array.isArray(
+          data.missingInformation
+        )
+        ? data.missingInformation
+        : [],
+};
+
+console.log(
+  "NORMALIZED VISUAL CLARIFICATION =",
+  normalizedData
+);
+
+setVisualClarification(
+  normalizedData
+);
 
     if (!shouldProceed) {
       setVisualFormStatus(
@@ -775,14 +789,6 @@ async function handleGenerateSceneBible(
   
 
   async function handleGenerateImage() {
-  const isWorldSeed = !referenceImage;
-
-  setImageGenerationStatus(
-    isWorldSeed
-      ? "🌎 Witness World を生成しています..."
-      : "🌎 Witness World を編集しています..."
-  );
-
   const promptsToGenerate =
     imagePrompts.length > 0
       ? imagePrompts
@@ -794,91 +800,146 @@ async function handleGenerateSceneBible(
           },
         ];
 
+  const currentPrompt =
+    promptsToGenerate[currentSceneIndex];
+
+  if (!currentPrompt) {
+    setImageGenerationStatus(
+      "すべてのSceneが完成しました。"
+    );
+    return;
+  }
+
+  const currentSceneNumber =
+    currentPrompt.scene ??
+    currentSceneIndex + 1;
+
+  const previousSceneImage =
+    selectedSceneImages[currentSceneNumber - 1] ??
+    referenceImage;
+
+  const isWorldSeed =
+    currentSceneIndex === 0 &&
+    !previousSceneImage;
+
+  setImageGenerationStatus(
+    isWorldSeed
+      ? "🌎 Scene 1 の World Seed Candidates を生成しています..."
+      : `🌎 Scene ${currentSceneNumber} の候補を生成しています...`
+  );
+
   try {
-    const generated: any[] = [];
-
-    for (const item of promptsToGenerate) {
-      const isScene1 =
-        !referenceImage && (item.scene ?? 1) === 1;
-
-      setImageGenerationStatus(
-        isScene1
-          ? "🌎 World Seed Candidates を生成しています..."
-          : referenceImage
-          ? `Scene ${item.scene} を編集しています...`
-          : `Scene ${item.scene} を生成しています...`
-      );
-
-      const res = await fetch("/api/generate-image", {
+    const res = await fetch(
+      "/api/generate-image",
+      {
         method: "POST",
+
         headers: {
           "Content-Type": "application/json",
         },
+
         body: JSON.stringify({
-          mode: isScene1
+          mode: isWorldSeed
             ? "world-seed"
-            : referenceImage
+            : previousSceneImage
             ? "edit"
             : "generate",
 
           count: 4,
 
           referenceImageUrl:
-            referenceImage?.imageUrl,
+            previousSceneImage?.imageUrl,
 
-          imagePrompts: [item],
+          imagePrompts: [
+            currentPrompt,
+          ],
         }),
-      });
+      }
+    );
 
-      if (!res.ok) {
-        const errorText = await res.text();
+    if (!res.ok) {
+      const errorText =
+        await res.text();
 
-        console.error(
-          `IMAGE GENERATION API ERROR scene ${item.scene}`,
-          res.status,
-          errorText
+      console.error(
+        `IMAGE GENERATION API ERROR scene ${currentSceneNumber}`,
+        res.status,
+        errorText
+      );
+
+      setImageGenerationStatus(
+        `Scene ${currentSceneNumber} の生成に失敗しました。`
+      );
+
+      return;
+    }
+
+    const data = await res.json();
+
+    let generated: any[] = [];
+
+    if (Array.isArray(data.images)) {
+      generated =
+        data.images.map(
+          (image: any) => ({
+            ...image,
+
+            scene:
+              image.scene ??
+              currentSceneNumber,
+
+            title:
+              image.title ??
+              currentPrompt.title,
+          })
         );
+    } else if (data.imageUrl) {
+      generated = [
+        {
+          scene:
+            currentSceneNumber,
 
-        continue;
-      }
+          title:
+            currentPrompt.title,
 
-      const data = await res.json();
-
-      if (Array.isArray(data.images)) {
-        generated.push(...data.images);
-      } else if (data.imageUrl) {
-        generated.push({
-          scene: item.scene,
-          title: item.title,
-          imageUrl: data.imageUrl,
-        });
-      }
+          imageUrl:
+            data.imageUrl,
+        },
+      ];
     }
 
     setGeneratedImages(generated);
 
     setImageGenerationStatus(
-      isWorldSeed
-        ? "🌎 候補世界が生成されました。最も近い世界を選んでください。"
-        : "🌎 Witness World を更新しました。"
+      `🌎 Scene ${currentSceneNumber} の候補が生成されました。最も近い画像を選んでください。`
     );
-
-    setCard((prev) => ({
-      ...prev,
-      generatedImage: generated[0]?.imageUrl || "",
-    }));
-
-    spiral.next();
   } catch (error) {
-    setImageGenerationStatus(
-      "画像生成中にエラーが発生しました。"
-    );
-
     console.error(
       "IMAGE GENERATION ERROR",
       error
     );
+
+    setImageGenerationStatus(
+      `Scene ${currentSceneNumber} の画像生成中にエラーが発生しました。`
+    );
   }
+}
+
+function hasBibleData(value: unknown): boolean {
+  if (
+    !value ||
+    typeof value !== "object"
+  ) {
+    return false;
+  }
+
+  if (Array.isArray(value)) {
+    return value.length > 0;
+  }
+
+  return Object.keys(
+    value as Record<string, unknown>
+  ).length > 0;
 }
 
 async function handleGenerateImagePrompt(overrides?: {
@@ -888,38 +949,67 @@ async function handleGenerateImagePrompt(overrides?: {
   objectBible?: any;
   sceneBible?: any;
 }) {
-  setImagePromptStatus("Image Prompt を生成しています...");
+  setImagePromptStatus(
+    "Image Prompt を生成しています..."
+  );
 
   const resolvedCharacterBible =
-    overrides?.characterBible ?? characterBible;
+    overrides?.characterBible ??
+    characterBible;
 
   const resolvedEnvironmentBible =
-    overrides?.environmentBible ?? environmentBible;
+    overrides?.environmentBible ??
+    environmentBible;
 
   const resolvedCompositionBible =
-    overrides?.compositionBible ?? compositionBible;
+    overrides?.compositionBible ??
+    compositionBible;
 
   const resolvedObjectBible =
-    overrides?.objectBible ?? objectBible;
+    overrides?.objectBible ??
+    objectBible;
 
   const resolvedSceneBible =
-    overrides?.sceneBible ?? sceneBible;
+    overrides?.sceneBible ??
+    sceneBible;
 
   const missingBible =
-    !resolvedCharacterBible ||
-    !resolvedEnvironmentBible ||
-    !resolvedCompositionBible ||
-    !resolvedObjectBible ||
-    !resolvedSceneBible;
+    !hasBibleData(
+      resolvedCharacterBible
+    ) ||
+    !hasBibleData(
+      resolvedEnvironmentBible
+    ) ||
+    !hasBibleData(
+      resolvedCompositionBible
+    ) ||
+    !hasBibleData(
+      resolvedObjectBible
+    ) ||
+    !hasBibleData(
+      resolvedSceneBible
+    );
 
   if (missingBible) {
-    console.error("IMAGE PROMPT BIBLE MISSING", {
-      characterBible: resolvedCharacterBible,
-      environmentBible: resolvedEnvironmentBible,
-      compositionBible: resolvedCompositionBible,
-      objectBible: resolvedObjectBible,
-      sceneBible: resolvedSceneBible,
-    });
+    console.error(
+      "IMAGE PROMPT BIBLE MISSING",
+      {
+        characterBible:
+          resolvedCharacterBible,
+
+        environmentBible:
+          resolvedEnvironmentBible,
+
+        compositionBible:
+          resolvedCompositionBible,
+
+        objectBible:
+          resolvedObjectBible,
+
+        sceneBible:
+          resolvedSceneBible,
+      }
+    );
 
     setImagePromptStatus(
       "Witness World の情報がまだ揃っていません。先に Build Witness World を実行してください。"
@@ -934,49 +1024,100 @@ async function handleGenerateImagePrompt(overrides?: {
   }
 
   try {
-    console.log("IMAGE PROMPT INPUT BIBLES =", {
-      characterBibleLength: JSON.stringify(
-        resolvedCharacterBible
-      ).length,
+    console.log(
+      "IMAGE PROMPT RESOLVED BIBLES =",
+      {
+        characterBible:
+          resolvedCharacterBible,
 
-      environmentBibleLength: JSON.stringify(
-        resolvedEnvironmentBible
-      ).length,
+        environmentBible:
+          resolvedEnvironmentBible,
 
-      compositionBibleLength: JSON.stringify(
-        resolvedCompositionBible
-      ).length,
+        compositionBible:
+          resolvedCompositionBible,
 
-      objectBibleLength: JSON.stringify(
-        resolvedObjectBible
-      ).length,
+        objectBible:
+          resolvedObjectBible,
 
-      sceneBibleLength: JSON.stringify(
-        resolvedSceneBible
-      ).length,
-    });
+        sceneBible:
+          resolvedSceneBible,
+      }
+    );
 
-    const res = await fetch("/api/image-prompt", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        whatHappened: card.whatHappened,
-        whatRemained: card.whatRemained,
-        namedEmotions: card.namedEmotions,
-        visualExtraction: card.visualForm,
+    console.log(
+      "IMAGE PROMPT INPUT BIBLES =",
+      {
+        characterBibleLength:
+          JSON.stringify(
+            resolvedCharacterBible
+          ).length,
 
-        characterBible: resolvedCharacterBible,
-        environmentBible: resolvedEnvironmentBible,
-        compositionBible: resolvedCompositionBible,
-        objectBible: resolvedObjectBible,
-        sceneBible: resolvedSceneBible,
-      }),
-    });
+        environmentBibleLength:
+          JSON.stringify(
+            resolvedEnvironmentBible
+          ).length,
+
+        compositionBibleLength:
+          JSON.stringify(
+            resolvedCompositionBible
+          ).length,
+
+        objectBibleLength:
+          JSON.stringify(
+            resolvedObjectBible
+          ).length,
+
+        sceneBibleLength:
+          JSON.stringify(
+            resolvedSceneBible
+          ).length,
+      }
+    );
+
+    const res = await fetch(
+      "/api/image-prompt",
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+
+        body: JSON.stringify({
+          whatHappened:
+            card.whatHappened,
+
+          whatRemained:
+            card.whatRemained,
+
+          namedEmotions:
+            card.namedEmotions,
+
+          visualExtraction:
+            card.visualForm,
+
+          characterBible:
+            resolvedCharacterBible,
+
+          environmentBible:
+            resolvedEnvironmentBible,
+
+          compositionBible:
+            resolvedCompositionBible,
+
+          objectBible:
+            resolvedObjectBible,
+
+          sceneBible:
+            resolvedSceneBible,
+        }),
+      }
+    );
 
     if (!res.ok) {
-      const errorText = await res.text();
+      const errorText =
+        await res.text();
 
       console.error(
         "IMAGE PROMPT API ERROR",
@@ -992,28 +1133,51 @@ async function handleGenerateImagePrompt(overrides?: {
         "Image Prompt の生成に失敗しました。"
       );
 
-      setIsGeneratingVisualForm(false);
       return;
     }
 
     const data = await res.json();
 
-    console.log("IMAGE PROMPT RESPONSE =", data);
-    console.log("imagePrompts =", data.imagePrompts);
-    console.log("imagePrompt =", data.imagePrompt);
+    console.log(
+      "IMAGE PROMPT RESPONSE =",
+      data
+    );
 
-    if (Array.isArray(data.imagePrompts)) {
-      setImagePrompts(data.imagePrompts);
+    console.log(
+      "imagePrompts =",
+      data.imagePrompts
+    );
+
+    console.log(
+      "imagePrompt =",
+      data.imagePrompt
+    );
+
+    if (
+      Array.isArray(
+        data.imagePrompts
+      )
+    ) {
+      setImagePrompts(
+        data.imagePrompts
+      );
     }
 
-    if (typeof data.imagePrompt === "string") {
-      setImagePrompt(data.imagePrompt);
+    if (
+      typeof data.imagePrompt ===
+      "string"
+    ) {
+      setImagePrompt(
+        data.imagePrompt
+      );
     }
 
     setCard((prev) => ({
       ...prev,
+
       imagePrompt:
-        typeof data.imagePrompt === "string"
+        typeof data.imagePrompt ===
+        "string"
           ? data.imagePrompt
           : "",
     }));
@@ -1026,7 +1190,10 @@ async function handleGenerateImagePrompt(overrides?: {
       "Witness World Completed.\n\nImage Prompt Ready.\nReveal Light を押してください。"
     );
   } catch (error) {
-    console.error("IMAGE PROMPT ERROR =", error);
+    console.error(
+      "IMAGE PROMPT ERROR =",
+      error
+    );
 
     setImagePromptStatus(
       "Image Prompt の生成に失敗しました。"
@@ -1585,8 +1752,8 @@ async function handleMemoryEmergence() {
 )}
             {imagePrompts.length > 0 ? (
               <div style={{ display: "grid", gap: 12 }}>
-                {imagePrompts.map((item) => (
-                  <div key={item.scene}>
+                  {imagePrompts.map((item, index) => (
+  <div key={`${item.scene}-${index}`}>
                     <div style={{ fontWeight: 700, marginBottom: 6 }}>
                       Scene {item.scene}: {item.title}
                     </div>
@@ -1835,38 +2002,87 @@ async function handleMemoryEmergence() {
           }}
         />
 
-        <button
-          type="button"
-          onClick={() => {
-            const ref = {
-              scene: image.scene,
-              imageUrl: image.imageUrl,
-              createdAt: new Date().toISOString(),
-            };
+       <button
+  type="button"
+  onClick={() => {
+    const selectedSceneNumber =
+      image.scene ?? currentSceneIndex + 1;
 
-            setReferenceImage(ref);
+    const ref = {
+      scene: selectedSceneNumber,
+      imageUrl: image.imageUrl,
+      createdAt: new Date().toISOString(),
+    };
 
-            setWorldSeed(
-              createWorldSeed({
-                selectedReferenceImageUrl: image.imageUrl,
-              })
-            );
-          }}
-          style={{
-            marginTop: 12,
-            padding: "12px 18px",
-            borderRadius: 10,
-            border: "none",
-            background: "#15803d",
-            color: "#fff",
-            cursor: "pointer",
-            fontWeight: 700,
-            fontSize: 15,
-          }}
-        >
-          🌎 この世界を採用する
-        </button>
+    /*
+     * 選択された画像を、
+     * Scene番号ごとに保存します。
+     *
+     * 例：
+     * {
+     *   1: Scene 1で選んだ画像,
+     *   2: Scene 2で選んだ画像
+     * }
+     */
+    setSelectedSceneImages((previous) => ({
+      ...previous,
+      [selectedSceneNumber]: ref,
+    }));
 
+    /*
+     * 次のScene画像を生成するときに使う
+     * 参照画像として保存します。
+     */
+    setReferenceImage(ref);
+
+    /*
+     * World Seedを作るのはScene 1だけです。
+     * Scene 2以降で作り直してはいけません。
+     */
+    if (selectedSceneNumber === 1) {
+      const nextWorldSeed = createWorldSeed({
+        selectedReferenceImageUrl: image.imageUrl,
+      });
+
+      setWorldSeed(nextWorldSeed);
+    }
+
+    /*
+     * 現在表示している4候補を消します。
+     */
+    setGeneratedImages([]);
+
+    /*
+     * 次のSceneへ進みます。
+     *
+     * Scene 1を選択した後：
+     * currentSceneIndex は 0 → 1
+     *
+     * Scene 2を選択した後：
+     * currentSceneIndex は 1 → 2
+     */
+    setCurrentSceneIndex((previous) => previous + 1);
+
+    setImageGenerationStatus(
+      `Scene ${selectedSceneNumber} を採用しました。次のSceneを生成してください。`
+    );
+  }}
+  style={{
+    marginTop: 12,
+    padding: "12px 18px",
+    borderRadius: 10,
+    border: "none",
+    background: "#15803d",
+    color: "#fff",
+    cursor: "pointer",
+    fontWeight: 700,
+    fontSize: 15,
+  }}
+>
+  {image.scene === 1
+    ? "🌎 この世界を採用する"
+    : `✅ Scene ${image.scene} を採用する`}
+</button>
         {worldSeed?.acceptedByWitness &&
           referenceImage?.imageUrl === image.imageUrl && (
             <div

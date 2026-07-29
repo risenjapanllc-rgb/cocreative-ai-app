@@ -51,6 +51,9 @@ try {
     .trim();
 
   parsed = JSON.parse(cleaned);
+
+  console.log("CHARACTER BIBLE =");
+  console.log(JSON.stringify(parsed, null, 2));
 } catch (error) {
   console.error("RAW OUTPUT =", outputText);
 
@@ -63,11 +66,8 @@ try {
   );
 }
 
-return NextResponse.json({
-  characters: Array.isArray(parsed.characters)
-    ? parsed.characters
-    : [],
-});
+return NextResponse.json(parsed);
+
 } catch (error) {
   console.error("CHARACTER BIBLE ERROR =", error);
 

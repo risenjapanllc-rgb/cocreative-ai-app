@@ -1,9 +1,19 @@
 import { WorldModel } from "./world-model";
+
 import {
   extractCharacters,
   buildLocations,
   buildObjects,
 } from "./world";
+
+import {
+  buildEventGraph,
+} from "./event-builder";
+
+import {
+  buildSceneTimeline,
+  type SceneTimeline,
+} from "./build-scene-timeline";
 
 export type WitnessWorld = {
   world: WorldModel;
@@ -13,6 +23,8 @@ export type WitnessWorld = {
   composition: unknown;
   objects: unknown;
   scenes: unknown;
+
+  sceneTimeline: SceneTimeline;
 };
 
 export type BuildWorldInput = {
@@ -30,13 +42,56 @@ export function buildWorld({
   objectBible,
   sceneBible,
 }: BuildWorldInput): WitnessWorld {
-  console.log("🔥 BUILD WORLD CALLED");
+  console.log(
+    "🔥 BUILD WORLD CALLED"
+  );
 
-  const characters = extractCharacters(characterBible);
+  const characters =
+    extractCharacters(
+      characterBible
+    );
 
   console.log(
     "🔥 CHARACTERS =",
-    JSON.stringify(characters, null, 2)
+    JSON.stringify(
+      characters,
+      null,
+      2
+    )
+  );
+
+  /*
+    Scene Bible を EventGraph に変換する。
+  */
+  const events =
+    buildEventGraph(
+      sceneBible
+    );
+
+  console.log(
+    "🔥 EVENTS =",
+    JSON.stringify(
+      events,
+      null,
+      2
+    )
+  );
+
+  /*
+    EventGraph を時間順の瞬間へ変換する。
+  */
+  const sceneTimeline =
+    buildSceneTimeline({
+      events,
+    });
+
+  console.log(
+    "🔥 SCENE TIMELINE =",
+    JSON.stringify(
+      sceneTimeline,
+      null,
+      2
+    )
   );
 
   const world: WorldModel = {
@@ -44,11 +99,21 @@ export function buildWorld({
 
     relationships: [],
 
-    locations: buildLocations(environmentBible),
+    locations:
+      buildLocations(
+        environmentBible
+      ),
 
-    objects: buildObjects(objectBible),
+    objects:
+      buildObjects(
+        objectBible
+      ),
 
-    timeline: [],
+    /*
+      WorldModel 内にも時間軸を保持する。
+    */
+    timeline:
+      sceneTimeline.moments,
 
     themes: [],
 
@@ -57,15 +122,28 @@ export function buildWorld({
     emotions: [],
 
     memories: [],
+
+    recognitions: [],
   };
 
   return {
     world,
 
-    characters: characterBible || {},
-    environment: environmentBible || {},
-    composition: compositionBible || {},
-    objects: objectBible || {},
-    scenes: sceneBible || {},
+    characters:
+      characterBible || {},
+
+    environment:
+      environmentBible || {},
+
+    composition:
+      compositionBible || {},
+
+    objects:
+      objectBible || {},
+
+    scenes:
+      sceneBible || {},
+
+    sceneTimeline,
   };
 }

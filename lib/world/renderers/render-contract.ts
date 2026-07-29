@@ -7,13 +7,45 @@ export type RenderContract = {
   emotion: string[];
 };
 
-export function buildRenderContract(): RenderContract {
+export type BuildRenderContractInput = {
+  mustShow?: string[];
+  mustNotShow?: string[];
+};
+
+function cleanValues(
+  values: string[] | undefined
+): string[] {
+  if (!values) {
+    return [];
+  }
+
+  return Array.from(
+    new Set(
+      values
+        .map((value) => value.trim())
+        .filter((value) => value.length > 0)
+    )
+  );
+}
+
+export function buildRenderContract(
+  input: BuildRenderContractInput = {}
+): RenderContract {
   return {
     identity: [],
+
     environment: [],
-    impossible: [],
+
+    impossible: cleanValues(
+      input.mustNotShow
+    ),
+
     continuity: [],
-    action: [],
+
+    action: cleanValues(
+      input.mustShow
+    ),
+
     emotion: [],
   };
 }

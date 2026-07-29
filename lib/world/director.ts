@@ -2,6 +2,11 @@ import { ShotGraph } from "./shot-builder";
 import { EventGraph } from "./event-builder";
 
 import {
+  type SceneTimeline,
+  type TimelineMoment,
+} from "./build-scene-timeline";
+
+import {
   planCamera,
   PlannedCamera,
 } from "./director/camera-planner";
@@ -21,10 +26,17 @@ import {
   PlannedForbidden,
 } from "./director/forbidden-planner";
 
+
+
 export type DirectorDecision = {
   currentShot: number;
   currentEvent: string;
 
+  currentBeat: {
+  title: string;
+  description: string;
+  stopBefore: string[];
+};
   /*
     Scene Bible に記録された出来事を、
     今回どのように観測するかを示す。
@@ -42,9 +54,8 @@ export type DirectorDecision = {
   action: PlannedAction;
 
   /*
-    既存 Renderer との互換性のため保持する。
-    Camera は Scene Bible の事実ではなく、
-    Director が今回の観測方法として決める。
+    Camera は今回の観測方法として
+    Director が決定する。
   */
   camera: PlannedCamera;
 
@@ -58,36 +69,130 @@ export type DirectorDecision = {
   forbidden: PlannedForbidden;
 };
 
+import type { FramePlan } from "./frame-planner";
+
+type DirectSceneInput = {
+  shots: ShotGraph;
+  events: EventGraph;
+  sceneTimeline?: SceneTimeline;
+  framePlan?: FramePlan;
+  scene?: number;
+};
+
+function removeEmptyValues(
+  values: string[]
+): string[] {
+  return Array.from(
+    new Set(
+      values
+        .map((value) => value.trim())
+        .filter((value) => value.length > 0)
+    )
+  );
+}
+
 export function directScene({
   shots,
   events,
+  sceneTimeline,
+  framePlan,
   scene = 1,
-}: {
-  shots: ShotGraph;
-  events: EventGraph;
-  scene?: number;
-}): DirectorDecision {
-  const shot = shots.shots[scene - 1];
-  const event = events.events[scene - 1];
+}: DirectSceneInput): DirectorDecision {
+  const shot =
+    shots.shots[scene - 1];
 
-  const mustShow = shot?.mustShow ?? [];
-  const mustNotShow = shot?.mustNotShow ?? [];
+  const event =
+    events.events[scene - 1];
 
+  const currentMoment:
+    | TimelineMoment
+    | undefined =
+    sceneTimeline?.moments[scene - 1];
+
+  /*
+    Timeline があれば、
+    物語全体ではなく現在の瞬間だけを使う。
+  */
   const currentEvent =
-    event?.title || `Scene ${scene}`;
+    currentMoment?.title ||
+    event?.title ||
+    `Scene ${scene}`;
 
   const eventDescription =
-    event?.description || currentEvent;
+  framePlan?.exactMoment ||
+  currentMoment?.description ||
+  event?.description ||
+  currentEvent;
+
+  /*
+    今この瞬間に見える内容。
+  */
+  const timelineMustShow =
+    currentMoment
+      ? [
+          ...currentMoment.visibleAction,
+          ...currentMoment.visibleEmotion,
+        ]
+      : [];
+
+  const mustShow =
+  removeEmptyValues([
+    ...(shot?.mustShow ?? []),
+    ...timelineMustShow,
+    ...(framePlan?.mustShowNow ?? []),
+  ]);
+  
+console.log(
+  "DIRECTOR MUST SHOW =",
+  JSON.stringify(mustShow, null, 2)
+);
+
+
+  /*
+    後の瞬間に起きる出来事は、
+    現在の画像にはまだ描かない。
+  */
+  const mustNotYet =
+    currentMoment?.mustNotYet ?? [];
+
+  const mustNotShow =
+  removeEmptyValues([
+    ...(shot?.mustNotShow ?? []),
+
+    ...mustNotYet.map(
+      (futureEvent) =>
+        `Future event: ${futureEvent}`
+    ),
+
+    ...(framePlan?.stopBefore ?? []),
+  ]);
+
+  
 
   return {
-    currentShot: shot?.shot ?? scene,
+    currentShot:
+      shot?.shot ?? scene,
 
     currentEvent,
+    currentBeat: {
+  title: currentEvent,
+
+  description:
+    `Freeze the exact instant: ${eventDescription}`,
+
+  stopBefore: [
+    ...(currentMoment?.mustNotYet ?? []),
+    "Any movement toward the next moment",
+    "Any physical contact before it actually happens",
+    "Any action that belongs to the following scene",
+  ],
+},
 
     intent:
-      `Observe the witnessed event faithfully: ${eventDescription}`,
+      `Observe only the current witnessed moment faithfully: ${eventDescription}`,
 
     priority: [
+      "current moment",
       "witness identity",
       "relationship identity",
       "event fidelity",
@@ -98,15 +203,17 @@ export function directScene({
       "observation",
     ],
 
-    subject: planSubject({
-      mustShow,
-      eventTitle: currentEvent,
-    }),
+    subject:
+      planSubject({
+        mustShow,
+        eventTitle: currentEvent,
+      }),
 
-    action: planAction({
-      eventTitle: currentEvent,
-      eventDescription,
-    }),
+    action:
+      planAction({
+        eventTitle: currentEvent,
+        eventDescription,
+      }),
 
     camera:
       shot?.camera ??
@@ -118,7 +225,7 @@ export function directScene({
       }),
 
     timing: {
-      moment: currentEvent,
+      moment: eventDescription,
     },
 
     mustShow,
@@ -126,7 +233,11 @@ export function directScene({
     mustNotShow,
 
     forbidden: planForbidden({
-      mustNotShow,
-    }),
+  extraRules: [
+    ...(framePlan
+      ? [framePlan.temporalInstruction]
+      : []),
+  ],
+}),
   };
 }

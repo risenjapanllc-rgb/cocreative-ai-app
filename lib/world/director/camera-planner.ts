@@ -27,50 +27,50 @@ export function planCamera({
     .join(" ")
     .toLowerCase();
 
-  if (includesAny(text, ["alone", "lonely", "isolated", "empty", "desert"])) {
+  /*
+    証言者自身の位置から見た固定視点を最優先する。
+    シーンが変わってもカメラ位置を変えない。
+  */
+  if (
+    includesAny(text, [
+      "tatami",
+      "畳",
+      "emerging",
+      "emerged",
+      "上半身",
+      "witness viewpoint",
+      "証言者視点",
+    ])
+  ) {
     return {
-      viewpoint: "observational human viewpoint",
-      position: "slightly distant from the subject",
-      height: "eye level",
-      framing: "wide cinematic frame with negative space",
-    };
-  }
-
-  if (includesAny(text, ["confession", "repent", "shame", "weep", "tears", "sorrow"])) {
-    return {
-      viewpoint: "intimate human viewpoint",
-      position: "close to the subject without intrusion",
-      height: "eye level",
-      framing: "cinematic close-up focused on face and hands",
-    };
-  }
-
-  if (includesAny(text, ["awe", "glory", "presence", "holy", "light", "reveal"])) {
-    return {
-      viewpoint: "reverent human viewpoint",
-      position: "slightly below the subject",
-      height: "low eye level",
-      framing: "medium wide frame with space for atmosphere",
-    };
-  }
-
-  if (includesAny(text, ["walk", "journey", "road", "leave", "return", "follow"])) {
-    return {
-      viewpoint: "following human viewpoint",
-      position: "behind and slightly to the side of the subject",
-      height: "eye level",
-      framing: "medium wide cinematic frame showing movement and environment",
+      viewpoint:
+        "fixed first-person witness viewpoint from Yoko's position",
+      position:
+        "camera remains at Yoko's exact position, facing the grandmother",
+      height:
+        "low seated height, aligned with Yoko's upper-body eye level",
+      framing:
+        "stable medium-wide frame showing the grandmother, doorway, and Yoko's spatial position without changing angle",
     };
   }
 
   return {
-    viewpoint: "human eye level viewpoint",
-    position: "close enough to witness, not intrude",
-    height: "eye level",
-    framing: "cinematic medium close-up",
+    viewpoint:
+      "fixed first-person witness viewpoint",
+    position:
+      "camera remains at the witness's exact position",
+    height:
+      "witness eye level",
+    framing:
+      "stable medium-wide frame with no camera-angle variation between scenes",
   };
 }
 
-function includesAny(text: string, keywords: string[]): boolean {
-  return keywords.some((keyword) => text.includes(keyword));
+function includesAny(
+  text: string,
+  keywords: string[]
+): boolean {
+  return keywords.some((keyword) =>
+    text.includes(keyword)
+  );
 }

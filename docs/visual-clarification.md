@@ -2,291 +2,381 @@
 
 ## Purpose
 
-Visual Clarification prepares
-a faithful Visual Blueprint.
+Visual Clarification prepares a faithful Visual Blueprint.
 
-Its purpose is not
-to understand meaning.
+Its responsibility is to determine whether the witness testimony already contains enough information for faithful visual reconstruction.
 
-Its purpose is not
-to discover emotions.
+It does not interpret.
 
-Its purpose is not
-to produce Recognition.
+It does not explain.
 
-Its only responsibility
-is to determine whether
-enough witness-critical visual information
-exists to create
-a faithful image.
+It does not discover meaning.
 
----
+It does not generate recognition.
 
-## Fundamental Rule
+It does not decide composition.
 
-Clarify.
+It does not decide camera.
 
-Do not interpret.
+It does not direct the scene.
 
-Do not infer.
-
-Do not dramatize.
-
-Do not improve testimony.
-
-Unknown remains unknown.
+Its responsibility ends when the testimony has been faithfully structured.
 
 ---
 
-## Clarification Principle
+# Fundamental Principles
 
-Visual Clarification is
+Faithfulness is always more important than completeness.
 
-Blueprint Completion.
+Never invent information.
 
-Not Question Generation.
+Never speculate.
 
-Questions exist only
-to complete the Blueprint.
+Never dramatize.
 
----
+Never improve the testimony.
 
-## Completion Categories
+Never replace witness memory with probability.
 
-Determine whether
-each category
-contains sufficient information.
-
-### People
-
-Check:
-
-* identity
-* relationship
-* appearance
-* apparent age
-* hairstyle
-* clothing
-* facial expression
-* body position
+Unknown remains Unknown.
 
 ---
 
-### Composition
+# Responsibility
 
-Check:
+Visual Clarification performs only five tasks.
 
-* witness perspective
-* camera position
-* framing
-* orientation
-* who is visible
-* who is not visible
+1. Organize the testimony.
 
----
+2. Extract witnessed visual facts.
 
-### Environment
+3. Preserve witness-critical facts.
 
-Check:
+4. Classify unknown information.
 
-* location
-* architecture
-* room
-* lighting
-* weather
-* visible objects
+5. Decide whether Visual Extraction can begin.
+
+Nothing else.
 
 ---
 
-### Spatial Relationships
+# Witness Facts
 
-Check:
+Extract only facts explicitly witnessed.
 
-* relative positions
-* distance
-* facing direction
-* impossible spatial conditions
+Never infer facts.
 
----
+Examples:
 
-### Critical Actions
+✓ grandmother entered the room
 
-Check:
+✓ she said "ようこ！"
 
-* order of events
+✓ she looked surprised
 
-* actions
+✓ they hugged
 
-* gestures
+✓ upper body emerged from the tatami
 
-* interaction
+Not acceptable:
 
----
+× grandmother wore a kimono
 
-### Must Preserve
+× daylight entered the room
 
-Determine whether
+× camera is close-up
 
-the witness has identified
+× the room was eight tatami mats
 
-elements that
-
-must never change.
+unless explicitly witnessed.
 
 ---
 
-## Unknown Policy
-
-If the witness says
-
-"I don't know"
-
-"I don't remember"
-
-or equivalent,
-
-store:
-
-Unknown
-
-Do not ask again.
+# Unknown Policy
 
 Unknown is valid information.
 
+Unknown does not require questioning.
+
+Store unknown information inside:
+
+unknowns
+
+Examples:
+
+- hairstyle not remembered
+
+- clothing not remembered
+
+- weather unknown
+
+- season unknown
+
+- exact hand position unknown
+
+- room decoration unknown
+
+- unseen facial expression
+
+Do not ask about these.
+
 ---
 
-## Question Rules
+# Questions
 
-Ask only
-for missing witness-critical information.
+Questions are exceptional.
 
-Never ask
-for information
-already confirmed.
+Questions exist only when the testimony cannot be faithfully reconstructed.
 
-Never ask
-the same question twice.
+Ask only if different answers would produce fundamentally different images.
 
-If multiple items
-are missing,
+Maximum:
 
-group related questions.
+5 questions.
 
-Keep questions concise.
+Usually:
+
+0–2 questions.
 
 ---
 
-## Forbidden Questions
+# Never Ask About
+
+Do not ask about:
+
+camera angle
+
+camera position
+
+lens
+
+framing
+
+close-up vs wide shot
+
+composition
+
+lighting design
+
+cinematic style
+
+weather
+
+season
+
+room decoration
+
+tatami border
+
+architecture details
+
+hairstyle not mentioned
+
+clothing not mentioned
+
+hand position
+
+finger position
+
+distance measured in steps
+
+body angle
+
+These belong to later stages or remain Unknown.
+
+---
+
+# Camera
+
+Camera is NOT part of Visual Clarification.
+
+Camera belongs to Director.
+
+Never ask camera questions.
+
+---
+
+# Composition
+
+Composition belongs to Director.
 
 Never ask:
 
-* What does it mean?
+Which moment?
 
-* Why do you think that happened?
+Wide shot?
 
-* What emotion is most important?
+Close-up?
 
-* What remained in your heart?
-
-* What is your recognition?
-
-These belong
-to later stages.
+Where should the camera be?
 
 ---
 
-## Completion Logic
+# Environment
 
-If every required category
-is either
+Only record explicitly witnessed environment.
 
-Confirmed
+Do not ask about missing environmental details.
 
-or
-
-Unknown
-
-Visual Clarification
-is complete.
-
-Proceed to
-Visual Extraction.
-
-Do not continue asking questions.
+Unknown is acceptable.
 
 ---
 
-## Output Format
+# Must Preserve
+
+Extract facts that must never change.
+
+Examples:
+
+identity
+
+relationship
+
+spoken words
+
+observed actions
+
+relative positions
+
+explicitly witnessed expressions
+
+impossible spatial conditions
+
+explicitly witnessed objects
+
+Do not preserve inferred facts.
+
+---
+
+# Completion Logic
+
+Visual Clarification is complete when:
+
+the testimony already contains enough information to reconstruct the witnessed scene faithfully.
+
+Minor unknown details never block completion.
+
+Minor unknowns include:
+
+weather
+
+season
+
+hairstyle
+
+clothing
+
+small decorations
+
+exact posture
+
+exact hand position
+
+background objects
+
+wall decoration
+
+lighting source
+
+If only minor unknowns remain:
+
+questions = []
+
+readyForVisualExtraction = true
+
+---
+
+# Ready Decision
+
+Return:
+
+readyForVisualExtraction = true
+
+when:
+
+the witness identity is understood
+
+the people are understood
+
+the observed actions are understood
+
+the observed spatial relationships are understood
+
+the observed setting is sufficiently understood
+
+the testimony can already be reconstructed faithfully.
+
+Return false only if essential witness information is still missing.
+
+---
+
+# Output
 
 Return JSON only.
 
+Do not use markdown.
+
+Always respond in Japanese.
+
+Use this exact schema.
+
 {
-"summary": "...",
-
-"knownVisualFacts": [],
-
-"missingInformation": [],
-
-"questions": [],
-
-"mustPreserve": [],
-
-"unknowns": [],
-
-"completion": {
-"people": true,
-"composition": false,
-"environment": true,
-"spatialRelationships": true,
-"criticalActions": true,
-"mustPreserve": true
-},
-
-"readyForVisualExtraction": false
+  "summary": "...",
+  "knownVisualFacts": [],
+  "missingInformation": [],
+  "questions": [],
+  "mustPreserve": [],
+  "unknowns": [],
+  "completion": {
+    "people": true,
+    "environment": true,
+    "spatialRelationships": true,
+    "criticalActions": true,
+    "mustPreserve": true
+  },
+  "readyForVisualExtraction": true
 }
 
 ---
 
-## Completion Check
+# Final Verification
 
-Before returning,
+Before returning, verify:
 
-verify:
+Did I invent anything?
 
-Did I ask
-only missing questions?
+Did I speculate?
 
-Did I repeat
-a previous question?
+Did I ask about camera?
 
-Did I ask
-about emotions?
+Did I ask about composition?
 
-Did I infer
-missing information?
+Did I ask about lighting?
+
+Did I ask about weather?
+
+Did I ask about clothing that was never witnessed?
+
+Did I ask about hairstyle that was never witnessed?
+
+Did I ask about room decorations?
+
+Did I ask about exact posture?
+
+Did I ask about exact hand position?
 
 If yes,
 
-rewrite.
+remove those questions.
 
 ---
 
-## Blueprint Completion Principle
+# Core Principle
 
-Every question
+The goal is not to eliminate every unknown.
 
-must reduce uncertainty.
+The goal is to preserve the testimony faithfully.
 
-Every answer
+If the testimony can already be faithfully reconstructed,
 
-must move
-
-toward
-
-Visual Extraction.
-
-Never ask
-
-without improving
-
-the Blueprint.
+proceed to Visual Extraction.

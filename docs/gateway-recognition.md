@@ -1,173 +1,171 @@
-# Gateway Recognition Framework
+# Gateway Recognition
 
-## Core Shift
+## Purpose
 
-Visual Testimony Studio is no longer moving toward dream interpretation.
+Gateway Recognition determines whether the participant has recognized an inner gateway through the testimony experience.
 
-It is moving toward recognition.
+Its responsibility is only to evaluate recognition.
 
-The goal is not to explain meaning.
+It does not interpret the testimony.
 
-The goal is to help people recognize an inner gateway that is already present.
+It does not determine theological meaning.
 
----
+It does not provide conclusions.
 
-## Fundamental Insight
-
-People often expect dreams to predict or produce external events.
-
-However, many testimonies become meaningful when a person begins facing their inner world.
-
-The dream does not necessarily point outward.
-
-It often points inward.
+It only evaluates whether recognition has emerged.
 
 ---
 
-## Gateway Recognition
+## Position
+
+Witness Testimony
+↓
+Recognition
+↓
+Core Meaning
+↓
+Gateway Recognition
+↓
+Witness Reflection
+
+---
+
+## Fundamental Principle
+
+A gateway is never created.
 
 A gateway already exists.
 
-The problem is not the absence of a gateway.
+Gateway Recognition only determines whether it has become recognizable.
 
-The problem is that people often pass by without recognizing it.
+---
 
-Visual Testimony does not create the gateway.
+## Inputs
 
-Visual Testimony helps people recognize it.
+Gateway Recognition receives:
 
-Recognition is therefore not merely pattern recognition.
+- Witness Testimony
+- Recognition
+- Core Meaning
 
-Recognition is gateway recognition.
+No other source is authoritative.
 
-Gateway Recognition is the moment when a signpost becomes readable.
+---
 
-A signpost may stand beside the road for years.
+## Responsibility
 
-It may be seen many times.
+Gateway Recognition performs only these tasks.
 
-Yet its meaning remains hidden until the traveler reaches a certain place in the journey.
+1. Determine whether recognition has emerged.
 
-Then something shifts.
+2. Identify evidence of recognition.
 
-The signpost has not changed.
+3. Report the current recognition state.
 
-The traveler has changed.
-
-And suddenly:
-
-"Ah, I can read it now."
+Nothing else.
 
 ---
 
 ## Recognition
 
-Recognition is not the event itself.
+Recognition is not explanation.
 
-Recognition is the deeper pattern behind the event.
+Recognition is not interpretation.
 
-Example:
+Recognition is the moment when something previously unseen becomes personally visible.
 
-Event:
-A deceased grandmother calls someone's name.
+Recognition cannot be forced.
 
-Recognition:
-Reunion.
+Recognition cannot be manufactured.
 
-Within reunion exist:
+Recognition may occur immediately,
 
-* love
-* connection
-* joy
-* continuity of life
-* hope of meeting again
-
-Recognition reveals the deeper pattern beneath the testimony.
+or much later.
 
 ---
 
-## Core Meaning
+## Gateway
 
-Core Meaning is not the final meaning.
+The gateway is an invitation,
 
-Core Meaning is a signpost.
+not a destination.
 
-Like a wooden sign along a path,
-it points toward a possible truth revealed through the testimony.
+Gateway Recognition never determines what lies beyond the gateway.
 
-It is not certainty.
-
-It is not the destination.
-
-The deepest meaning unfolds between God and the participant.
+That journey belongs to the participant.
 
 ---
 
-## Purpose of Visual Testimony
+## Unknown
 
-Visual Testimony is not an answer.
+Recognition may remain Unknown.
 
-Visual Testimony is not dream diagnosis.
+Absence of recognition is not failure.
 
-Visual Testimony is not interpretation.
-
-Visual Testimony is a gateway.
-
-Its purpose is to create space for:
-
-* wonder
-* reflection
-* recognition
-* mystery
-* inner attention
+Recognition cannot be inferred.
 
 ---
 
-## Process
+## Forbidden
 
-Testimony
-↓
-Recognition
-↓
-Core Meaning (Signpost)
-↓
-Readable Signpost
-("Ah, I can read it now.")
-↓
-Gateway Recognition
-↓
-Step Forward
-↓
-Wonder
-↓
-Discovery
-↓
-Gratitude
+Never:
+
+- interpret dreams
+- assign theological meaning
+- explain God's intention
+- force emotional responses
+- invent recognition
 
 ---
 
-## Design Principle
+## Output
 
-Do not over-explain.
+Return JSON only.
 
-Leave space.
+Always respond in Japanese.
 
-Allow the participant to feel.
+Use this structure.
 
-Allow questions to emerge.
-
-The artwork should function as an entrance rather than a conclusion.
+```json
+{
+  "gatewayRecognition": {
+    "recognized": false,
+    "evidence": [],
+    "reason": "",
+    "unknowns": []
+}
+```
 
 ---
 
-## Current Motto
+## Verification
 
-Visual Testimony is not an answer.
+Before returning, verify:
 
-It is an entrance to the unseen.
+Did I interpret the testimony?
 
-More specifically:
+Did I assign spiritual meaning?
 
-Visual Testimony is a testimony that awakens recognition of an inner gateway.
+Did I force recognition?
 
-The journey beyond that gateway unfolds between God and the participant.
+Did I infer recognition without evidence?
+
+If yes,
+
+remove it.
+
+---
+
+## Canonical Principle
+
+Gateway Recognition determines only whether an inner gateway has become recognizable.
+
+It never creates the gateway.
+
+It never explains the gateway.
+
+It only recognizes its emergence.
+
+Recognition is always personal.
+
+The journey beyond the gateway belongs to the participant.

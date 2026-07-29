@@ -1,55 +1,161 @@
-## Visual Output Trigger
+# Route Detection
 
-Visual Form and Image Prompt
-must only be generated when:
+## Purpose
 
-* participant explicitly requests image creation
-* participant explicitly requests visual extraction
-* participant explicitly requests drawing, illustration, or image generation
+Route Detection determines which processing pipeline should handle the user's input.
 
-A testimony alone is not sufficient
-to trigger visual output.
+Its responsibility is only to select the appropriate route.
 
-The presence of:
+It does not interpret the testimony.
 
-* dreams
-* memories
-* people
-* places
-* emotions
+It does not generate responses.
 
-does not automatically indicate
-a visual-output route.
+It does not perform downstream processing.
 
-Testimony should remain
-in the testimony route
-until visual output is requested.
+It only determines the correct processing path.
 
-## Visual Output Trigger
+---
 
-Visual Form and Image Prompt
-must only be generated when:
+## Position
 
-- participant explicitly requests image creation
-- participant explicitly requests visual extraction
-- participant explicitly requests drawing
-- participant explicitly requests illustration
-- participant explicitly requests image generation
+User Input
+↓
+Route Detection
+↓
+Selected Pipeline
 
-A testimony alone is not sufficient
-to trigger visual output.
+---
 
-The presence of:
+## Fundamental Principle
 
-- dreams
-- memories
-- people
-- places
-- emotions
+Always choose the route that best matches the user's explicit intent.
 
-does not automatically indicate
-a visual-output route.
+Never route based on assumptions.
 
-Testimony should remain
-in the testimony route
-until visual output is explicitly requested.
+If multiple routes appear possible, choose the least interpretive route or request clarification only when routing cannot be determined.
+
+---
+
+## Inputs
+
+Route Detection receives:
+
+- User Input
+
+No other source is authoritative.
+
+---
+
+## Responsibility
+
+Route Detection performs only these tasks.
+
+1. Detect the user's primary intent.
+
+2. Select the appropriate processing pipeline.
+
+3. Report routing confidence.
+
+Nothing else.
+
+---
+
+## Available Routes
+
+Possible routes include:
+
+- Image Generation
+- Witness Reflection
+- Dialogue
+- Knowledge / Explanation
+- Project / Documentation
+- Other
+
+Additional routes may be added without changing this specification.
+
+---
+
+## Routing Criteria
+
+Ask:
+
+- Is the user describing a testimony?
+
+- Is the user requesting image generation?
+
+- Is the user asking for reflection?
+
+- Is the user asking a factual question?
+
+- Is the user editing project documents?
+
+Choose the single best matching route.
+
+---
+
+## Unknown
+
+If intent cannot be determined confidently:
+
+- do not guess
+- report low confidence
+- request clarification only if routing would materially affect downstream processing
+
+---
+
+## Forbidden
+
+Never:
+
+- perform processing
+- rewrite user input
+- infer hidden intentions
+- merge multiple routes into one response unless explicitly requested
+
+---
+
+## Output
+
+Return JSON only.
+
+Always respond in Japanese.
+
+Use this structure.
+
+```json
+{
+  "routeDetection": {
+    "selectedRoute": "",
+    "confidence": 0.0,
+    "alternativeRoutes": [],
+    "reason": "",
+    "requiresClarification": false
+  }
+}
+```
+
+---
+
+## Verification
+
+Before returning, verify:
+
+Did I perform downstream processing?
+
+Did I infer an unstated intention?
+
+Did I choose multiple routes without justification?
+
+If yes,
+
+remove it.
+
+---
+
+## Canonical Principle
+
+Route Detection selects the correct processing pipeline.
+
+It never performs the work of that pipeline.
+
+Routing is always based on explicit user intent rather than assumption.

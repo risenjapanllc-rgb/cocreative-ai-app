@@ -1,349 +1,185 @@
-# Visual Testimony Studio Architecture
+# Visual Architecture
 
 ## Purpose
 
-Visual Testimony Studio
-preserves
-a witness's world.
+Visual Architecture defines the overall structure of the Visual Testimony image generation system.
 
-It does not generate
-a better story.
+It describes how testimony becomes a faithful visual representation.
 
-It faithfully reconstructs
-what the witness
-experienced.
+It does not define implementation.
 
-The goal
-is not beautiful images.
+It does not define algorithms.
 
-The goal
-is faithful preservation.
+It does not replace individual component specifications.
+
+It only defines the architecture of the visual pipeline.
 
 ---
 
-## Visual Pipeline
+# Fundamental Principle
+
+The purpose of the visual system is not to create beautiful images.
+
+Its purpose is to faithfully preserve the witness experience.
+
+Every transformation must preserve fidelity.
+
+Nothing may silently alter the Canonical World.
+
+---
+
+# Visual Pipeline
 
 ```
 Witness Testimony
-        │
-        ▼
+        ↓
+Testimony Quality Standard
+        ↓
 Visual Clarification
-        ▼
-Blueprint
-        ▼
+        ↓
+Information Sufficiency
+        ↓
 Visual Extraction
-        ▼
-Witness World
-        │
-        ├───────────────┐
-        ▼               ▼
-Character Bible     Environment Bible
-        │               │
-        ├───────────────┤
-        ▼               ▼
-Object Bible      Timeline Bible
-        │               │
-        └───────────────┘
-                ▼
-        Scene Generator
-                ▼
-        Image Prompt Generator
-                ▼
-        Image Generator
-                ▼
-      Visual Fidelity Evaluation
-                ▼
-      Witness Reflection
-                ▼
-      Memory Emergence
+        ↓
+Visual Extraction Fidelity
+        ↓
+Canonical World
+        ↓
+Scene Count Decision
+        ↓
+Perspective Selection
+        ↓
+Perspective Slide
+        ↓
+Cinematic Translation
+        ↓
+Image Prompt Fidelity
+        ↓
+Image Generation
+        ↓
+Visual Fidelity Check
+        ↓
+Image Resonance
+        ↓
+Image Feedback Loop
+        ↓
+Image Repair Prompt Generator
 ```
 
 ---
 
-## Blueprint
+# Canonical World
 
-The Blueprint
-is the authoritative record
-of the testimony.
+The Canonical World is the authoritative representation of the testimony.
 
-Every downstream component
-depends on it.
+It consists of:
 
-If later corrections occur,
+- Character Bible
+- Environment Bible
+- Object Bible
+- Composition Bible
+- Scene Bible
 
-the Blueprint
-is updated.
+These documents together define the visual truth of the testimony.
 
----
-
-## Witness World
-
-The Witness World
-is the structured representation
-of the testimony.
-
-It consists of
-
-* Character Bible
-* Environment Bible
-* Object Bible
-* Timeline Bible
-
-The Witness World
-is the source of truth
-
-for every generated scene.
+No downstream component may modify them.
 
 ---
 
-## Character Bible
+# Transformation Layers
 
-Preserves
+Each stage has one responsibility.
 
-who appeared.
+## Extraction
 
-Identity
-must never drift
-between scenes.
+Transforms testimony into canonical structure.
 
----
+## Canonical Representation
 
-## Environment Bible
+Preserves the witness reality.
 
-Preserves
+## Translation
 
-where
-the testimony occurred.
+Transforms canonical structure into visual language.
 
-The environment
-must remain consistent.
+## Prompt Generation
 
----
+Transforms visual language into image prompts.
 
-## Object Bible
+## Image Generation
 
-Preserves
+Produces visual representations.
 
-important objects
-appearing
-within the testimony.
+## Verification
 
-Objects
-must remain consistent
-throughout the reconstruction.
+Measures fidelity against the Canonical World.
+
+## Repair
+
+Improves prompts without changing canonical information.
 
 ---
 
-## Timeline Bible
+# Feedback
 
-Preserves
+Witness corrections never modify generated images directly.
 
-the witnessed order
-of events.
+Witness corrections update the Canonical World.
 
-Scenes
-must never violate
-the witness chronology.
-
----
-
-## Scene Generator
-
-Creates
-individual scenes
-
-from
-
-* Blueprint
-* Witness World
-
-without modifying
-the testimony.
-
-Each scene
-represents
-one witnessed moment.
-
----
-
-## Image Prompt Generator
-
-Transforms
-
-scene descriptions
-
-into image prompts.
-
-The prompt
-
-must never
-change
-
-* identity
-* relationship
-* environment
-* chronology
-
-The prompt
-is a translation,
-
-not an interpretation.
-
----
-
-## Image Generator
-
-Generates
-visual representations
-
-from
-the image prompts.
-
-Image quality
-is secondary.
-
-Witness fidelity
-is primary.
-
----
-
-## Visual Fidelity Evaluation
-
-Compares
-
-the generated image
-
-against
-
-* Blueprint
-* Character Bible
-* Environment Bible
-* Object Bible
-* Timeline Bible
-
-The purpose
-
-is to detect
-
-identity drift
-
-before
-acceptance.
-
----
-
-## Witness Reflection
-
-The witness
-
-reviews
-
-the generated image.
-
-Corrections
-always override
-
-AI assumptions.
-
-The witness
-remains
-
-the final authority.
-
----
-
-## Memory Emergence
-
-Recognition
-
-may emerge
-
-after
-
-the image
-has been seen.
-
-Memory Emergence
-
-does not modify
-the testimony.
-
-It records
-
-newly remembered
-
-details
-
-for future refinement.
-
----
-
-## Continuous Witness Refinement
-
-The Witness World
-is never considered final.
-
-Every witness correction
-
-updates
-
-* Blueprint
-* Character Bible
-* Environment Bible
-* Object Bible
-* Timeline Bible
-
-The updated Witness World
-
-becomes
-
-the source of truth
-
-for the next generation.
+Future generations begin from the updated Canonical World.
 
 ```
 Witness
-        │
-        ▼
-Blueprint
-        ▼
-Witness World
-        ▼
-Generated Image
-        ▼
+        ↓
+Canonical World
+        ↓
+Image Generation
+        ↓
 Witness Feedback
-        ▼
-World Refinement
-        ▼
-Updated Blueprint
-        ▼
+        ↓
+Canonical World Update
+        ↓
 Next Generation
 ```
 
 ---
 
-## Core Principle
+# Cross-Cutting Rules
 
-Witness
+The following rules apply throughout the visual pipeline:
 
-before
+- Identity Fidelity
+- Image Prompt Fidelity
+- Visual Extraction Fidelity
+- Visual Fidelity Check
 
-Image.
+These ensure fidelity across every transformation.
 
-Blueprint
+---
 
-before
+# Design Rules
 
-Generation.
+Every component must:
 
-Fidelity
+- have a single responsibility
+- define explicit inputs
+- define explicit outputs
+- preserve canonical fidelity
+- preserve witness identity
+- preserve witness perspective
 
-before
+No component may silently interpret the testimony.
 
-Beauty.
+---
 
-Preserve
+# Canonical Principle
 
-before
+Visual Architecture exists to preserve lived experience through faithful visual representation.
 
-Improve.
+The system does not improve testimony.
+
+It does not beautify testimony.
+
+It preserves testimony.
+
+Faithfulness always comes before aesthetics.

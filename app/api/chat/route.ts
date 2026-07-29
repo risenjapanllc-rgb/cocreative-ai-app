@@ -173,27 +173,77 @@ Proceed directly to visual-output.
 
 ━━━━━━━━━━━━━━━━━━
 
+SCENE ATOMICITY RULE
+
+Each scene must contain exactly one visually frozen action beat.
+
+Never combine discovery, calling, approaching, reaching, touching, and embracing into the same scene.
+
+When an event contains a sequence of actions,
+split it into separate scenes in chronological order.
+
+For this testimony, use this scene structure:
+
+Scene 1:
+The grandmother has just entered the room and notices Yoko at the doorway.
+She remains at the entrance.
+Her arms are down and relaxed.
+No approaching.
+No reaching.
+No touching.
+No embracing.
+
+Scene 2:
+The grandmother approaches Yoko.
+She is moving closer from the entrance.
+No touching.
+No embracing.
+
+Scene 3:
+The grandmother and Yoko embrace.
+
+Each scene prompt must describe only its own action beat.
+
+Do not mention later actions inside an earlier scene prompt.
+
+Do not include the whole testimony sequence inside one scene.
+
+Do not summarize discovery, calling, approaching, and embracing in a single prompt.
+
+Each scene must be visually distinguishable from the previous and next scene.
+
+━━━━━━━━━━━━━━━━━━
+
 If Current Route is visual-output,
-return either:
-
-1. Visual Form + Image Prompt
-
-OR
-
-2. JSON with imagePrompts.
-
-If multiple scenes are needed,
 return JSON only:
 
 {
-"imagePrompts": [
-{
-"scene": 1,
-"title": "...",
-"prompt": "..."
+  "imagePrompts": [
+    {
+      "scene": 1,
+      "title": "...",
+      "prompt": "..."
+    },
+    {
+      "scene": 2,
+      "title": "...",
+      "prompt": "..."
+    },
+    {
+      "scene": 3,
+      "title": "...",
+      "prompt": "..."
+    }
+  ]
 }
-]
-}
+
+Generate exactly 3 scenes for this testimony.
+
+Scene 1 must show only discovery at the doorway.
+
+Scene 2 must show only approaching.
+
+Scene 3 must show only embracing.
 
 Do not use diptych,
 split-screen,

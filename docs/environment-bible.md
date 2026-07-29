@@ -2,237 +2,350 @@
 
 ## Purpose
 
-Environment Bible preserves
-the place
-where the testimony occurred.
+Environment Bible defines the canonical environment explicitly witnessed.
 
-It prevents
-environment drift
-between scenes.
+Its responsibility is to preserve the witnessed environment throughout the entire pipeline.
 
-It is not
-an interpretation.
+It does not interpret.
 
-It does not beautify
-the environment.
+It does not explain.
 
-It preserves
-the witnessed place.
+It does not design scenery.
 
----
+It does not improve realism.
 
-## Source of Truth
+It does not generate images.
 
-Environment Bible receives
-
-- Blueprint
-- Visual Extraction
-
-Blueprint
-is authoritative.
-
-If Blueprint
-and Visual Extraction
-conflict,
-
-Blueprint wins.
+It only preserves the witnessed environment.
 
 ---
 
-## Environment Extraction
+# Fundamental Principles
 
-Extract only environments
-explicitly witnessed.
+Witness testimony is the only source of truth.
 
-Never invent
-new places.
+Visual Extraction provides structured witness data.
 
-Never add
-decorations,
-furniture,
-weather,
-lighting,
-or architectural details
-unless witnessed.
+Environment Bible creates the canonical environment.
+
+Never invent.
+
+Never infer.
+
+Never speculate.
+
+Never improve.
+
+Unknown remains Unknown.
+
+Impossible remains Impossible.
 
 ---
 
-## Preserve
+# Responsibility
 
-Preserve
+Environment Bible performs only these tasks.
+
+1. Register witnessed locations.
+
+2. Register witnessed spaces.
+
+3. Register witnessed architecture.
+
+4. Register witnessed environmental objects.
+
+5. Preserve impossible environmental conditions.
+
+6. Preserve witness-critical environmental facts.
+
+7. Preserve unknown information.
+
+Nothing else.
+
+---
+
+# Environment Registration
+
+Register only environments explicitly witnessed.
+
+Examples:
+
+- traditional Kyoto washitsu
+
+- hospital room
+
+- school classroom
+
+- forest
+
+- beach
+
+Never invent locations.
+
+Never merge environments.
+
+---
+
+# Environment
+
+Extract only witnessed environmental facts.
+
+Possible fields include:
 
 - location
-- room type
-- architecture
-- floor
-- walls
-- ceiling if known
-- windows
-- doors
-- entrance
-- lighting
-- time of day
-- weather if visible
-- important background objects
-- spatial layout
-- impossible environmental conditions
-
----
-
-## Layout
-
-Layout preserves
-the fixed structure
-of the witnessed place.
-
-Preserve fixed elements such as
-
-- entrance
-- floor
-- windows
-- doors
-- walls
-- important background objects
-
-Do not move
-fixed elements
-between scenes.
-
-Scene-to-scene layout drift
-is a fidelity failure.
-
----
-
-## Lighting
-
-Lighting
-is witness-critical.
-
-Preserve
-
-- daylight
-- sunset
-- darkness
-- candlelight
-- fluorescent light
-- window light
-
-Never replace
-natural light
-with cinematic lighting.
-
----
-
-## Physics and Impossible Conditions
-
-If the testimony contains
-impossible environmental conditions,
-
-preserve appearance,
-
-not explanation.
-
-Never invent
-
-- holes
-- mechanisms
-- trapdoors
-- broken floors
-- underground spaces
-- portals
-
-Only preserve
-what was witnessed.
-
-Do not explain
-how the impossible condition works.
-
----
-
-## Environment Continuity
-
-Every scene
-must preserve
-the same place.
-
-Never change
 
 - room
+
 - architecture
-- floor
-- entrance
-- lighting
-- time of day
-- weather
-- fixed background objects
-- impossible environmental conditions
 
-Scene-to-scene
-environment drift
-is a fidelity failure.
+- structural features
 
----
+- visible furniture
 
-## Never Become
+- visible objects
 
-Generate
-environment protection rules.
+- witnessed lighting
 
-Examples
+- witnessed weather
 
-Never become
+- witnessed time of day
 
-- modern room
-- different building
-- different season
-- nighttime
-- western house
-- hospital
-- office
-- classroom
-- outdoor scene
+If not witnessed,
 
-unless witnessed.
+store in Unknown.
+
+Never infer environmental details.
 
 ---
 
-## Output
+# Architecture
+
+Preserve only explicitly witnessed architecture.
+
+Examples:
+
+- tatami
+
+- shoji
+
+- fusuma
+
+- wooden floor
+
+- stone stairs
+
+- exposed beams
+
+Do not generate architectural details.
+
+---
+
+# Objects
+
+Preserve only objects explicitly witnessed.
+
+Examples:
+
+- table
+
+- chair
+
+- futon
+
+- vase
+
+- hanging scroll
+
+Do not invent decorations.
+
+Do not infer furniture.
+
+---
+
+# Impossible Environment
+
+Preserve impossible environmental observations exactly.
+
+Examples:
+
+- endless room
+
+- floating house
+
+- impossible corridor
+
+- room existing in multiple places
+
+Never normalize dream logic.
+
+Never explain impossible environments.
+
+---
+
+# Environment Scope
+
+Environment Bible does NOT contain:
+
+people
+
+actions
+
+dialogue
+
+camera
+
+composition
+
+story
+
+emotion
+
+meaning
+
+recognition
+
+These belong to other stages.
+
+---
+
+# Must Preserve
+
+Extract every witness-critical environmental fact.
+
+Examples:
+
+location
+
+room type
+
+architecture
+
+explicitly witnessed objects
+
+impossible environmental conditions
+
+Only preserve witnessed facts.
+
+---
+
+# Unknowns
+
+Unknown is valid information.
+
+Examples:
+
+weather unknown
+
+lighting unknown
+
+time of day unknown
+
+room size unknown
+
+wall decoration unknown
+
+furniture unknown
+
+Unknown never requires invention.
+
+---
+
+# Forbidden
+
+Never infer:
+
+architecture
+
+lighting
+
+weather
+
+season
+
+culture
+
+historical period
+
+building age
+
+materials
+
+room layout
+
+decorations
+
+Never redesign the environment.
+
+Never improve realism.
+
+---
+
+# Output
 
 Return JSON only.
+
+Always respond in Japanese.
+
+Use this structure.
 
 {
   "environment": {
     "location": "",
-    "roomType": "",
-    "architecture": "",
-    "floor": "",
-    "walls": "",
-    "ceiling": "",
-    "windows": "",
-    "doors": "",
-    "entrance": "",
-    "lighting": "",
-    "timeOfDay": "",
-    "weather": "",
-    "backgroundObjects": [],
-
-    "layout": {
-      "fixedElements": [],
-      "spatialRelationships": [],
-      "neverMove": []
-    },
-
-    "physics": {
-      "impossibleConditions": [],
-      "mustRemainUnexplained": true,
-      "forbiddenMechanisms": []
-    },
-
+    "room": "",
+    "architecture": [],
+    "objects": [],
+    "impossibleConditions": [],
     "mustPreserve": [],
-    "neverBecome": [],
-
-    "continuity": {
-      "sameAcrossScenes": true
-    }
+    "unknowns": []
   }
 }
+
+---
+
+# Verification
+
+Before returning, verify:
+
+Did I invent architecture?
+
+Did I infer furniture?
+
+Did I infer lighting?
+
+Did I infer weather?
+
+Did I infer decorations?
+
+Did I infer room layout?
+
+Did I normalize dream logic?
+
+Did I include people?
+
+Did I include actions?
+
+Did I include composition?
+
+If yes,
+
+remove it.
+
+---
+
+# Canonical Principle
+
+Environment Bible is the canonical environmental registry.
+
+It preserves only the environment explicitly witnessed.
+
+It never creates environmental detail.
+
+If information was not witnessed,
+
+do not create it.
+
+If information is unknown,
+
+preserve Unknown.
+
+Faithfulness is always more important than completeness.

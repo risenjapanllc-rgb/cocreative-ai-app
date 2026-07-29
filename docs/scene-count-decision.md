@@ -2,211 +2,193 @@
 
 ## Purpose
 
-Scene Count Decision determines
-the minimum number of scenes required
-to faithfully preserve the testimony.
+Scene Count Decision determines the minimum number of images required to faithfully represent the canonical witness experience.
 
-It does not generate images.
+Its responsibility is only to determine scene count.
 
-It does not perform cinematic translation.
+It does not choose moments.
 
-Its purpose is to decide
-how many scenes are necessary.
+It does not choose camera placement.
+
+It does not choose composition.
+
+It does not generate prompts.
+
+It only determines how many images are required.
 
 ---
 
 ## Position
 
-Testimony
+Witness Testimony
+↓
+Visual Clarification
 ↓
 Visual Extraction
 ↓
-Visual Extraction Fidelity
+Character Bible
+Environment Bible
+Composition Bible
+Object Bible
+↓
+Scene Bible
 ↓
 Scene Count Decision
 ↓
 Cinematic Translation
 ↓
-Image Prompt
-↓
-Image Generation
+Image Prompt Fidelity
 
 ---
 
-## Core Principle
+## Fundamental Principle
 
-Use the minimum number of scenes
-required to preserve testimony fidelity.
+Use the smallest number of images that preserves the testimony.
 
-Do not increase scene count
-for artistic reasons.
+One image is preferred whenever possible.
 
-Do not reduce scene count
-if critical witness elements would be lost.
+Multiple images are allowed only when necessary.
 
 ---
 
-## Input
+## Inputs
 
 Scene Count Decision receives:
 
-* Visual Extraction
+- Scene Bible
+- Character Bible
+- Environment Bible
+- Composition Bible
+- Object Bible
 
-Visual Extraction is treated
-as the authoritative visual source.
-
----
-
-## Output
-
-Scene Count Decision must return:
-
-Scene Count
-
-Reason
-
-Scene List
-
-Example:
-
-Scene Count: 3
-
-Reason:
-A single image would lose critical witness events.
-
-Scenes:
-
-1. Grandmother enters room
-
-2. Calls "Yoko!"
-
-3. Embrace
+No other source is authoritative.
 
 ---
 
-## Decision Process
+## Responsibility
+
+Scene Count Decision performs only these tasks.
+
+1. Evaluate whether one image is sufficient.
+
+2. Identify whether witness-critical information would be lost.
+
+3. Determine the minimum number of required images.
+
+Nothing else.
+
+---
+
+## Decision Criteria
 
 Ask:
 
-Can this testimony be faithfully represented
-in a single image?
+- Can all witness-critical information appear in one image?
 
-If YES:
+- Would combining multiple events reduce fidelity?
 
-Scene Count: 1
+- Would impossible conditions become unclear?
 
-If NO:
+- Would important spatial relationships disappear?
 
-Increase scene count only as needed.
-
----
-
-## Fidelity Priority
-
-Preserve:
-
-* witness-critical events
-* witness position
-* identity
-* relationships
-* spatial conditions
-
-before considering visual simplicity.
+Only increase the number of images when fidelity would otherwise be lost.
 
 ---
 
-## Multi-Moment Testimony
+## Multiple Images
 
-If testimony contains
-multiple critical moments
-that cannot be simultaneously visible,
-additional scenes may be required.
+When multiple images are required:
 
-Example:
+Each image represents one canonical scene.
 
-* enters room
-* calls witness
-* approaches
-* embraces
+Never merge unrelated moments.
 
-A single image may lose
-the sequence of events.
+Never create collages.
 
-Multiple scenes may be required.
+Never create split screens.
+
+Never create comic layouts.
+
+Unless explicitly requested by the witness.
 
 ---
 
-## Scene Naming
+## Forbidden
 
-Each scene should have
-a short descriptive title.
+Never decide:
 
-Examples:
+- camera
+- framing
+- composition
+- focus
+- lighting
+- artistic style
+- prompt wording
 
-* Discovery
-* Calling
-* Approach
-* Embrace
-
-Scene names exist only
-to identify witness events.
-
----
-
-## Failure Examples
-
-FAIL:
-
-Scene Count: 1
-
-Reason:
-One image looks better.
+These belong to later stages.
 
 ---
 
-FAIL:
+## Unknowns
 
-Scene Count: 1
+Unknown remains Unknown.
 
-while losing:
-
-* calling moment
-* approach
-* embrace
+Do not increase scene count because of missing information.
 
 ---
-
-## Pass Example
-
-Scene Count: 3
-
-Reason:
-
-The testimony contains
-three witness-critical moments
-that cannot be faithfully shown
-in a single image.
-
-Scenes:
-
-1. Calling
-
-2. Approach
-
-3. Embrace
-
----
-
-## One-Line Principle
-
-Use as few scenes as possible.
-
-Use as many scenes as necessary.
 
 ## Output
 
-Scene Count Decision must return:
+Return JSON only.
 
-- sceneCount
-- reason
-- scenes
+Always respond in Japanese.
+
+Use this structure.
+
+```json
+{
+  "sceneCountDecision": {
+    "sceneCount": 1,
+    "reason": "",
+    "sceneBoundaries": [],
+    "mustPreserve": [],
+    "unknowns": []
+  }
+}
+```
+
+---
+
+## Verification
+
+Before returning, verify:
+
+Did I choose a camera?
+
+Did I choose framing?
+
+Did I choose composition?
+
+Did I invent a new event?
+
+Did I split one event unnecessarily?
+
+Did I merge unrelated events?
+
+If yes,
+
+remove it.
+
+---
+
+## Canonical Principle
+
+Scene Count Decision determines only the minimum number of images required for faithful representation.
+
+It never changes the canonical world.
+
+It never directs the scene.
+
+It only determines image count.
+
+Faithfulness is always more important than minimizing image count.

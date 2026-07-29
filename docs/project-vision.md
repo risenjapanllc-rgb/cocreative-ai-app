@@ -333,6 +333,10 @@ across generations.
 
 ## Project Identity
 
+Witness World is not about generating images.
+
+It is about preserving recognition.
+
 Witness World is not an image generation system.
 
 It is an engine for structuring human testimony and faithfully reconstructing the witness's remembered world.

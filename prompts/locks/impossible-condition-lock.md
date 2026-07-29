@@ -100,3 +100,26 @@ through
 The impossible condition
 must be visually recognizable
 in the final image.
+
+## No Visual Compensation
+
+Do not compensate
+for an impossible condition
+by changing another part
+of the testimony.
+
+Do not modify
+
+- the environment
+- the character
+- body proportions
+- clothing
+- architecture
+- camera position
+
+to make the impossible condition
+appear more realistic.
+
+Every other witnessed fact
+must remain unchanged.
+

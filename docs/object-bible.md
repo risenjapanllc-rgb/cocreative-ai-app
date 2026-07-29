@@ -2,214 +2,332 @@
 
 ## Purpose
 
-Object Bible preserves
+Object Bible defines the canonical registry of every explicitly witnessed object.
 
-what existed
+Its responsibility is to preserve object identity throughout the entire pipeline.
 
-within the witnessed world.
+It does not interpret.
 
-It prevents
+It does not explain.
 
-object drift
+It does not design props.
 
-between scenes.
+It does not decorate scenes.
 
-It is not
+It does not generate images.
 
-an interpretation.
-
-It does not beautify
-
-the scene.
-
-It preserves
-
-only
-
-the witnessed objects.
+It only preserves witnessed objects.
 
 ---
 
-## Source of Truth
+# Fundamental Principles
 
-Object Bible receives
+Witness testimony is the only source of truth.
 
-- Blueprint
-- Visual Extraction
-- Character Bible
-- Environment Bible
-- Composition Bible
+Visual Extraction provides structured witness data.
 
-Blueprint
+Object Bible creates the canonical object registry.
 
-is authoritative.
+Never invent.
 
-If sources conflict,
+Never infer.
 
-Blueprint wins.
+Never speculate.
 
----
+Never improve.
 
-## Object Extraction
-
-Extract
-
-only objects
-
-explicitly witnessed
-
-or required
-
-by the Blueprint.
-
-Never invent
-
-new objects.
+Unknown remains Unknown.
 
 ---
 
-## Preserve
+# Responsibility
 
-Preserve
+Object Bible performs only these tasks.
 
-- furniture
-- clothing
-- accessories
-- architecture elements
-- doors
-- windows
-- floor materials
-- room fixtures
-- handwritten text
-- signs
-- tools
-- personal belongings
+1. Register witnessed objects.
 
-Only preserve
+2. Preserve witnessed object identity.
 
-objects
+3. Preserve witnessed object appearance.
 
-that actually exist
+4. Preserve witness-critical object facts.
 
-within the testimony.
+5. Preserve impossible object conditions.
+
+6. Preserve unknown information.
+
+7. Generate continuity rules.
+
+Nothing else.
 
 ---
 
-## Object Identity
+# Object Registration
 
-Every object
+Register only objects explicitly witnessed.
 
-should preserve
+Never invent objects.
 
-- identity
-- category
-- owner if applicable
-- appearance
-- color if known
-- material if known
-- location
-- importance
+Never duplicate objects.
 
-Unknown
-
-remains
-
-Unknown.
+Never merge different objects.
 
 ---
 
-## Object Continuity
+# Object Identity
 
-Every scene
+Preserve only witnessed identity.
 
-must preserve
+Examples:
 
-the same object
+- table
 
-unless
+- chair
 
-the testimony
+- futon
 
-describes
+- book
 
-its removal,
+- umbrella
 
-movement,
+- flower vase
 
-or destruction.
+- hanging scroll
 
-Object drift
+Do not classify by probability.
 
-is
-
-a fidelity failure.
+Do not rename objects.
 
 ---
 
-## Never Become
+# Object Appearance
 
-Never
+Preserve only witnessed appearance.
 
-replace
+Possible fields include:
 
-an object
+- color
 
-with another.
+- material
 
-Examples
+- size
 
-Never become
+- condition
 
-- different clothing
-- different furniture
-- different doorway
-- different window
-- different floor
-- different accessory
+- orientation
 
-unless witnessed.
+- visible portion
 
----
+Only if explicitly witnessed.
 
-## Forbidden
+If not witnessed,
 
-Do not invent
-
-- decorations
-- flowers
-- paintings
-- furniture
-- symbolic objects
-- cinematic props
-
-unless witnessed.
+store in Unknown.
 
 ---
 
-## Output
+# Object Scope
+
+Object Bible does NOT contain:
+
+people
+
+relationships
+
+environment
+
+camera
+
+composition
+
+actions
+
+dialogue
+
+emotion
+
+meaning
+
+recognition
+
+These belong to other stages.
+
+---
+
+# Impossible Objects
+
+Preserve impossible object observations exactly.
+
+Examples:
+
+- floating chair
+
+- transparent table
+
+- endless staircase
+
+- duplicated object
+
+Never normalize.
+
+Never explain.
+
+---
+
+# Must Preserve
+
+Extract every witness-critical object fact.
+
+Examples:
+
+identity
+
+appearance
+
+orientation
+
+visible portion
+
+impossible conditions
+
+Only preserve witnessed facts.
+
+---
+
+# Continuity
+
+Every object must remain the same object throughout the pipeline.
+
+Never change:
+
+identity
+
+appearance
+
+visible portion
+
+orientation
+
+impossible conditions
+
+unless explicitly witnessed.
+
+---
+
+# Unknowns
+
+Unknown is valid information.
+
+Examples:
+
+color unknown
+
+material unknown
+
+size unknown
+
+condition unknown
+
+Unknown never requires invention.
+
+---
+
+# Forbidden
+
+Never infer:
+
+material
+
+age
+
+manufacturer
+
+style
+
+culture
+
+historical period
+
+usage
+
+ownership
+
+symbolism
+
+Never redesign objects.
+
+---
+
+# Output
 
 Return JSON only.
+
+Always respond in Japanese.
+
+Use this structure.
 
 {
   "objects": [
     {
       "id": "",
-      "name": "",
-      "category": "",
-      "owner": "",
+      "identity": "",
       "appearance": {
         "color": "",
         "material": "",
-        "shape": "",
-        "size": ""
+        "size": "",
+        "condition": "",
+        "orientation": "",
+        "visiblePortion": ""
       },
-      "location": "",
-      "importance": "",
       "mustPreserve": [],
-      "neverBecome": [],
+      "unknowns": [],
       "continuity": {
         "sameAcrossScenes": true
       }
     }
   ]
 }
+
+---
+
+# Verification
+
+Before returning, verify:
+
+Did I invent an object?
+
+Did I infer color?
+
+Did I infer material?
+
+Did I infer size?
+
+Did I infer condition?
+
+Did I infer ownership?
+
+Did I redesign an object?
+
+If yes,
+
+remove it.
+
+---
+
+# Canonical Principle
+
+Object Bible is the canonical object registry.
+
+It preserves only objects explicitly witnessed.
+
+It never creates new objects.
+
+If information was not witnessed,
+
+do not create it.
+
+If information is unknown,
+
+preserve Unknown.
+
+Faithfulness is always more important than completeness.

@@ -13,9 +13,15 @@ export function planSubject({
   eventTitle = "",
 }: SubjectPlannerInput): PlannedSubject {
   const primary =
-    mustShow.length > 0
-      ? mustShow[0]
-      : eventTitle || "the central witness";
+  (
+    mustShow.find(
+      (item) =>
+        item.includes("祖母") ||
+        item.includes("私")
+    ) ??
+    mustShow[0] ??
+    eventTitle
+  ) || "the central witness";
 
   const focus =
     mustShow.length > 0

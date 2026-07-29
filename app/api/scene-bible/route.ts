@@ -18,16 +18,14 @@ const sceneBiblePrompt = fs.readFileSync(
 
 type SceneBibleItem = {
   scene: number;
-  title: string;
-  purpose: string;
   characters: string[];
   environment: string;
   objects: string[];
+  spatialRelationships: string[];
   actions: string[];
   dialogue: string[];
-  viewpoint: string;
-  emotion: string;
   mustPreserve: string[];
+  unknowns: string[];
 };
 
 export async function POST(req: Request) {
@@ -56,19 +54,16 @@ Do not include explanations.
 Use exactly this JSON shape:
 
 {
-  "scenes": [
+  "scenes":[
     {
-      "scene": 1,
-      "title": "",
-      "purpose": "",
-      "characters": [],
-      "environment": "",
-      "objects": [],
-      "actions": [],
-      "dialogue": [],
-      "viewpoint": "",
-      "emotion": "",
-      "mustPreserve": []
+      "characters":[],
+      "environment":"",
+      "objects":[],
+      "spatialRelationships":[],
+      "actions":[],
+      "dialogue":[],
+      "mustPreserve":[],
+      "unknowns":[]
     }
   ]
 }
@@ -137,22 +132,12 @@ Use exactly this JSON shape:
           ).scenes
         : [];
 
-    const scenes: SceneBibleItem[] = result.map(
+        const scenes: SceneBibleItem[] = result.map(
       (item, index) => ({
         scene:
           typeof item.scene === "number"
             ? item.scene
             : index + 1,
-
-        title:
-          typeof item.title === "string"
-            ? item.title
-            : `Scene ${index + 1}`,
-
-        purpose:
-          typeof item.purpose === "string"
-            ? item.purpose
-            : "",
 
         characters: Array.isArray(item.characters)
           ? item.characters.filter(
@@ -173,6 +158,15 @@ Use exactly this JSON shape:
             )
           : [],
 
+        spatialRelationships: Array.isArray(
+          item.spatialRelationships
+        )
+          ? item.spatialRelationships.filter(
+              (value): value is string =>
+                typeof value === "string"
+            )
+          : [],
+
         actions: Array.isArray(item.actions)
           ? item.actions.filter(
               (value): value is string =>
@@ -187,20 +181,15 @@ Use exactly this JSON shape:
             )
           : [],
 
-        viewpoint:
-          typeof item.viewpoint === "string"
-            ? item.viewpoint
-            : "",
-
-        emotion:
-          typeof item.emotion === "string"
-            ? item.emotion
-            : "",
-
-        mustPreserve: Array.isArray(
-          item.mustPreserve
-        )
+        mustPreserve: Array.isArray(item.mustPreserve)
           ? item.mustPreserve.filter(
+              (value): value is string =>
+                typeof value === "string"
+            )
+          : [],
+
+        unknowns: Array.isArray(item.unknowns)
+          ? item.unknowns.filter(
               (value): value is string =>
                 typeof value === "string"
             )

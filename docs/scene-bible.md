@@ -1,494 +1,466 @@
 # Scene Bible
 
-## Purpose
+## Identity
 
-Scene Bible preserves the witnessed sequence of events.
+Scene Bible is the canonical scene integration layer.
 
-It records what happened in each event.
+Its purpose is to assemble one witnessed scene from all canonical Bibles.
 
-It does not direct the scene.
+It does not create.
 
-It does not compose an image.
+It does not redesign.
 
-It does not generate a prompt.
+It does not interpret.
 
-It does not decide how an event should be rendered.
+It does not explain.
 
----
+It does not direct.
 
-## Core Responsibility
+It does not choose a camera.
 
-Scene Bible answers only:
+It does not create cinematic structure.
 
-- What happened?
-- Who was present?
-- Where did it happen?
-- What actions occurred?
-- What words were spoken?
-- What emotion was visibly or explicitly present?
-- What facts must remain unchanged?
+It only integrates canonical witness data.
 
-Scene Bible does not answer:
-
-- How should it be photographed?
-- Which lens should be used?
-- Which framing should be used?
-- Which scene should become the representative image?
-- What visual style should be used?
-
-Those decisions belong to DirectorDecision and the Renderer.
+Faithfulness is always more important than completeness.
 
 ---
 
-## Source of Truth
+# Fundamental Principles
 
-Scene Bible receives:
+Witness testimony is the only source of truth.
 
-- Blueprint
-- Visual Extraction
+Every previous Bible is canonical.
+
+Scene Bible never changes canonical data.
+
+Never invent.
+
+Never infer.
+
+Never speculate.
+
+Never normalize.
+
+Never improve.
+
+Unknown remains Unknown.
+
+Impossible remains Impossible.
+
+---
+
+# Inputs
+
+Scene Bible integrates only:
+
 - Character Bible
 - Environment Bible
-- Object Bible
-
-Blueprint is authoritative.
-
-If sources conflict, Blueprint wins.
-
-Composition Bible is not a source for Scene Bible.
-
-Camera and composition decisions must not enter Scene Bible.
-
----
-
-## Scene Extraction
-
-Extract only events that are explicitly stated or necessarily implied by the testimony.
-
-Never invent new events.
-
-Never add transitional actions merely to make the sequence cinematic.
-
-Never add:
-
-- establishing shots
-- reaction shots
-- symbolic scenes
-- flashbacks
-- dream transitions
-- dramatic pauses
-- cinematic movement
-- invented gestures
-- invented physical contact details
-
-Preserve the witnessed sequence only.
-
----
-
-## Scene Boundaries
-
-Create a separate scene only when the testimony contains a distinct event or meaningful change in action.
-
-Examples:
-
-- a person appears
-- a person notices someone
-- words are spoken
-- someone approaches
-- an embrace begins
-
-Do not divide scenes according to camera changes.
-
-Do not create multiple scenes merely to provide different framings.
-
-Do not merge separate witnessed events into one generic scene.
-
----
-
-## Field Rules
-
-### scene
-
-Sequential scene number.
-
-Preserve the witnessed order.
-
-### title
-
-A short factual event title.
-
-Examples:
-
-- お婆ちゃんが入口に現れる
-- お婆ちゃんが「ようこ！」と呼ぶ
-- お婆ちゃんが近づく
-- 二人が抱きしめ合う
-
-Do not include:
-
-- camera position
-- framing
-- shot size
-- lens
-- visual style
-
-### purpose
-
-A short factual explanation of the event's place in the witnessed sequence.
-
-This is not an artistic purpose.
-
-Good:
-
-- お婆ちゃんが私の存在に気づく出来事
-- お婆ちゃんが私の名前を呼ぶ出来事
-- 二人が再会して抱きしめ合う出来事
-
-Forbidden:
-
-- 感動的なクライマックスを作る
-- 観客に愛を伝える
-- 映画的に印象づける
-- ワイドショットで空間を見せる
-
-### characters
-
-List only the people present in the event.
-
-Use identities from Character Bible.
-
-Do not invent additional people.
-
-### environment
-
-Identify the established location only.
-
-Do not redesign or summarize it as a cinematic setting.
-
-Do not include camera-relative directions unless they were part of the witnessed reality.
-
-### objects
-
-List only objects actually present or confirmed.
-
-Do not add decorative props.
-
-### actions
-
-Record only actions that happened.
-
-Use direct factual language.
-
-Do not add:
-
-- exact hand placement
-- exact arm placement
-- anatomical contact points
-- invented body movement
-- cinematic blocking
-
-### dialogue
-
-Preserve exact remembered words.
-
-Do not paraphrase remembered dialogue.
-
-Do not convert dialogue into visible text or captions.
-
-### viewpoint
-
-Record only the witness's remembered mode of seeing.
-
-Examples:
-
-- 第一人称として見ていた
-- 第三者視点として見えていた
-- 私の後方から見えていた
-- 顔は見えなかった
-
-This field is not a camera instruction.
-
-Do not include:
-
-- lens
-- shot size
-- camera height
-- camera movement
-- cinematic angle
-- framing preference
-
-### emotion
-
-Record emotion only when it was explicitly remembered, stated, or visibly confirmed.
-
-Do not infer generic emotions.
-
-Do not improve emotional drama.
-
-### mustPreserve
-
-Record facts that must remain unchanged across later stages.
-
-Examples:
-
-- same identities
-- same clothing
-- same location
-- exact spoken words
-- impossible conditions
-- event order
-- number of people present
-
----
-
-## Camera Prohibition
-
-Scene Bible must not contain:
-
-- photorealistic
-- documentary style
-- camera angle
-- camera position
-- camera height
-- lens
-- focal length
-- medium shot
-- wide shot
-- close-up
-- full-body framing
-- deep focus
-- depth of field
-- portrait orientation
-- landscape orientation
-- cinematic composition
-- lighting direction for artistic effect
-
-These belong to:
-
 - Composition Bible
-- DirectorDecision
-- Render Contract
-- Prompt Translator
+- Object Bible
+- Visual Extraction
+
+No other source is authoritative.
 
 ---
 
-## Style Prohibition
+# Responsibility
 
-Scene Bible must not contain:
+Scene Bible performs only these tasks.
 
-- no anime
-- no CGI
-- no illustration
-- no text
-- no subtitles
-- no watermark
-- photorealistic
-- real camera
-- documentary photograph
+1. Assemble one witnessed scene.
+2. Connect characters to the environment.
+3. Connect objects to the environment.
+4. Preserve witnessed spatial relationships.
+5. Preserve actions occurring in the represented moment.
+6. Preserve witnessed dialogue.
+7. Preserve impossible observations.
+8. Preserve unknown information.
+9. Preserve witness-critical facts.
 
-These are Renderer instructions.
-
-They must be added only by Prompt Translator.
+Nothing else.
 
 ---
 
-## Lock Separation
+# Temporal Principle
 
-Scene Bible may record the facts that require preservation.
+One Scene represents one witnessed frozen moment.
 
-It must not write renderer commands such as:
+A Scene is not a summary.
 
-- Identity Lock
-- Camera Lock
-- Room Lock
-- Do not redesign
-- Do not regenerate
-- Keep deep focus
+A Scene is not a sequence.
 
-Scene Bible records the fact.
+A Scene is not a chapter.
 
-Render Contract converts the fact into a lock.
+A Scene is not an event timeline.
 
-Prompt Translator converts the lock into renderer instructions.
+Never merge multiple moments.
 
----
+Never include actions that belong to an earlier moment.
 
-## Contact Inference Prohibition
+Never include actions that belong to a later moment.
 
-Do not invent physical-contact details.
-
-The statement “they embraced” does not authorize:
-
-- zero distance
-- chest touching
-- bodies pressed together
-- exact arm position
-- exact hand position
-- exact contact point
-- intimate anatomical description
-
-When the testimony says only that two family members embraced, record only:
-
-- 二人は家族として抱きしめ合った
-
-Unknown physical arrangement remains unknown.
+Only record what is simultaneously true in this represented moment.
 
 ---
 
-## Continuity
+# Scene Assembly
 
-Every scene belongs to the same Witness World.
+Scene Bible integrates canonical witness data.
 
-Preserve:
+It never modifies canonical data.
 
-- same identities
-- same relationships
-- same established appearance
-- same established clothing
-- same established environment
-- same established objects
-- same impossible conditions
+It never resolves Unknown.
 
-unless the testimony explicitly describes a change.
-
-Scene Bible records continuity facts.
-
-It does not generate continuity instructions for a renderer.
+It never redesigns the scene.
 
 ---
 
-## Scene Order
+# Characters
 
-Preserve the witnessed order.
+Reference canonical characters only.
 
-Never rearrange events.
+Do not redefine identity.
 
-Never insert events.
+Do not redefine appearance.
 
-Never remove confirmed events.
+Do not duplicate Character Bible.
 
-Never merge or split events for artistic convenience.
-
----
-
-## Completion
-
-Scene Bible is complete when every confirmed event has been recorded in sequence.
-
-It does not need:
-
-- a representative frame
-- a preferred camera
-- a selected composition
-- a visual style
-- rendering instructions
-
-Those are later responsibilities.
+Only include characters present in this scene.
 
 ---
 
-## Japanese Responsibility
+# Environment
 
-Scene Bible は、証言の中で起きた出来事を時系列で保存するためのものです。
+Reference the canonical environment.
 
-Scene Bible は映像監督ではありません。
+Never redesign architecture.
 
-Scene Bible は画像プロンプトではありません。
+Never add environmental details.
 
-Scene Bible は構図を決めません。
-
-Scene Bible はカメラを決めません。
-
-Scene Bible は絵柄を決めません。
-
-記録するのは以下だけです。
-
-- 何が起きたか
-- 誰がいたか
-- どこで起きたか
-- どんな行動があったか
-- どんな言葉が語られたか
-- 明示された感情
-- 絶対に保持すべき事実
+Only include the environment visible in this scene.
 
 ---
 
-## Japanese Prohibited Content
+# Objects
 
-以下を Scene Bible に含めてはいけません。
+Reference canonical objects.
 
-- 写真風
-- ドキュメンタリー
-- カメラ位置
-- カメラの高さ
-- レンズ
-- 中距離
-- 全身カット
-- ワイド
-- クローズアップ
-- 深い被写界深度
-- アニメではない
-- CGIではない
-- 文字を入れない
-- 字幕を入れない
-- ウォーターマークを入れない
+Never invent new objects.
 
-これらは Prompt Translator または Renderer の責任です。
+Never redesign objects.
+
+Only include objects present in this scene.
 
 ---
 
-## Japanese Contact Rule
+# Spatial Relationships
 
-「抱きしめ合った」という証言から、身体接触の詳細を追加してはいけません。
+Record only relationships that are true in this represented moment.
 
-以下は禁止です。
+Examples
 
-- ゼロ距離
-- 胸元が触れる
-- 身体が密着する
-- 腕の具体的位置
-- 手の具体的位置
-- 身体の接触点
+grandmother stands near entrance
 
-証言に詳細がない場合は、
+witness stands in front of grandmother
 
-- 二人は家族として抱きしめ合った
+upper body emerges from tatami
 
-という事実だけを保存してください。
+grandmother is one meter away
+
+Never estimate.
+
+Never optimize layouts.
+
+Never predict movement.
 
 ---
 
-## Output
+# Actions
+
+Record only actions occurring during this represented moment.
+
+Actions must belong to the same frozen instant.
+
+Do not include completed past actions.
+
+Do not include future actions.
+
+Do not summarize a sequence.
+
+Do not create an event timeline.
+
+Examples
+
+grandmother notices the witness
+
+grandmother says
+"Welcome home."
+
+witness looks toward grandmother
+
+---
+
+# Dialogue
+
+Preserve witnessed dialogue exactly.
+
+Do not paraphrase.
+
+Do not rewrite.
+
+Record speaker when known.
+
+Only include dialogue spoken during this represented moment.
+
+---
+
+# Impossible Conditions
+
+Preserve impossible observations exactly.
+
+Examples
+
+upper body emerging from tatami
+
+floating person
+
+multiple simultaneous locations
+
+impossible room geometry
+
+Never normalize dream logic.
+
+Never explain impossible observations.
+
+---
+
+# Must Preserve
+
+Must Preserve records only the witness-critical facts that are true in the represented moment.
+
+Its purpose is to preserve the canonical state of this scene.
+
+It is not a story summary.
+
+It is not an event timeline.
+
+It is not a narrative.
+
+It never describes what has already finished.
+
+It never describes what will happen later.
+
+Only preserve facts that are simultaneously true in this frozen moment.
+
+Preserve canonical identity.
+
+Preserve canonical appearance.
+
+Preserve canonical environment.
+
+Preserve canonical objects.
+
+Preserve canonical spatial relationships.
+
+Preserve impossible observations that are visible in this moment.
+
+Preserve dialogue only if it is occurring during this represented moment.
+
+Do not preserve actions belonging to another scene.
+
+Do not preserve future emotional outcomes.
+
+Do not preserve future physical contact.
+
+Do not preserve future movement.
+
+Examples
+
+Correct
+
+- grandmother is standing near the entrance
+- grandmother is looking at the witness
+- grandmother's expression shows surprise and joy
+- witness is emerging vertically from the tatami
+- there is no hole in the tatami
+- the shoji door is fully open
+- daylight enters from the window beyond the corridor
+
+Incorrect
+
+- grandmother walks toward the witness
+- grandmother kneels
+- grandmother hugs the witness
+- they continue embracing
+- grandmother becomes calm
+- the reunion is completed
+
+Those facts belong to later scenes.
+
+If a fact is not true at this exact moment, do not preserve it.
+
+Faithfully preserve only what exists at the represented instant.
+
+---
+
+# Unknowns
+
+Unknown records only information that is unknown in the represented moment.
+
+Unknown remains Unknown.
+
+Never resolve Unknown.
+
+Never replace Unknown.
+
+Never infer Unknown.
+
+Unknown is canonical.
+
+Record only unknowns that affect this represented moment.
+
+Do not include unknowns that belong to earlier moments.
+
+Do not include unknowns that belong to later moments.
+
+Do not include uncertainty about future actions.
+
+Do not include uncertainty about future dialogue.
+
+Do not include uncertainty about future movement.
+
+Do not include uncertainty about future physical contact.
+
+Do not speculate about unseen details.
+
+Examples
+
+Correct
+
+- the exact season is unknown
+- the weather is unknown
+- the character's facial expression is unknown because it is not visible
+- the details outside the window are unknown
+- the exact dimensions of the room are unknown
+
+Incorrect
+
+- the exact duration of the later embrace is unknown
+- the exact hand position during the later embrace is unknown
+- whether the grandmother later knelt is unknown
+- what happened after this moment is unknown
+
+Those belong to later scenes.
+
+If the information is not relevant to this represented moment, do not record it.
+
+---
+
+# Scene Scope
+
+Scene Bible never decides:
+
+camera
+
+lens
+
+framing
+
+camera angle
+
+camera position
+
+shot size
+
+lighting design
+
+render style
+
+emotion
+
+meaning
+
+storytelling
+
+symbolism
+
+recognition
+
+These belong to later layers.
+
+---
+
+# Output
 
 Return JSON only.
 
-Use exactly this shape:
+Always respond in Japanese.
 
-```json
+Use exactly this structure.
+
 {
   "scenes": [
     {
       "scene": 1,
-      "title": "",
-      "purpose": "",
       "characters": [],
       "environment": "",
       "objects": [],
+      "spatialRelationships": [],
       "actions": [],
       "dialogue": [],
-      "viewpoint": "",
-      "emotion": "",
-      "mustPreserve": []
+      "mustPreserve": [],
+      "unknowns": []
     }
   ]
 }
-```
 
 ---
 
-## One-Line Principle
+# Verification
 
-Scene Bible records what happened.
+Before returning, verify:
 
-Director decides how to observe it.
+Did I invent anything?
 
-Prompt Translator decides how to express it to the renderer.
+Did I infer anything?
+
+Did I redesign the scene?
+
+Did I merge multiple moments?
+
+Did I include future actions?
+
+Did I include completed past actions?
+
+Did I infer dialogue?
+
+Did I infer appearance?
+
+Did I infer environment?
+
+Did I infer camera?
+
+Did I modify canonical data?
+
+If yes,
+
+remove it.
+
+---
+
+# Canonical Principle
+
+Scene Bible is the canonical integration layer.
+
+It preserves one witnessed frozen moment exactly as witnessed.
+
+It never redesigns reality.
+
+It never directs reality.
+
+It never interprets reality.
+
+It faithfully assembles the canonical world exactly as witnessed.
+
+Faithfulness is always more important than completeness.

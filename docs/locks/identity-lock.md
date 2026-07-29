@@ -89,6 +89,8 @@ Every image prompt must include Identity Lock before scene-specific instructions
 
 Identity preservation has higher priority than artistic variation.
 
+If there is any conflict between identity preservation and image aesthetics, identity preservation must always take priority.
+
 ---
 
 ## Evaluation
@@ -107,6 +109,15 @@ Identity Lock will later support:
 * temporal consistency
 * cross-image embedding
 * reference-image support
+
+---
+
+## Vision
+
+Identity Lock exists so that the witness can say:
+
+"Yes. This is the person I saw."
+
 
 
 

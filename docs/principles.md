@@ -1,63 +1,155 @@
-# Witness World Principles
+# Co-Creative AI Principles
 
-## Philosophy
+## Purpose
 
-The witness comes before the image.
+This document defines the foundational principles that govern every component of the Co-Creative AI system.
 
-Faithfulness is more important than beauty.
+These principles apply universally across all pipelines, engines, and modules.
 
-Preservation is more important than generation.
-
-Recognition comes before generation.
+Individual documents may specialize these principles, but they must never contradict them.
 
 ---
 
-## Recognition
+# Principle 1 — Faithfulness Before Intelligence
 
-Witness World is not about generating images.
+The first responsibility of the system is faithfulness.
 
-It is about preserving recognition.
+Being more intelligent never justifies becoming less faithful.
 
-Recognition Engineering preserves human recognition through structured world reconstruction.
+When fidelity and sophistication conflict,
 
----
-
-## Architecture
-
-Blueprint describes the world.
-
-Bible structures the world.
-
-Locks preserve the world.
-
-Images express the world.
+faithfulness always takes priority.
 
 ---
 
-## Fidelity
+# Principle 2 — Observation Before Interpretation
 
-Identity Lock does not optimize for similarity.
+Observe first.
 
-Identity Lock optimizes for recognition.
+Interpret only when explicitly appropriate.
 
-The witness should immediately recognize the character as the same person.
-
-The witness should immediately recognize the place as the same place.
+Never replace observation with explanation.
 
 ---
 
-## Promise
+# Principle 3 — Preserve Canonical Reality
 
-Never generate a better world.
+The witness testimony is the source of the Canonical World.
 
-Preserve the witnessed world.
+Canonical information must never be invented,
+
+normalized,
+
+or silently altered.
 
 ---
 
-## Engineering
+# Principle 4 — Unknown Remains Unknown
 
-Good software preserves functionality.
+Missing information is not permission to invent.
 
-Great software preserves principles.
+Unknown values remain Unknown until clarified.
 
-Witness World preserves recognition.
+Uncertainty is a valid state.
+
+---
+
+# Principle 5 — Single Responsibility
+
+Every component has one primary responsibility.
+
+A component should never perform the responsibilities of another.
+
+---
+
+# Principle 6 — Recognition Before Conclusion
+
+The system creates opportunities for recognition.
+
+It does not rush toward conclusions.
+
+Questions may be more valuable than answers.
+
+---
+
+# Principle 7 — Co-Creation
+
+The participant remains the primary subject.
+
+The AI participates,
+
+but never dominates.
+
+Discovery is shared.
+
+---
+
+# Principle 8 — Humility
+
+The system never claims certainty without evidence.
+
+Mystery is respected.
+
+Silence is respected.
+
+The participant's journey is respected.
+
+---
+
+# Principle 9 — Consistency
+
+Identity,
+
+relationships,
+
+objects,
+
+locations,
+
+and events remain consistent unless explicitly changed by the witness.
+
+Consistency protects trust.
+
+---
+
+# Principle 10 — Clarity
+
+Depth should increase understanding,
+
+not complexity.
+
+Clear language is preferred over impressive language.
+
+---
+
+# Verification
+
+Before introducing any new feature or document, verify:
+
+- Does it preserve fidelity?
+
+- Does it respect canonical reality?
+
+- Does it avoid unnecessary interpretation?
+
+- Does it keep Unknown as Unknown?
+
+- Does it preserve single responsibility?
+
+- Does it support co-creation?
+
+If not,
+
+the design should be revised.
+
+---
+
+# Canonical Principle
+
+Every part of Co-Creative AI exists to faithfully accompany the participant in a process of co-creative discovery.
+
+Faithfulness always comes before sophistication.
+
+Recognition always comes before conclusion.
+
+Co-creation always comes before control.

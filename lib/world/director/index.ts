@@ -18,6 +18,6 @@ export function buildDirectorDecision(input: DirectorPlannerInput) {
 
     action: planAction(input),
 
-    forbidden: planForbidden(input),
+    forbidden: planForbidden(),
   };
 }

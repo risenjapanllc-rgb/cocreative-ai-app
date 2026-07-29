@@ -1,215 +1,180 @@
-# Image Resonance Principle
+# Image Resonance
 
-Image Fidelity is not determined solely
-by object accuracy.
+## Purpose
 
-An image may correctly depict:
+Image Resonance evaluates whether a generated image evokes the canonical witness experience.
 
-- people
-- places
-- objects
-- actions
+Its responsibility is only to evaluate experiential resonance.
 
-and still feel wrong.
+It does not evaluate canonical accuracy.
 
-The participant's response
-is part of image evaluation.
+It does not modify the image.
 
-## Core Question
+It does not generate prompts.
+
+It only evaluates whether the image resonates with the lived experience described in the testimony.
+
+---
+
+## Position
+
+Canonical World
+↓
+Image Prompt Fidelity
+↓
+Image Generation
+↓
+Visual Fidelity Check
+↓
+Image Resonance
+↓
+Image Feedback Loop
+
+---
+
+## Fundamental Principle
+
+A visually accurate image is not necessarily an experientially faithful image.
+
+Resonance measures whether the image communicates the witness's lived experience.
+
+---
+
+## Inputs
+
+Image Resonance receives:
+
+- Witness Testimony
+- Generated Image
+- Visual Fidelity Check
+
+No other source is authoritative.
+
+---
+
+## Responsibility
+
+Image Resonance performs only these tasks.
+
+1. Evaluate experiential resonance.
+
+2. Identify elements that weaken the witness experience.
+
+3. Identify elements that strengthen the witness experience without altering canonical facts.
+
+Nothing else.
+
+---
+
+## Evaluation Criteria
+
+### Experiential Resonance
 
 Ask:
 
-"Does the participant recognize
-their testimony in the image?"
+- Does the image feel like the witness's experience?
 
-This question precedes
-technical image evaluation.
+- Does the emotional weight arise naturally from the testimony?
 
-## Object Fidelity
+Do not require dramatic presentation.
 
-Object Fidelity asks:
+---
 
-- Are the visible elements correct?
-- Are the objects present?
-- Is the scene technically accurate?
+### Witness Perspective
 
-Object Fidelity is important.
+Verify that the image preserves the witness's experiential perspective.
 
-Object Fidelity is not sufficient.
+Do not evaluate cinematic beauty.
 
-## Character Fidelity
+---
 
-Character Fidelity asks:
+### Emotional Authenticity
 
-- Does the person feel like the person in the testimony?
-- Does the atmosphere of the person match the testimony?
-- Does the posture, expression, manner, and presence fit?
-- Does the cultural and regional context shape the person appropriately?
+Evaluate whether the emotional tone emerges from the canonical testimony.
 
-A person is not defined only by:
+Never exaggerate emotion.
 
-- age
-- gender
-- clothing
-- relationship
+Never suppress emotion.
 
-A person also carries:
+---
 
-- atmosphere
-- manner
-- dignity
-- temperament
-- cultural context
-- regional feeling
+### Canonical Respect
 
-## Relationship Does Not Determine Appearance
+Resonance must never override canonical fidelity.
 
-Family roles do not determine visual appearance.
+If resonance conflicts with the Canonical World,
 
-Grandmother does not mean elderly.
+the Canonical World always takes priority.
 
-Grandfather does not mean old.
+---
 
-Mother does not mean middle-aged.
+## Unknown
 
-Child does not mean young-looking.
+Unknown remains Unknown.
 
-Relationship describes who someone is.
+Do not infer emotional states that were never described.
 
-Testimony describes how they appeared.
+---
 
-Testimony takes priority.
+## Forbidden
 
-## Cultural and Regional Atmosphere
+Never evaluate:
 
-Regional context may shape
-the atmosphere of a person.
+- artistic style
+- technical rendering quality
+- personal taste
+- cinematic appeal
 
-For example:
+unless they directly affect experiential resonance.
 
-- Kyoto may suggest refinement, calmness, restraint, quiet dignity.
-- Tokyo Fukagawa may suggest Edo-style clarity, briskness, directness.
-- Osaka may suggest warmth, liveliness, expressive familiarity.
-- Tokyo Katsushika may suggest downtown simplicity and approachability.
+---
 
-These are not rigid stereotypes.
+## Output
 
-They are contextual atmospheres.
+Return JSON only.
 
-Use them only when they support
-the testimony.
+Always respond in Japanese.
 
-Do not reduce people
-to caricatures.
+Use this structure.
 
-Do not exaggerate regional traits.
+```json
+{
+  "imageResonance": {
+    "resonates": true,
+    "strengths": [],
+    "weaknesses": [],
+    "reason": "",
+    "unknowns": []
+  }
+}
+```
 
-Preserve dignity.
+---
 
-## Witness Fidelity
+## Verification
 
-Witness Fidelity asks:
+Before returning, verify:
 
-- Does the image preserve testimony?
-- Does the participant feel represented?
-- Does the image resonate with what remained?
+Did I confuse resonance with canonical accuracy?
 
-An image may have high Object Fidelity
-and low Witness Fidelity.
+Did I invent emotions?
 
-An image may depict correct objects
-and still fail the testimony.
+Did I prioritize aesthetics over testimony?
 
-## Participant Response
+Did I reinterpret the witness experience?
 
-Participant reactions are valid evaluation signals.
+If yes,
 
-Examples:
+remove it.
 
-- "That's it."
-- "Close."
-- "Something feels wrong."
-- "That's not them."
-- "That feels strange."
-- "That feels unpleasant."
+---
 
-These responses should not be dismissed.
+## Canonical Principle
 
-They provide information
-about image resonance.
+Image Resonance evaluates whether the generated image communicates the witness's lived experience.
 
-## Resonance Before Validation
+It never changes the Canonical World.
 
-Before asking:
+It never changes the testimony.
 
-"Is the image correct?"
-
-ask:
-
-"Does the image resonate?"
-
-A technically correct image
-may fail resonance.
-
-An imperfect image
-may resonate deeply.
-
-## Pattern Recognition
-
-When an image feels wrong,
-do not immediately modify objects.
-
-First observe:
-
-- what feels wrong
-- what feels missing
-- what feels unfamiliar
-- what feels unlike the testimony
-- what atmosphere is wrong
-- what character quality is missing
-
-Make the pattern visible.
-
-Do not force interpretation.
-
-## Fidelity Over Stereotype
-
-If there is a conflict between:
-
-- testimony
-- cultural expectation
-- social stereotype
-- visual cliché
-
-testimony always wins.
-
-The system must preserve
-what was witnessed,
-not what is statistically expected.
-
-## Image Fidelity Check
-
-Before validating an image, ask:
-
-1. Are the objects correct?
-
-2. Is the person visually faithful?
-
-3. Does the character atmosphere fit?
-
-4. Is any stereotype overriding testimony?
-
-5. Does the participant recognize
-   their testimony in the image?
-
-If not,
-
-the image fails.
-
-## One-Line Principle
-
-Image fidelity is not only
-what is shown.
-
-It is whether the testimony
-is recognizable in what is shown.
+Experiential resonance is evaluated only after canonical fidelity has been confirmed.

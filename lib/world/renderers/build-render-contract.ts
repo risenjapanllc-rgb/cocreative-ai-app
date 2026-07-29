@@ -2,11 +2,11 @@ import { DirectorDecision } from "../director";
 import { WitnessWorld } from "../world-builder";
 
 import {
-  buildRenderContract,
   RenderContract,
 } from "./render-contract";
 
-type UnknownRecord = Record<string, unknown>;
+type UnknownRecord =
+  Record<string, unknown>;
 
 function isRecord(
   value: unknown
@@ -47,9 +47,13 @@ function asStringArray(
 }
 
 function pushUnique(
-  target: string[],
+  target: string[] | undefined,
   ...values: Array<string | undefined>
 ) {
+  if (!target) {
+    return;
+  }
+
   for (const value of values) {
     if (
       value &&
@@ -61,9 +65,13 @@ function pushUnique(
 }
 
 function pushUniqueList(
-  target: string[],
-  values: string[]
+  target: string[] | undefined,
+  values: string[] | undefined
 ) {
+  if (!target || !values) {
+    return;
+  }
+
   for (const value of values) {
     pushUnique(target, value);
   }
@@ -89,10 +97,12 @@ function getCharacterItems(
       world.characters.characters
     ) &&
     Array.isArray(
-      world.characters.characters.characters
+      world.characters.characters
+        .characters
     )
   ) {
-    return world.characters.characters.characters;
+    return world.characters.characters
+      .characters;
   }
 
   if (
@@ -145,8 +155,8 @@ function addCharacters(
 
     if (isRecord(item.appearance)) {
       for (
-        const [key, value]
-        of Object.entries(item.appearance)
+        const [key, value] of
+        Object.entries(item.appearance)
       ) {
         const text = asString(value);
 
@@ -232,8 +242,8 @@ function collectStrings(
 
     if (isRecord(current)) {
       for (
-        const item
-        of Object.values(current)
+        const item of
+        Object.values(current)
       ) {
         visit(item);
 
@@ -284,11 +294,18 @@ export function buildRenderContractFromWorld({
   world: WitnessWorld;
   decision: DirectorDecision;
 }): RenderContract {
-  const contract =
-    buildRenderContract();
+  const contract: RenderContract = {
+  identity: [],
+  environment: [],
+  impossible: [],
+  continuity: [],
+  action: [],
+  emotion: [],
 
+  coreVisualFacts: [],
+};
   // ==========================
-  // Established World
+  // Established World Facts
   // ==========================
 
   addCharacters(contract, world);
@@ -310,7 +327,7 @@ export function buildRenderContractFromWorld({
   );
 
   // ==========================
-  // Current Scene Only
+  // Current Scene Facts
   // ==========================
 
   const currentScene =
@@ -320,82 +337,61 @@ export function buildRenderContractFromWorld({
     );
 
   if (currentScene) {
-    pushUnique(
-      contract.action,
-      asString(currentScene.title),
-      ...asStringArray(
-        currentScene.actions
-      )
-    );
-
-    pushUnique(
-      contract.emotion,
-      asString(
-        currentScene.emotion
-      )
-    );
-
-    pushUniqueList(
-      contract.continuity,
-      asStringArray(
-        currentScene.mustPreserve
-      )
-    );
-
-    pushUniqueList(
-      contract.continuity,
-      asStringArray(
-        currentScene.objects
-      )
-    );
-  }
-
-  // ==========================
-  // Director Observation
-  // ==========================
-
   pushUnique(
     contract.action,
-    `Current event: ${decision.currentEvent}`,
-    `Visible action: ${decision.action.visible}`
+    asString(currentScene.title)
   );
 
   pushUnique(
     contract.emotion,
-    decision.action.emotional
-      ? `Current emotion: ${decision.action.emotional}`
-      : undefined
-  );
-
-  /*
-    Camera は現在の Translator との互換性のため、
-    一時的に Render Contract に保持する。
-
-    次の段階で DirectorDecision を
-    Translator に直接渡す形へ移す。
-  */
-  pushUnique(
-    contract.camera,
-    `Viewpoint: ${decision.camera.viewpoint}`,
-    `Position: ${decision.camera.position}`,
-    `Height: ${decision.camera.height}`,
-    `Framing: ${decision.camera.framing}`
+    asString(
+      currentScene.emotion
+    )
   );
 
   pushUniqueList(
     contract.continuity,
-    decision.mustShow
+    asStringArray(
+      currentScene.mustPreserve
+    )
   );
+
+  pushUniqueList(
+    contract.continuity,
+    asStringArray(
+      currentScene.objects
+    )
+  );
+}
+
+  // ==========================
+  // Director Current Moment
+  // ==========================
+
+  pushUnique(
+    contract.action,
+    decision.currentEvent,
+    decision.timing.moment
+  );
+
+  pushUniqueList(
+  contract.coreVisualFacts,
+  decision.mustShow.filter(
+    (item) =>
+      item.includes("不可能条件") ||
+      item
+        .toLowerCase()
+        .includes("impossible condition")
+  )
+);
 
   pushUniqueList(
     contract.impossible,
     decision.mustNotShow
   );
 
-  pushUniqueList(
-    contract.continuity,
-    decision.forbidden
-  );
+
+
 
   console.log(
     "RENDER CONTRACT =",

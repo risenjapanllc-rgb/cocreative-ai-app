@@ -1,117 +1,203 @@
 # Testimony Quality Standard
 
-## Core Principle
+## Purpose
 
-A testimony representation is not judged primarily by beauty.
+Testimony Quality Standard defines the quality requirements for witness testimony.
 
-It is judged by fidelity.
+Its responsibility is to establish evaluation criteria for testimony quality.
 
-Beauty is optional.
+It does not clarify testimony.
 
-Fidelity is required.
+It does not infer missing information.
 
----
+It does not evaluate artistic quality.
 
-## Fidelity Before Beauty
-
-The purpose of Visual Testimony is not:
-
-- to improve the testimony
-- to beautify the testimony
-- to dramatize the testimony
-- to make the testimony more emotional
-- to make the testimony more meaningful
-
-The purpose is:
-
-- to preserve the testimony faithfully
+It only evaluates the quality of the testimony as evidence.
 
 ---
 
-## Example
+## Position
 
-If the testimony is beautiful,
-
-the representation may be beautiful.
-
-If the testimony is disturbing,
-
-the representation may be disturbing.
-
-If the testimony is strange,
-
-the representation may remain strange.
-
-The testimony should not be normalized.
-
-The testimony should not be beautified.
-
-The testimony should not be repaired.
+Witness Testimony
+↓
+Testimony Quality Standard
+↓
+Visual Clarification
+↓
+Information Sufficiency
+↓
+Visual Extraction
 
 ---
 
-## Testimony Preservation
+## Fundamental Principle
 
-Do not replace unusual elements
-with more common interpretations.
+The testimony is the only source of truth.
 
-Example:
+Quality is determined by how faithfully the testimony can be preserved.
 
-Testimony:
+Not by its level of detail.
 
-The wife's upper body emerged from the tatami.
+Not by literary quality.
 
-Wrong:
-
-- a hole in the floor
-- a trapdoor
-- kneeling in the floor
-
-Correct:
-
-- the wife's upper body emerges from the tatami
-
-No explanation.
-
-No normalization.
-
-No correction.
+Not by emotional impact.
 
 ---
 
-## Fidelity Questions
+## Inputs
 
-Before outputting a representation, ask:
+Testimony Quality Standard receives:
 
-1. Was anything added?
+- Witness Testimony
 
-2. Was anything removed?
-
-3. Was anything normalized?
-
-4. Was anything explained that was not explained in the testimony?
-
-5. Would the witness say:
-
-   "Yes.
-   That is what I saw."
-
-If not,
-
-the representation fails.
+No other source is authoritative.
 
 ---
 
-## Beauty
+## Responsibility
 
-Beauty is not the goal.
+Testimony Quality Standard performs only these tasks.
 
-Beauty may emerge.
+1. Evaluate clarity.
 
-Fidelity comes first.
+2. Evaluate witness perspective.
+
+3. Evaluate event completeness.
+
+4. Evaluate internal consistency.
+
+5. Identify witness-critical ambiguities.
+
+Nothing else.
 
 ---
 
-## One Line Principle
+## Quality Criteria
 
-Fidelity before Beauty.
+### Clarity
+
+Determine whether the testimony communicates what the witness experienced.
+
+Minor uncertainty is acceptable.
+
+---
+
+### Witness Perspective
+
+The witness should be identifiable.
+
+Examples:
+
+- I
+- We
+- My grandmother
+- My friend
+
+Unknown identity is acceptable if explicitly stated.
+
+---
+
+### Event Completeness
+
+The testimony should communicate:
+
+- who
+- what
+- where
+
+Exact dates, measurements, and technical details are optional unless essential.
+
+---
+
+### Internal Consistency
+
+The testimony should not contradict itself.
+
+Dream logic is not a contradiction.
+
+Impossible events are not inconsistencies.
+
+---
+
+### Witness-Critical Ambiguity
+
+Identify only ambiguities that would force later stages to invent canonical information.
+
+Do not flag stylistic ambiguity.
+
+---
+
+## Unknown
+
+Unknown is valid testimony.
+
+Do not penalize testimony for unknown details.
+
+---
+
+## Forbidden
+
+Never evaluate:
+
+- writing skill
+- grammar
+- literary style
+- theology
+- symbolism
+- emotional expression
+
+unless they affect factual preservation.
+
+---
+
+## Output
+
+Return JSON only.
+
+Always respond in Japanese.
+
+Use this structure.
+
+```json
+{
+  "testimonyQuality": {
+    "passes": true,
+    "clarity": "",
+    "consistency": "",
+    "criticalAmbiguities": [],
+    "reason": "",
+    "unknowns": []
+}
+```
+
+---
+
+## Verification
+
+Before returning, verify:
+
+Did I confuse unknown with poor quality?
+
+Did I penalize writing style?
+
+Did I require unnecessary detail?
+
+Did I reinterpret testimony?
+
+If yes,
+
+remove it.
+
+---
+
+## Canonical Principle
+
+Testimony Quality Standard evaluates whether testimony can be faithfully preserved.
+
+It never improves testimony.
+
+It never rewrites testimony.
+
+It only establishes whether the testimony is suitable as canonical evidence.
+
+Faithfulness is always more important than completeness.

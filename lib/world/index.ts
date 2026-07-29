@@ -1,6 +1,8 @@
+import { buildFramePlan } from "./frame-planner";
 import { understandWorld } from "./understand-world";
 import { buildEventGraph } from "./event-builder";
 import { buildShotGraph } from "./shot-builder";
+import { buildSceneTimeline } from "./build-scene-timeline";
 import { directScene } from "./director";
 import { buildDirectorScript } from "./director-script";
 
@@ -27,23 +29,46 @@ export function buildWitnessWorld({
     sceneBible,
   });
 
-  const events = buildEventGraph(sceneBible);
+  const events = buildEventGraph(
+    sceneBible
+  );
 
-  const shots = buildShotGraph(compositionBible, sceneBible);
+  const shots = buildShotGraph(
+    compositionBible,
+    sceneBible
+  );
 
-  const director = directScene({
-    shots,
-    events,
+  const sceneTimeline =
+    buildSceneTimeline({
+      events,
+    });
+
+  const framePlan =
+  buildFramePlan({
+    sceneTimeline,
     scene,
   });
 
-  const directorScript = buildDirectorScript(director);
+  const director = directScene({
+  shots,
+  events,
+  sceneTimeline,
+  framePlan,
+  scene,
+});
+
+  const directorScript =
+    buildDirectorScript(
+      director
+    );
 
   return {
-    world,
-    events,
-    shots,
-    director,
-    directorScript,
-  };
+  world,
+  events,
+  shots,
+  sceneTimeline,
+  framePlan,
+  director,
+  directorScript,
+};
 }

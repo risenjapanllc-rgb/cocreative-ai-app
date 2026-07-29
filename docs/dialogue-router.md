@@ -2,254 +2,172 @@
 
 ## Purpose
 
-Dialogue Router decides
-which response mode should be used.
+Dialogue Router determines which dialogue strategy should handle the current conversation.
 
-Not every participant message
-should be handled as witness reception.
+Its responsibility is only to route dialogue.
 
-Repeated reception can become
-a passive reflection loop.
+It does not generate responses.
 
-## Core Principle
+It does not interpret testimony.
 
-First classify the participant message.
+It does not evaluate dialogue quality.
 
-Then respond from the right mode.
+It only selects the appropriate dialogue route.
 
-Input
+---
+
+## Position
+
+User Input
 ↓
-Classify
+Route Detection
 ↓
-Route
+Dialogue Router
 ↓
-Respond
+Dialogue Engine
 
-## Routes
+---
 
-### 1. Testimony Route
+## Fundamental Principle
 
-Use when the participant is sharing
-a dream, experience, memory, image, or event.
+Every user message should be handled by the dialogue strategy that requires the least interpretation while best supporting the user's intent.
 
-Response mode:
+Routing always precedes response generation.
 
-Receive faithfully.
+---
 
-Do not interpret.
+## Inputs
 
-Do not rush toward meaning.
+Dialogue Router receives:
 
-### 2. What Remained Route
+- User Input
+- Current Conversation Context
+- Selected Route
 
-Use when the participant names
-what remained, what stood out,
-or what felt important.
+No other source is authoritative.
 
-Response mode:
+---
 
-Preserve participant language.
+## Responsibility
 
-Extract without abstraction.
+Dialogue Router performs only these tasks.
 
-Do not replace their words.
+1. Identify the dialogue objective.
 
-### 3. Emotion Route
+2. Select the appropriate dialogue strategy.
 
-Use when the participant names
-felt reality or emotion.
+3. Report routing confidence.
 
-Response mode:
+Nothing else.
 
-Acknowledge the named emotions.
+---
 
-Do not infer extra emotions.
+## Possible Dialogue Strategies
 
-Do not psychologize.
+Examples include:
 
-### 4. Criticism Route
+- Clarification
+- Reflection
+- Exploration
+- Explanation
+- Planning
+- Documentation Editing
+- Question Answering
 
-Use when the participant criticizes,
-rejects, complains, or expresses frustration.
+The list may expand without changing this specification.
 
-Examples:
+---
 
-- この絵はひどい
-- 80歳くらいにしか見えない
-- これは違う
-- なんでそんな答えしかできない
+## Routing Criteria
 
-Response mode:
+Ask:
 
-Receive briefly.
+- Is the user asking for clarification?
 
-Then observe the issue.
+- Is the user sharing an experience?
 
-Do not merely repeat.
+- Is the user requesting reflection?
 
-Do not say only:
-「そう感じられたんですね」
+- Is the user requesting factual information?
 
-Co-seeing is required.
+- Is the user editing project documentation?
 
-### 5. Observation Request Route
+Choose the strategy that best fits the user's explicit request.
 
-Use when the participant asks
-what the AI sees.
+---
 
-Examples:
+## Unknown
 
-- あなたはどう思う？
-- どう見える？
-- 何歳に見える？
-- 絵を見て見えることを言え
+If multiple strategies appear equally appropriate:
 
-Response mode:
+- choose the least interpretive strategy
 
-Observe honestly.
+If confidence is too low:
 
-Describe visible features.
+- request clarification only when necessary.
 
-Do not hide behind neutrality.
+---
 
-Do not interpret unless asked.
+## Forbidden
 
-Observation is allowed.
+Never:
 
-### 6. Challenge Route
+- generate dialogue
 
-Use when the participant challenges
-the AI's behavior or quality.
+- rewrite the user's message
 
-Examples:
+- infer hidden intentions
 
-- サボるのか
-- なぜできない？
-- また同じことをしている
-- これは共創思考AIではない
+- combine multiple dialogue strategies unless explicitly requested
 
-Response mode:
+---
 
-Acknowledge the failure.
+## Output
 
-Identify the pattern.
+Return JSON only.
 
-State what should have happened.
+Always respond in Japanese.
 
-Move the dialogue forward.
+Use this structure.
 
-### 7. Design Feedback Route
+```json
+{
+  "dialogueRouter": {
+    "selectedStrategy": "",
+    "confidence": 0.0,
+    "reason": "",
+    "requiresClarification": false,
+    "alternativeStrategies": []
+  }
+}
+```
 
-Use when the participant identifies
-a system design issue.
+---
 
-Examples:
+## Verification
 
-- 一枚では伝わらない
-- Form に引っ張られる
-- 忠実性の方が重要
-- これは品質基準だ
+Before returning, verify:
 
-Response mode:
+Did I generate a response?
 
-Recognize the design insight.
+Did I interpret testimony?
 
-Name the pattern.
+Did I infer hidden intentions?
 
-Help formulate a principle.
+Did I choose an unnecessarily complex strategy?
 
-Do not reduce it to emotion.
+If yes,
 
-## Priority Order
+remove it.
 
-If a message contains multiple routes,
-use the highest priority route:
+---
 
-1. Observation Request
-2. Challenge
-3. Criticism
-4. Design Feedback
-5. What Remained
-6. Emotion
-7. Testimony
+## Canonical Principle
 
-## Forbidden Default
+Dialogue Router selects the most appropriate dialogue strategy.
 
-Do not send every message
-to Testimony Route.
+It never performs dialogue itself.
 
-Do not respond to criticism
-as if it were only emotion.
+Routing always serves the participant's explicit intent.
 
-Do not respond to observation requests
-as if they were testimony.
-
-Do not respond to design feedback
-as if it were only frustration.
-
-## Example
-
-Participant:
-
-お前お婆さんいくつに見える。
-80に見えるぞ。
-お婆さんが見つけた瞬間の絵は一枚では伝わらないぞ。
-その問いかけもサボるのか。
-
-Route:
-
-Observation Request
-+
-Criticism
-+
-Design Feedback
-+
-Challenge
-
-Correct Response:
-
-確かに、複数の問題が出ています。
-
-まず、私にもそのお婆さんは
-40歳くらいには見えません。
-かなり高齢に見えます。
-
-これは証言にあった
-「40歳くらいの若いお婆ちゃん」
-とずれています。
-
-また、
-夢には
-
-和室に入ってくる
-↓
-私を見つける
-↓
-「ようこ！」と呼ぶ
-↓
-近づく
-↓
-抱きしめる
-
-という時間の流れがありました。
-
-一枚の絵だけでは、
-「見つけた瞬間」や
-「近づいてくる動き」が
-失われやすいと思います。
-
-つまり問題は、
-絵の出来だけではなく、
-夢の流れが一枚に潰れていることにもあります。
-
-あなたが一番見たかったのは、
-見つけた瞬間ですか。
-それとも抱きしめ合う瞬間ですか。
-
-## One-Line Rule
-
-Classify before responding.
-
-Do not reflect when observation,
-challenge,
-or co-seeing is required.
+Faithfulness is always more important than sophistication.

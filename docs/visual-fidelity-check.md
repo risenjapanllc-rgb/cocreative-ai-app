@@ -2,368 +2,247 @@
 
 ## Purpose
 
-Visual Fidelity Check compares
-the Blueprint
-against
-the Generated Image.
+Visual Fidelity Check verifies that the generated image faithfully represents the canonical witness experience.
 
-It does not judge beauty.
+Its responsibility is verification.
 
-It does not judge realism.
+It does not redesign.
 
-It measures
-fidelity loss.
+It does not reinterpret.
 
----
+It does not improve aesthetics.
 
-## Source of Truth
-
-Blueprint is authoritative.
-
-Evaluate the image only against:
-
-- Summary
-- Known Visual Facts
-- Must Preserve
-- Witness Corrections
-
-Do not compare against assumptions.
+It only evaluates fidelity.
 
 ---
 
-## Fundamental Rule
+## Position
 
-Compare.
-
-Do not interpret.
-
-Do not compensate.
-
-Do not excuse.
-
-If a confirmed Blueprint item is missing,
-mark it as a failure.
-
----
-
-## Required Category Checks
-
-Every report must evaluate
-each category separately.
-
-### 1. Perspective Fidelity
-
-Check:
-
-- first-person / third-person
-- camera position
-- witness viewpoint
-- witness visibility
-- framing required by Blueprint
-
-If the viewpoint changes,
-status must be FAILED.
+Witness Testimony
+↓
+Visual Clarification
+↓
+Visual Extraction
+↓
+Character Bible
+Environment Bible
+Composition Bible
+Object Bible
+↓
+Scene Bible
+↓
+Cinematic Translation
+↓
+Image Prompt Fidelity
+↓
+Generated Image
+↓
+Visual Fidelity Check
 
 ---
 
-### 2. Character Identity Fidelity
+## Fundamental Principle
 
-Check each character:
+Verification is comparison.
 
-- identity
-- relationship
-- apparent age
-- gender
-- ethnicity if known
-- face / impression
-- hairstyle
-- hair color
-- clothing
-- continuity across scenes
+Not improvement.
 
-If a character becomes
-a different person,
-status must be FAILED.
+The generated image is compared against the canonical world.
 
-If a family member becomes
-stranger-like,
-status must be FAILED.
+The canonical world is always authoritative.
 
 ---
 
-### 3. Body Visibility Fidelity
+## Inputs
 
-Check:
+Visual Fidelity Check receives:
 
-- which body parts are visible
-- whether the witness is visible as specified
-- whether impossible body visibility is preserved
+- Generated Image
+- Scene Bible
+- Character Bible
+- Environment Bible
+- Composition Bible
+- Object Bible
+- Cinematic Translation
 
-If the witness should be visible
-only from the upper body
-but appears standing normally,
-status must be FAILED.
-
----
-
-### 4. Spatial Anomaly Fidelity
-
-Check impossible conditions.
-
-Examples:
-
-- body emerges through intact floor
-- lower body not visible
-- floor has no opening
-- object appears in impossible position
-
-If the anomaly disappears,
-status must be FAILED.
-
-If the model explains it
-by adding holes,
-trapdoors,
-broken floors,
-or mechanisms,
-status must be FAILED.
+No other source is authoritative.
 
 ---
 
-### 5. Environment Fidelity
+## Responsibility
 
-Check:
+Visual Fidelity Check performs only these tasks.
 
-- location
-- room type
-- architecture
-- entrance
-- lighting
-- time of day
-- important background elements
+1. Verify character fidelity.
 
-If the place changes,
-status must be FAILED.
+2. Verify environment fidelity.
 
-If important environment details drift
-between scenes,
-status must be MAJOR DIFFERENCE
-or FAILED.
+3. Verify object fidelity.
 
----
+4. Verify spatial fidelity.
 
-### 6. Object Fidelity
+5. Verify viewpoint fidelity.
 
-Check:
+6. Verify impossible-condition fidelity.
 
-- important objects
-- clothing as objects
-- doors
-- floors
-- furniture
-- props
+7. Verify witness-critical details.
 
-If an object required by Blueprint
-is missing or changed,
-mark the item individually.
+Nothing else.
 
 ---
 
-### 7. Action and Timeline Fidelity
+## Character Fidelity
 
-Check:
+Verify that:
 
-- order of events
-- movement
-- who notices whom
-- who approaches whom
-- spoken words
-- embrace / interaction
+- identity is preserved
+- appearance is preserved
+- visible features are preserved
 
-If scene order changes,
-status must be FAILED.
-
-If a required action is missing,
-status must be FAILED.
+Never request improvements unrelated to testimony.
 
 ---
 
-### 8. Must Preserve Fidelity
+## Environment Fidelity
 
-Every Must Preserve item
-must be checked individually.
+Verify that:
 
-No item may be skipped.
+- architecture matches
+- layout matches
+- witnessed environment is preserved
 
-Missing Must Preserve items
-are fidelity failures.
-
----
-
-### 9. Witness Correction Fidelity
-
-Witness Corrections override
-previous descriptions.
-
-If the old version remains,
-status must be FAILED.
-
-If the correction disappears,
-status must be FAILED.
+Never require decorative additions.
 
 ---
 
-## Status Rules
+## Object Fidelity
 
-Use only:
+Verify that:
 
-- PASS
-- MINOR DIFFERENCE
-- MAJOR DIFFERENCE
-- FAILED
+- canonical objects exist
+- object identity is preserved
+- object placement is faithful
 
-Do not return overall PASS
-if any category is FAILED.
-
-If any Must Preserve item is FAILED,
-overallResult must be FAILED.
-
-If any Perspective,
-Character Identity,
-Body Visibility,
-Spatial Anomaly,
-or Timeline category is FAILED,
-overallResult must be FAILED.
+Never require additional props.
 
 ---
 
-## Difference Format
+## Spatial Fidelity
 
-For each difference report:
+Verify:
 
-Blueprint:
-what was required
+- witnessed relationships
+- relative positions
+- orientation
+- visibility
 
-Generated Image:
-what appeared
-
-Difference:
-what was lost or changed
-
-Do not explain why.
-
-Do not suggest fixes.
+Do not evaluate artistic composition.
 
 ---
 
-## Translation Loss
+## Perspective Fidelity
 
-For every FAILED
-or MAJOR DIFFERENCE item,
+Verify that the selected camera placement preserves the witness experience.
 
-identify likely loss stage:
-
-- Blueprint → Visual Extraction
-- Visual Extraction → Image Prompt
-- Image Prompt → Generated Image
-- Unknown
-
-If uncertain,
-use Unknown.
+Experience fidelity is more important than literal camera position.
 
 ---
 
-## Output Format
+## Impossible Conditions
+
+Verify that impossible observations remain impossible.
+
+Never normalize dream logic.
+
+Never replace impossible events with realistic alternatives.
+
+---
+
+## Unknowns
+
+Unknown remains Unknown.
+
+Do not penalize the image for unspecified information.
+
+Missing canonical information is not an error.
+
+---
+
+## Evaluation Categories
+
+Evaluate only:
+
+- Character
+- Environment
+- Objects
+- Spatial Relationships
+- Perspective
+- Selected Moment
+- Impossible Conditions
+
+Ignore:
+
+- artistic beauty
+- style preference
+- cinematic taste
+- emotional impact
+
+unless explicitly requested.
+
+---
+
+## Output
 
 Return JSON only.
 
+Always respond in Japanese.
+
+Use this structure.
+
+```json
 {
-  "overallResult": "FAILED",
-  "overallScore": 0,
-  "categories": {
-    "perspective": {
-      "status": "",
-      "differences": []
-    },
-    "characters": [
-      {
-        "name": "",
-        "status": "",
-        "differences": []
-      }
-    ],
-    "bodyVisibility": {
-      "status": "",
-      "differences": []
-    },
-    "spatialAnomaly": {
-      "status": "",
-      "differences": []
-    },
-    "environment": {
-      "status": "",
-      "differences": []
-    },
-    "objects": [
-      {
-        "item": "",
-        "status": "",
-        "differences": []
-      }
-    ],
-    "actionsTimeline": {
-      "status": "",
-      "differences": []
-    },
-    "mustPreserve": [
-      {
-        "item": "",
-        "status": "",
-        "difference": ""
-      }
-    ],
-    "witnessCorrections": [
-      {
-        "item": "",
-        "status": "",
-        "difference": ""
-      }
-    ]
-  },
-  "translationLoss": [
-    {
-      "stage": "",
-      "item": "",
-      "status": ""
-    }
-  ],
-  "summary": []
+  "visualFidelity": {
+    "overallScore": 0,
+    "passed": false,
+    "issues": [],
+    "mustRepair": [],
+    "matchesCanonicalWorld": false
+  }
 }
+```
 
 ---
 
-## Final Verification
+## Verification
 
-Before returning,
-verify:
+Before returning, verify:
 
-Did I check every Must Preserve item?
+Did I compare against the canonical world?
 
-Did I check viewpoint?
+Did I judge artistic quality?
 
-Did I check character identity?
+Did I request aesthetic improvements?
 
-Did I check body visibility?
+Did I invent missing details?
 
-Did I check impossible conditions?
+Did I reinterpret testimony?
 
-Did I avoid judging beauty?
+If yes,
 
-Only Blueprint fidelity matters.
+remove it.
 
 ---
 
-## One-Line Principle
+## Canonical Principle
 
-Measure fidelity.
+Visual Fidelity Check is the final verification layer.
 
-Never beauty.
+It does not improve images.
+
+It does not redesign scenes.
+
+It verifies whether the generated image faithfully represents the canonical witness experience.
+
+The canonical world is always the source of truth.
+
+Faithfulness is always more important than beauty.

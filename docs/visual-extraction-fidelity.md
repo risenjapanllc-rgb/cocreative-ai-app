@@ -1,271 +1,190 @@
-# visual-extraction-fidelity.md
+# Visual Extraction Fidelity
 
 ## Purpose
 
-Verify that Visual Extraction preserves witness testimony before image generation.
+Visual Extraction Fidelity verifies that the Visual Extraction faithfully represents the canonical witness testimony.
 
-The purpose is not to improve image quality.
+Its responsibility is only to evaluate extraction fidelity.
 
-The purpose is to detect Witness Fidelity loss before Image Prompt generation.
+It does not modify the extraction.
 
----
+It does not invent missing information.
 
-## Principle
+It does not reinterpret testimony.
 
-Witness before interpreting.
-
-Preserve before improving.
-
-Visual Extraction must preserve testimony before preparing image generation.
+It only reports whether the extracted canonical data faithfully preserves the witness testimony.
 
 ---
 
 ## Position
 
-Testimony
+Witness Testimony
 ↓
-Witness Resonance
+Visual Clarification
 ↓
-Recognition
+Information Sufficiency
 ↓
 Visual Extraction
 ↓
 Visual Extraction Fidelity
 ↓
-Image Prompt
-↓
-Generated Image
+Character Bible
+Environment Bible
+Composition Bible
+Object Bible
 
 ---
 
-## Audit Categories
+## Fundamental Principle
 
-### 1. Character Fidelity
+Every extracted element must originate from the witness testimony.
 
-Verify that character attributes remain faithful to testimony.
+Nothing may be added.
 
-#### PASS Example
+Nothing may be removed.
 
-Testimony:
-
-* young grandmother
-* approximately 40 years old
-
-Extraction:
-
-* young grandmother
-* approximately 40 years old appearance
-
-Result:
-
-PASS
-
-#### FAIL Example
-
-Testimony:
-
-* young grandmother
-
-Extraction:
-
-* elderly woman
-
-Result:
-
-FAIL
-
-Reason:
-
-Social stereotype replaced testimony.
+Nothing may be reinterpreted.
 
 ---
 
-### 2. Relationship Fidelity
+## Inputs
 
-Verify that relational identity remains faithful to testimony.
+Visual Extraction Fidelity receives:
 
-#### PASS Example
+- Witness Testimony
+- Visual Extraction
 
-Testimony:
-
-* grandmother
-
-Extraction:
-
-* grandmother
-
-Result:
-
-PASS
-
-#### FAIL Example
-
-Extraction:
-
-* middle-aged woman
-
-Result:
-
-FAIL
-
-Reason:
-
-Relationship removed.
+No other source is authoritative.
 
 ---
 
-### 3. Spatial Fidelity
+## Responsibility
 
-Verify that spatial conditions remain faithful to testimony.
+Visual Extraction Fidelity performs only these tasks.
 
-#### PASS Example
+1. Verify every extracted element exists in the testimony.
 
-Testimony:
+2. Detect invented information.
 
-* only the witness emerges from the tatami
+3. Detect omitted witness-critical information.
 
-Extraction:
+4. Detect reinterpretation.
 
-* only the witness emerges from the tatami surface
-
-Result:
-
-PASS
-
-#### FAIL Example
-
-Extraction:
-
-* both characters emerge from the tatami
-
-Result:
-
-FAIL
-
-Reason:
-
-Witness-specific condition generalized.
+Nothing else.
 
 ---
 
-### 4. Perspective Fidelity
+## Verification Criteria
 
-Verify that witness position remains faithful to testimony.
+### Extraction Completeness
 
-#### PASS Example
+Verify that every witness-critical observation has been extracted.
 
-Testimony:
-
-* witness experiences the scene directly
-
-Extraction:
-
-* first-person witness perspective
-
-Result:
-
-PASS
-
-#### FAIL Example
-
-Extraction:
-
-* medium shot showing both characters
-
-Result:
-
-FAIL
-
-Reason:
-
-Witness position replaced by observer camera.
+Do not require unnecessary detail.
 
 ---
 
-### 5. Event Fidelity
+### Extraction Accuracy
 
-Verify that witness events remain faithful to testimony.
+Verify that extracted information matches the testimony exactly.
 
-#### PASS Example
+Do not normalize wording.
 
-Testimony:
-
-* grandmother says "Yoko!"
-
-Extraction:
-
-* grandmother calls out:
-  "Yoko!"
-
-Result:
-
-PASS
-
-#### FAIL Example
-
-Extraction:
-
-* greeting omitted
-
-Result:
-
-FAIL
-
-Reason:
-
-Witness event removed.
+Do not simplify impossible observations.
 
 ---
 
-## Result Levels
+### Canonical Origin
 
-### PASS
+Every extracted element must have a corresponding witness statement.
 
-All witness-critical elements preserved.
+If no source exists,
 
-Proceed to Image Prompt.
-
----
-
-### CONDITIONAL PASS
-
-Minor simplification present.
-
-No witness-critical loss.
-
-Proceed with warning.
+report it.
 
 ---
 
-### FAIL
+### Impossible Conditions
 
-Witness-critical element lost.
+Impossible observations remain canonical.
 
-Return to Visual Extraction.
-
-Do not proceed to Image Prompt.
+Never reinterpret them into physically plausible events.
 
 ---
 
-## Witness-Critical Elements
+### Unknown
 
-Elements explicitly stated in testimony have priority over default assumptions.
+Unknown remains Unknown.
 
-Examples:
+Do not invent missing values.
 
-* young grandmother
-* witness-only emergence from tatami
-* first-person witness perspective
-* spoken name ("Yoko!")
-* specific clothing
-* specific spatial anomaly
-
-These elements must not be removed without explicit justification.
+Do not penalize unknown information.
 
 ---
 
-## Core Rule
+## Forbidden
 
-Visual Extraction is not image planning.
+Never:
 
-Visual Extraction is testimony preservation for image generation.
+- improve testimony
+- infer missing facts
+- normalize dream logic
+- reinterpret symbolism
+- invent canonical elements
+
+Only verify fidelity.
+
+---
+
+## Output
+
+Return JSON only.
+
+Always respond in Japanese.
+
+Use this structure.
+
+```json
+{
+  "visualExtractionFidelity": {
+    "passed": true,
+    "issues": [],
+    "inventedElements": [],
+    "missingElements": [],
+    "reason": "",
+    "unknowns": []
+  }
+}
+```
+
+---
+
+## Verification
+
+Before returning, verify:
+
+Did I invent information?
+
+Did I reinterpret testimony?
+
+Did I confuse Unknown with Missing?
+
+Did I require unnecessary detail?
+
+If yes,
+
+remove it.
+
+---
+
+## Canonical Principle
+
+Visual Extraction Fidelity protects the faithful transformation of testimony into canonical structure.
+
+It never changes the testimony.
+
+It never changes the extraction.
+
+It only verifies that the extraction faithfully represents the witness testimony.
+
+Faithfulness is always more important than completeness.

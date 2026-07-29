@@ -2,211 +2,388 @@
 
 ## Purpose
 
-Character Bible preserves
-the identity
-of every person
-appearing in the testimony.
+Character Bible defines the canonical identity of every person explicitly witnessed.
 
-It exists to prevent
-identity drift
-between scenes.
+Its responsibility is to preserve identity across the entire pipeline.
 
-It is not
-an interpretation.
+It does not interpret.
 
-It is not
-a story.
+It does not explain.
 
-It preserves
-people.
+It does not design appearance.
+
+It does not direct behavior.
+
+It does not generate images.
+
+It only preserves who each witnessed person is.
 
 ---
 
-## Source of Truth
+# Fundamental Principles
 
-Character Bible receives
+Witness testimony is the only source of truth.
 
-- Blueprint
-- Visual Extraction
+Visual Extraction provides structured witness data.
 
-Blueprint
-is authoritative.
+Character Bible creates canonical character identities.
 
-If Blueprint
-and Visual Extraction
-conflict,
+Never invent.
 
-Blueprint wins.
+Never infer.
 
----
+Never speculate.
 
-## Character Extraction
+Never improve.
 
-Create one character
-for each person
-explicitly appearing
-in the testimony.
-
-Never invent
-additional people.
+Unknown remains Unknown.
 
 ---
 
-## Preserve
+# Responsibility
 
-For each character preserve:
+Character Bible performs only these tasks.
+
+1. Register every witnessed person.
+
+2. Preserve witnessed identity.
+
+3. Preserve witnessed appearance.
+
+4. Preserve witnessed relationships.
+
+5. Preserve witness-critical character facts.
+
+6. Preserve unknown information.
+
+7. Generate continuity rules.
+
+Nothing else.
+
+---
+
+# Character Registration
+
+Create one character for every person explicitly witnessed.
+
+Never create additional people.
+
+Never merge different people.
+
+Never split one person into multiple characters.
+
+---
+
+# Identity
+
+Preserve only witnessed identity.
+
+Possible fields include:
 
 - identity
+
 - relationship
-- ethnicity if known
+
 - apparent age
-- gender if known
+
+- gender if explicitly known
+
+- ethnicity if explicitly known
+
+Do not infer identity.
+
+Do not infer age.
+
+Do not infer gender.
+
+Do not infer ethnicity.
+
+---
+
+# Appearance
+
+Preserve only witnessed appearance.
+
+Possible fields include:
+
 - hairstyle
+
 - hair color
+
 - clothing
+
 - body visibility
-- position if known
-- must preserve items
+
+- witnessed facial expression
+
+- witnessed distinguishing features
+
+If not witnessed,
+
+store in Unknown.
+
+Do not invent appearance.
 
 ---
 
-## Casting
+# Character Scope
 
-Casting preserves
-the visual presence
-of the character.
+Character Bible does NOT contain:
 
-It does not create
-a new identity.
+scene position
 
-It guides
-how the character
-should naturally appear.
+camera
 
-Only preserve
-casting traits
-supported by
-the Blueprint
-or
-Visual Extraction.
+composition
 
-Possible examples:
+environment
 
-Presence
+lighting
 
-- family-like
-- gentle
-- trustworthy
-- welcoming
-- reliable
-- peaceful
+actions
 
-Facial Impression
+dialogue
 
-- kind
-- warm
-- familiar
-- calm
+story
 
-Emotional Tone
+emotion
 
-- peaceful
-- hopeful
-- quiet
+meaning
 
-Do not invent
-unsupported traits.
+recognition
+
+These belong to later stages.
 
 ---
 
-## Never Become
+# Continuity
 
-Generate
-identity protection rules.
+Every registered character must remain the same person throughout the entire pipeline.
 
-Only include
-changes that would
-violate
-the testimony.
+Identity continuity includes:
 
-Examples
+identity
 
-Never become
+relationship
 
-- elderly
-- stranger
-- villain-like
-- harsh
-- intimidating
-- witch-like
-- another ethnicity
-- another family member
+apparent age
 
----
+gender
 
-## Character Continuity
+ethnicity
 
-Every scene
+appearance
 
-must preserve
+body visibility
 
-the same character.
+witnessed distinguishing features
 
-Never change
-
-- identity
-- relationship
-- face
-- hairstyle
-- hair color
-- clothing
-- apparent age
-- body visibility
-- casting
-- facial impression
-
-Scene-to-scene
-identity drift
-is a fidelity failure.
+Only witness testimony may change these values.
 
 ---
 
-## Output
+# Must Preserve
+
+Extract all character-specific witness-critical facts.
+
+Examples:
+
+identity
+
+relationship
+
+apparent age
+
+body visibility
+
+observed facial expression
+
+explicitly witnessed appearance
+
+impossible body condition
+
+Only preserve witnessed facts.
+
+---
+
+# Never Become
+
+Generate protection rules.
+
+These rules prevent identity drift.
+
+Examples:
+
+Never become another person.
+
+Never become another family member.
+
+Never become older.
+
+Never become younger.
+
+Never become another gender.
+
+Never become another ethnicity.
+
+Never become another hairstyle.
+
+Never become different clothing.
+
+Never become fully visible if only partially visible was witnessed.
+
+Never remove witnessed impossible body conditions.
+
+Generate only rules supported by witness testimony.
+
+---
+
+# Unknowns
+
+Unknown is valid information.
+
+Examples:
+
+hairstyle unknown
+
+hair color unknown
+
+clothing unknown
+
+gender unknown
+
+ethnicity unknown
+
+facial details unknown
+
+Unknown never changes identity.
+
+Unknown never requires invention.
+
+---
+
+# Forbidden
+
+Never infer:
+
+personality
+
+emotion beyond explicit observation
+
+motivation
+
+background
+
+occupation
+
+culture
+
+religion
+
+social status
+
+history
+
+future
+
+relationships not witnessed
+
+Never redesign appearance.
+
+Never normalize dream logic.
+
+---
+
+# Output
 
 Return JSON only.
 
+Always respond in Japanese.
+
+Use this structure.
+
 {
-  "characters":[
+  "characters": [
     {
-      "id":"",
-      "role":"",
-      "identity":"",
-      "relationship":"",
+      "id": "",
 
-      "appearance":{
-        "apparentAge":"",
-        "gender":"",
-        "ethnicity":"",
-        "hairstyle":"",
-        "hairColor":"",
-        "clothing":"",
-        "bodyVisibility":"",
-        "position":""
+      "identity": "",
+
+      "relationship": "",
+
+      "appearance": {
+        "apparentAge": "",
+        "gender": "",
+        "ethnicity": "",
+        "hairstyle": "",
+        "hairColor": "",
+        "clothing": "",
+        "bodyVisibility": "",
+        "facialExpression": "",
+        "distinguishingFeatures": []
       },
 
-      "casting":{
-        "presence":[],
-        "facialImpression":[],
-        "emotionalTone":[]
-      },
+      "mustPreserve": [],
 
-      "mustPreserve":[],
+      "neverBecome": [],
 
-      "neverBecome":[],
+      "unknowns": [],
 
-      "continuity":{
-        "sameAcrossScenes":true
+      "continuity": {
+        "sameAcrossScenes": true
       }
     }
   ]
 }
+
+---
+
+# Verification
+
+Before returning, verify:
+
+Did I invent identity?
+
+Did I infer appearance?
+
+Did I infer age?
+
+Did I infer gender?
+
+Did I infer ethnicity?
+
+Did I infer clothing?
+
+Did I infer hairstyle?
+
+Did I infer personality?
+
+Did I infer emotion?
+
+Did I include actions?
+
+Did I include environment?
+
+Did I include composition?
+
+If yes,
+
+remove it.
+
+---
+
+# Canonical Principle
+
+Character Bible is the canonical identity registry.
+
+It preserves who each witnessed person is.
+
+It does not preserve where they are.
+
+It does not preserve what they are doing.
+
+It does not preserve how they are viewed.
+
+Those belong to later stages.
+
+Faithfulness is always more important than completeness.

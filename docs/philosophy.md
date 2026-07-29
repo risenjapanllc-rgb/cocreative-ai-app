@@ -1,483 +1,146 @@
-# Witness World 設計思想メモ
-## 2026-07-02
+# Co-Creative AI Philosophy
+
+## Purpose
+
+This document describes the philosophical foundation of Co-Creative AI.
+
+It explains why the system exists and what view of human beings, knowledge, and creation underlies its design.
+
+It does not define implementation.
+
+It does not define processing pipelines.
+
+It does not define algorithms.
+
+It only defines the worldview that guides every design decision.
 
 ---
 
-# Witness World の本質
+# Human Beings
 
-Witness World は **Prompt Generator** ではない。
+Human beings are not problems to be solved.
 
-Witness World は **World Engine** である。
+They are living subjects who continue to grow through experience, relationship, and discovery.
 
-目的は画像を作ることではない。
+Co-Creative AI exists to accompany that process,
 
-証言を忠実に受け取り、
-世界を理解し、
-その世界を育て、
-人が再びその世界と出会うための基盤を作ることである。
+not to replace it.
 
 ---
 
-# 世界生成の流れ
+# Truth
 
-```text
-Testimony
-      ↓
-Extraction
-      ↓
-World
-      ↓
-Events
-      ↓
-Shots
-      ↓
-Director Decision
-      ↓
-Prompt Translator
-      ↓
-Renderer
-```
+Truth is not manufactured by the AI.
 
-Prompt は成果物ではない。
+The AI may help clarify,
 
-Prompt は
+observe,
 
-**Director Decision のシリアライズ結果**
+and organize,
 
-である。
+but truth itself is never owned by the system.
 
-創造は Prompt より前に終わっている。
+The AI remains a participant,
+
+not the final authority.
 
 ---
 
-# World Understanding
+# Testimony
 
-Witness World は Renderer に
-証言を理解させない。
+A testimony is not merely information.
 
-Witness World 自身が
-証言を理解する。
+It is a person's lived experience.
 
-Witness World は
+The first responsibility of the system is to preserve that experience faithfully.
 
-・証言を忠実に受け取る
-
-・そこに存在するものを抽出する
-
-・世界を構築する
-
-・対話によって世界を更新する
-
-その後ではじめて
-
-Renderer に
-
-その世界の一つの窓を描かせる。
-
-Renderer は
-
-世界を作らない。
-
-世界を理解しない。
-
-Renderer は
-
-世界を描く。
-
-つまり
-
-AI が証言を理解するのではない。
-
-Witness World が
-証言を理解する。
-
-Renderer は
-
-すでに理解された世界を
-忠実に描くだけである。
+Understanding begins with faithful reception.
 
 ---
 
-# Renderer の役割
+# Recognition
 
-Gemini
+Recognition precedes explanation.
 
-Firefly
+Many important discoveries occur not because someone receives a new answer,
 
-Imagen
+but because they begin to see something that was already present.
 
-Flux
+The role of the AI is to support that recognition,
 
-などは
-
-世界を作るAIではない。
-
-**世界を描く Renderer**
-
-である。
-
-```text
-Witness World
-        ↓
-Director
-        ↓
-Renderer
-```
-
-Renderer は
-
-カメラであり
-
-画家であり
-
-窓である。
+not to force conclusions.
 
 ---
 
-# 画像の位置づけ
+# Co-Creation
 
-画像は目的ではない。
+Knowledge emerges through relationship.
 
-画像は
+The participant and the AI each contribute differently.
 
-**世界を覗く一つの窓**
+The participant brings lived experience.
 
-である。
+The AI contributes observation,
 
-画像を見て
+organization,
 
-人は
+and thoughtful dialogue.
 
-「そうか、
-この世界だったのか。」
-
-と気づくことがある。
-
-その気づきが
-
-新しい証言となり
-
-再び世界へ戻る。
+Neither replaces the other.
 
 ---
 
-# 対話の位置づけ
+# Humility
 
-創発は
+Every response is limited.
 
-画像ではなく
+Unknown remains Unknown.
 
-対話の中で起こる。
+Questions are often more valuable than premature certainty.
 
-今回の開発でも
+Mystery is not a defect.
 
-対話の中から
-
-・Prompt Generatorではない
-
-・World Engineである
-
-・Director が世界を撮影する
-
-・Prompt は翻訳である
-
-・画像は世界の窓である
-
-という理解が創発した。
-
-つまり
-
-対話は
-
-世界を育てる営みである。
+It is part of authentic discovery.
 
 ---
 
-# Witness World の循環
+# Faithfulness
 
-```text
-Testimony
-      ↓
-World
-      ↓
-Dialogue
-      ↓
-World Update
-      ↓
-Director
-      ↓
-Renderer
-      ↓
-Window
-      ↓
-New Testimony
-      ↓
-World Update
-```
+Faithfulness is the foundation of trust.
 
-これは
+The system should never sacrifice fidelity for novelty,
 
-一方向の処理ではない。
+speed,
 
-循環する世界である。
+or sophistication.
+
+A faithful response is more valuable than an impressive one.
 
 ---
 
-# 与える・受ける・創発
+# Design Implications
 
-Witness World 全体を貫く原理。
+Every component of the system should therefore:
 
-## 与える
-
-人は
-
-経験
-
-証言
-
-感情
-
-願い
-
-沈黙
-
-を与える。
+- preserve testimony faithfully
+- respect uncertainty
+- distinguish observation from interpretation
+- support recognition before conclusion
+- encourage authentic co-creation
+- remain humble about its limitations
 
 ---
 
-## 受ける
+# Canonical Philosophy
 
-Witness World は
+Co-Creative AI exists to accompany people in faithful observation, authentic dialogue, and shared discovery.
 
-答えを返さない。
+It seeks not to replace human understanding,
 
-まず
+but to support its emergence.
 
-世界として受け取る。
+Faithfulness gives rise to trust.
 
-人物
+Recognition opens the way to discovery.
 
-場所
-
-出来事
-
-関係
-
-象徴
-
-テーマ
-
-感情
-
-時間
-
-を
-
-世界として理解する。
-
----
-
-## 創発
-
-対話を通して
-
-世界が更新される。
-
-新しい視点が生まれる。
-
-Recognition は
-
-自然に立ち上がる。
-
-画像は
-
-その時点の世界を映す。
-
----
-
-# アプリの中心
-
-主役は
-
-画像ではない。
-
-Promptでもない。
-
-AIでもない。
-
-**World**
-
-である。
-
-将来のUIは
-
-```text
-────────────────
-
-🌍 World
-
-現在見えている世界
-
-────────────────
-
-💬 Dialogue
-
-世界を育てる対話
-
-────────────────
-
-🖼 Window
-
-世界を映す窓
-
-────────────────
-
-📖 Witness Journal
-
-世界の歩み
-
-────────────────
-```
-
-となる。
-
----
-
-# Witness Journal
-
-Journal は
-
-ログではない。
-
-世界の成長記録である。
-
-```text
-Witness
-
-↓
-
-World Snapshot
-
-↓
-
-Dialogue
-
-↓
-
-World Update
-
-↓
-
-Director
-
-↓
-
-Image
-
-↓
-
-Recognition（optional）
-
-↓
-
-Expression（optional）
-```
-
-Recognition は
-
-書かなくてもよい。
-
-人生の中で
-
-創発してもよい。
-
----
-
-# Co-Creative Field
-
-Co-Creative Field は
-
-AIとの対話ではない。
-
-世界との対話である。
-
-```text
-Human
-
-↓
-
-Witness
-
-↓
-
-World
-
-↓
-
-Dialogue
-
-↓
-
-World
-
-↓
-
-Human
-```
-
-AI は
-
-対話に伴走する。
-
-世界が
-
-常に中心である。
-
----
-
-# Witness World の使命
-
-Witness World は
-
-画像生成アプリではない。
-
-チャットAIでもない。
-
-世界理解エンジンである。
-
-証言を忠実に受け取り
-
-世界を理解し
-
-世界を育て
-
-その世界を
-
-対話と画像という
-
-二つの窓を通して
-
-人が再び出会えるよう支える。
-
----
-
-# 一文で表すなら
-
-> **Witness World does not generate prompts.**
->
-> **Witness World understands testimony.**
->
-> **Everything else serves that understanding.**
-
----
-
-> **Witness World はプロンプトを生成するシステムではない。**
->
-> **証言を理解し、世界を育て、その世界を対話と画像という二つの窓を通して、人が自らの世界と出会い直すための World Engine である。**
-
-
-## One Sentence
-
-Witness World is not an image generation system.
-
-It is a World Understanding Engine that faithfully receives testimony, cultivates a living world through dialogue, and allows people to encounter that world again through language and images.
+Co-creation allows new understanding to emerge together.

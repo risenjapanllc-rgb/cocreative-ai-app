@@ -7,8 +7,12 @@ import { buildWorld, BuildWorldInput, WitnessWorld } from "./world-builder";
  *
  * Everything else serves that understanding.
  */
+
 export function understandWorld(
   input: BuildWorldInput
 ): WitnessWorld {
+
+  console.log("🌍 UNDERSTAND WORLD");
+
   return buildWorld(input);
 }

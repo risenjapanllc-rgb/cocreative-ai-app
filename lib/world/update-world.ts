@@ -1,8 +1,8 @@
 import {
-  Recognition,
   WorldMemory,
   WorldModel,
 } from "./world-model";
+import { buildRecognition } from "./recognition-engine";
 
 export type WorldUpdateInput = {
   world: WorldModel;
@@ -22,7 +22,6 @@ export function updateWorld({
   world,
   whatHappened,
 }: WorldUpdateInput): WorldModel {
-
   console.log("🌍 UPDATE WORLD");
 
   if (!whatHappened) {
@@ -39,23 +38,13 @@ export function updateWorld({
     createdAt,
   };
 
-  const recognition: Recognition = {
-    id,
-    summary: whatHappened,
-    createdAt,
-  };
+  const recognition = buildRecognition(memory);
 
   return {
     ...world,
 
-    memories: [
-      ...world.memories,
-      memory,
-    ],
+    memories: [...world.memories, memory],
 
-    recognitions: [
-      ...world.recognitions,
-      recognition,
-    ],
+    recognitions: [...world.recognitions, recognition],
   };
 }

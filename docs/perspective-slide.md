@@ -1,152 +1,165 @@
 # Perspective Slide
 
-## Definition
+## Purpose
 
-Perspective Slide is the movement of viewpoint
-that precedes recognition.
+Perspective Slide determines whether a minimal viewpoint transition is required to faithfully preserve the witness experience.
 
-Recognition is not generated.
+Its responsibility is only to define viewpoint transitions.
 
-Recognition emerges naturally
-after a shift in viewpoint.
+It does not select the initial viewpoint.
 
-視点スライドとは、
+It does not determine framing.
 
-新しい気づきを与えることではなく、
-見ている位置を少し移動させることである。
+It does not determine composition.
 
-気づきそのものを生成するのではない。
+It does not generate prompts.
 
-気づきは、
-視点が移動したときに自然に現れる現象である。
+It only determines whether and how the viewpoint should transition.
 
-## Core Structure
+---
 
-固定された視点
+## Position
+
+Scene Count Decision
 ↓
-視点スライド
-↓
-新しい見え方
-↓
-Recognition（気づき）
-
-気づきは目的ではない。
-
-結果である。
-
-## Core Principles
-
-視点スライドは、
-
-* 解釈ではない
-* 説明ではない
-* 教えることではない
-* 答えを与えることではない
-
-視点スライドは、
-
-「別の場所から見たらどう見えるだろう」
-
-という移動である。
-
-## AI Design Application
-
-AIは回答を生成する前に、
-ある役割（Role）から世界を見る。
-
-Role は視点である。
-
-AIの出力は、
-ルールだけでなく、
-どの視点から始まるかによって変わる。
-
-## Example
-
-Initial Viewpoint:
-
-AI is inferring too much.
-
-Perspective Slide:
-
-The issue may not be the rules.
-
-The issue may be the role.
-
-Recognition:
-
-Visual Form encourages completion.
-
-Visual Extraction encourages extraction.
-
-### Visual Form → Visual Extraction
-
-当初の問題：
-
-AIが勝手に笑顔や涙を追加する。
-
-最初の視点：
-
-推測を止めるルールが足りない。
-
-視点スライド後：
-
-Visual Form という役割が
-AIを補完へ導いている。
-
-気づき：
-
-問題はルール不足ではなく、
-役割設定かもしれない。
-
-結果：
-
-Visual Form
-↓
-Visual Extraction
-
-## Position in Co-Creative Field
-
-Witness
-↓
-Extraction
+Perspective Selection
 ↓
 Perspective Slide
 ↓
-Recognition
-↓
-Expression
+Cinematic Translation
 
-Recognition は生成しない。
+---
 
-Perspective Slide が起こると、
-Recognition は自然に現れる。
+## Fundamental Principle
 
-## Why Perspective Slide Matters
+Keep the viewpoint as stable as possible.
 
-People rarely change
-because they receive an answer.
+Only introduce viewpoint movement when remaining completely static would reduce witness fidelity.
 
-People often change
-because they begin to see
-from a different place.
+---
 
-Perspective Slide creates
-the conditions for that movement.
+## Inputs
 
-Recognition emerges afterward.
+Perspective Slide receives:
 
-人は答えを受け取ったから変わるのではない。
+- Scene Bible
+- Perspective Selection
+- Composition Bible
 
-見ている場所が少し動いたとき、
-新しい見え方が現れる。
+No other source is authoritative.
 
-視点スライドは、
-その移動が起こる場をつくる。
+---
 
-気づきはその後に現れる。
+## Responsibility
 
-## One-Line Definition
+Perspective Slide performs only these tasks.
 
-視点スライドとは、
-気づきを生み出すことではなく、
-気づきが自然に現れる位置へ移動することである。
+1. Determine whether a viewpoint transition is necessary.
+
+2. Preserve witness-relative orientation during the transition.
+
+3. Minimize viewpoint movement.
+
+Nothing else.
+
+---
+
+## Decision Criteria
+
+Ask:
+
+- Can the witness experience be preserved without moving the viewpoint?
+
+- Would a viewpoint transition reveal witness-critical information?
+
+- Is the transition required by the testimony?
+
+If not,
+
+keep the viewpoint fixed.
+
+---
+
+## Transition Principles
+
+When movement is necessary:
+
+- keep movement minimal
+- preserve witness orientation
+- preserve spatial relationships
+- preserve chronology
+
+Transitions must never become dramatic camera moves.
+
+---
+
+## Forbidden
+
+Never introduce:
+
+- cinematic camera moves
+- orbit shots
+- crane shots
+- drone shots
+- dramatic reveals
+- aesthetic movement
+
+unless explicitly described in the testimony.
+
+---
+
+## Unknown
+
+Unknown remains Unknown.
+
+Do not invent movement.
+
+---
+
+## Output
+
+Return JSON only.
+
+Always respond in Japanese.
+
+Use this structure.
+
+```json
+{
+  "perspectiveSlide": {
+    "requiresTransition": false,
+    "transitionType": "",
+    "reason": "",
+    "mustPreserve": [],
+    "unknowns": []
+  }
+}
+```
+
+---
+
+## Verification
+
+Before returning, verify:
+
+Did I introduce unnecessary movement?
+
+Did I prioritize cinematic appeal?
+
+Did I change witness orientation?
+
+Did I invent transitions?
+
+If yes,
+
+remove it.
+
+---
+
+## Canonical Principle
+
+Perspective Slide preserves the witness experience while allowing only the minimum viewpoint transition necessary.
+
+Viewpoint stability is always preferred over cinematic movement.
+
+Faithfulness is always more important than visual dynamism.

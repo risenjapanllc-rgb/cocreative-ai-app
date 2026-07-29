@@ -30,18 +30,33 @@ export function translateForOpenAI({
   const parts: string[] = [];
 
   parts.push(
-    "Render the witnessed event exactly according to the following instructions."
-  );
+  section(
+    "DECISIVE MOMENT — HIGHEST PRIORITY",
+    [
+      decision.currentBeat.description,
 
-  parts.push(
-    "Confirmed witness facts have higher priority than visual convention."
-  );
+      ...contract.coreVisualFacts,
 
-  parts.push(
-    "Do not redesign, reinterpret, normalize, embellish, or improve the witnessed world."
-  );
+      "Depict the visible bodily reaction of recognition at this exact instant.",
+     
+      `Stop before: ${decision.currentBeat.stopBefore.join(", ")}`,
+    ]
+  )
+);
 
-  parts.push("");
+parts.push(
+  "Render the witnessed event exactly according to the following instructions."
+);
+
+parts.push(
+  "Confirmed witness facts have higher priority than visual convention."
+);
+
+parts.push(
+  "Do not redesign, reinterpret, normalize, embellish, or improve the witnessed world."
+);
+
+parts.push("");
 
   // 世界の固定情報
   parts.push(
@@ -80,6 +95,7 @@ export function translateForOpenAI({
     )
   );
 
+
   parts.push(
     section(
       "CURRENT EMOTION",
@@ -89,21 +105,23 @@ export function translateForOpenAI({
 
   // カメラや観測方法は DirectorDecision から取得
   parts.push(
-    section(
-      "DIRECTOR OBSERVATION",
-      [
-        `Current event: ${decision.currentEvent}`,
-        `Primary subject: ${decision.subject.primary}`,
-        `Subject focus: ${decision.subject.focus}`,
-        `Visible action: ${decision.action.visible}`,
-        `Viewpoint: ${decision.camera.viewpoint}`,
-        `Position: ${decision.camera.position}`,
-        `Height: ${decision.camera.height}`,
-        `Framing: ${decision.camera.framing}`,
-        `Moment: ${decision.timing.moment}`,
-      ]
-    )
-  );
+  section(
+    "DIRECTOR OBSERVATION",
+    [
+      `Current event: ${decision.currentEvent}`,
+      `Current beat: ${decision.currentBeat.title}`,
+      `Beat description: ${decision.currentBeat.description}`,
+      `Stop before: ${decision.currentBeat.stopBefore.join(", ")}`,
+      `Primary subject: ${decision.subject.primary}`,
+      `Visible action: ${decision.action.visible}`,
+      `Viewpoint: ${decision.camera.viewpoint}`,
+      `Position: ${decision.camera.position}`,
+      `Height: ${decision.camera.height}`,
+      `Framing: ${decision.camera.framing}`,
+      `Moment: ${decision.timing.moment}`,
+    ]
+  )
+);
 
   parts.push(
     section(
@@ -118,6 +136,17 @@ export function translateForOpenAI({
       decision.mustNotShow
     )
   );
+
+  parts.push(
+  section(
+    "TEMPORAL BOUNDARY",
+    [
+      "Render only the frozen instant described in CURRENT EVENT.",
+      "Do not depict any later action, even if it is about to happen.",
+      "The image must stop before any future event begins.",
+    ]
+  )
+);
 
   parts.push(
     section(

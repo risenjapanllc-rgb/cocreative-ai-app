@@ -1,488 +1,199 @@
-# Co-Creative Field Architecture
+# Co-Creative AI Architecture
 
 ## Purpose
 
-Co-Creative Field is designed to support:
+This document defines the high-level architecture of the Co-Creative AI system.
 
-* faithful witnessing
-* testimony preservation
-* pattern visibility
-* exploration
-* expression
-* emergent recognition
+It describes how the major components relate to one another.
 
-Recognition is not generated.
+It does not define implementation details.
 
-Recognition is not required.
+It does not define algorithms.
 
-Recognition may emerge:
+It does not replace individual component specifications.
 
-* during dialogue
-* after dialogue
-* much later
-
-The purpose of the system
-is not to manufacture Recognition.
-
-The purpose of the system
-is to create conditions
-in which Recognition may emerge.
-
-The Co-Creative Field
-supports multiple forms
-of expression.
-
-Visual Testimony Studio
-is one implementation
-of the Expression layer.
-
-Its purpose
-is to preserve
-a witness's world
-through faithful visual reconstruction.
+It only defines the overall system structure.
 
 ---
 
-## System Flow
+# Architectural Principle
 
-Experience
-↓
-Route Detection
-↓
-Dialogue Engine
-↓
-Witness
-↓
-Extraction
-↓
-Pattern Recognition
-↓
-Exploration
-↓
-Recognition (Optional)
-↓
-Expression
+The system is composed of independent components.
+
+Each component has a single primary responsibility.
+
+Components communicate through well-defined inputs and outputs.
+
+No component should silently assume the responsibilities of another.
 
 ---
 
-## Visual Flow
-
-Extraction
-↓
-Visual Extraction
-↓
-Witness World
-↓
-Event Extraction
-↓
-Event Timeline
-↓
-Importance Analysis
-↓
-Storyboard Intelligence
-↓
-Scene Planning
-↓
-Visual Extraction Fidelity
-↓
-Lock Layer
-↓
-Prompt Compiler
-↓
-Image Prompt Generator
-↓
-Image Generation
-↓
-Image Feedback Loop
-↓
-Image Resonance
-
----
-
-## Core Layers
-
-### Layer 1: Route Detection
-
-Purpose:
-
-Identify what kind of participant movement
-is occurring.
-
-Recognition should never be attempted
-before route detection.
-
-Documentation:
-
-* route-detection.md
-
----
-
-### Layer 2: Dialogue Engine
-
-Purpose:
-
-Select the appropriate response strategy.
-
-Different routes require different forms
-of participation.
-
-Documentation:
-
-* dialogue-engine-v2.md
-
----
-
-### Layer 3: Witness
-
-Purpose:
-
-Receive testimony faithfully.
-
-Documentation:
-
-* cocreative-ai-standard.md
-
----
-
-### Layer 4: Extraction
-
-Purpose:
-
-Preserve what was given.
-
-Documentation:
-
-* testimony-quality-standard.md
-
----
-
-### Layer 5: Pattern Recognition
-
-Purpose:
-
-Make patterns visible.
-
-Pattern Recognition is not Recognition.
-
-Documentation:
-
-* pattern-recognition.md
-
----
-
-### Layer 6: Exploration
-
-Purpose:
-
-Support further seeing.
-
-Do not force closure.
-
-Documentation:
-
-* dialogue-engine-v2.md
-
----
-
-### Layer 7: Recognition
-
-Purpose:
-
-Support emergent recognition.
-
-Recognition belongs
-to the participant.
-
-Recognition may not occur.
-
-Documentation:
-
-* recognition.md
-
----
-
-### Layer 8: Expression
-
-Purpose:
-
-Allow discoveries to be expressed through:
-
-* language
-* image
-* testimony
-* reflection
-
-Documentation:
-
-* visual-architecture.md
-
----
-
-## Dialogue Quality System
-
-Dialogue Quality evaluates:
-
-* Testimony Fidelity
-* Witness Resonance
-* Co-Seeing
-* Exploration Quality
-* Information Sufficiency
-* Closure Readiness
-
-Documentation:
-
-* witness-resonance.md
-* testimony-quality-standard.md
-
----
-
-## Witness World Pipeline
-
-Witness World reconstructs
-a remembered world
-before any image is generated.
-
-Blueprint
-↓
-Bible Layer
-↓
-Event Extraction
-↓
-Event Timeline
-↓
-Importance Analysis
-↓
-Storyboard Intelligence
-↓
-Scene Planning
-↓
-Lock Layer
-↓
-Prompt Compiler
-↓
-Image Prompt Generator
-↓
-Image Generation
-↓
-Witness Reflection
-
-The system does not decide
-how many images to generate first.
-
-It first determines
-how many scenes
-are required
-to faithfully preserve
-the witness's remembered experience.
-
----
-
-## Image Quality System
-
-Image Quality evaluates:
-
-* Visual Extraction Fidelity
-* Object Fidelity
-* Character Fidelity
-* Witness Fidelity
-* Image Resonance
-
-Documentation:
-
-* visual-extraction-fidelity.md
-* image-resonance.md
-* image-feedback-loop.md
-
----
-
-## Core Principle
-
-Fidelity Before Beauty.
-
-Preserve before improving.
-
-Witness before interpreting.
-
-Validate before generating.
-
-Observe before modifying.
-
-Explore before closure.
-
-Recognition cannot be forced.
-
-Recognition belongs
-to the participant.
-
-# Witness World Architecture
-
-## Purpose
-
-Witness World is the World Engine of Co-Creative Field.
-
-Its responsibility is not to generate prompts.
-
-Its responsibility is to faithfully understand testimony,
-construct a coherent world,
-support dialogue,
-and provide faithful renderings of that world.
-
----
-
-# High-Level Flow
-
-```text
-Experience
-        ↓
-Witness
-        ↓
-Extraction
-        ↓
-World Construction
-        ↓
-Dialogue
-        ↓
-World Update
-        ↓
-Director Decision
-        ↓
-Prompt Translation
-        ↓
-Renderer
-        ↓
-Witness Journal
+# System Layers
+
+The architecture is organized into six layers.
+
+```
+Vision
+    ↓
+Philosophy
+    ↓
+Principles
+    ↓
+Architecture
+    ↓
+Pipelines
+    ↓
+Components
 ```
 
 ---
 
-# Core Modules
+# Core Pipelines
 
-## World Builder
+## Testimony Pipeline
 
-Constructs the initial world from testimony.
-
-Input
-
-- Character Bible
-- Environment Bible
-- Scene Bible
-- Object Bible
-
-Output
-
-- World Model
-
----
-
-## World Intelligence
-
-Extracts faithful information from testimony.
-
-Modules
-
-- Character Extractor
-- Relationship Extractor
-- Timeline Extractor
-- Emotion Extractor
-- Theme Extractor
-- Symbol Extractor
+```
+Witness Testimony
+        ↓
+Testimony Quality Standard
+        ↓
+Visual Clarification
+        ↓
+Information Sufficiency
+        ↓
+Visual Extraction
+        ↓
+Visual Extraction Fidelity
+        ↓
+Canonical World
+```
 
 ---
 
-## World Updater
+## Canonical World
 
-Updates an existing world through dialogue.
+```
+Character Bible
+Environment Bible
+Object Bible
+Composition Bible
+Scene Bible
+```
 
-Input
-
-- World
-- Dialogue
-
-Output
-
-- Updated World
-
----
-
-## Director Engine
-
-Decides how the world should be witnessed visually.
-
-Modules
-
-- Camera Planner
-- Subject Planner
-- Action Planner
-- Composition Planner
-- Lighting Planner
-- Forbidden Planner
-
-Output
-
-- Director Decision
+These documents collectively define the canonical representation of the testimony.
 
 ---
 
-## Prompt Translator
+## Image Generation Pipeline
 
-Translates Director Decision into renderer-specific prompts.
-
-Supported renderers
-
-- Gemini
-- Firefly
-- Imagen
-- Flux
-
-The translator never creates the scene.
-
-It only translates.
-
----
-
-## Renderer
-
-Produces a visual window into the world.
-
-Renderer never understands testimony.
-
-Renderer never creates the world.
-
-Renderer faithfully visualizes the Director Decision.
-
----
-
-## Witness Journal
-
-Records the evolution of the world.
-
-Each entry contains
-
-- Witness
-- World Snapshot
-- Dialogue
-- Director Snapshot
-- Image
-- Recognition (optional)
-- Expression (optional)
-
-Recognition is never required.
+```
+Canonical World
+        ↓
+Scene Count Decision
+        ↓
+Perspective Selection
+        ↓
+Perspective Slide
+        ↓
+Cinematic Translation
+        ↓
+Image Prompt Fidelity
+        ↓
+Image Generation
+        ↓
+Visual Fidelity Check
+        ↓
+Image Resonance
+        ↓
+Image Feedback Loop
+        ↓
+Image Repair Prompt Generator
+```
 
 ---
 
-# System Principle
+## Dialogue Pipeline
 
-The World Model is the single source of truth.
+```
+User Input
+        ↓
+Route Detection
+        ↓
+Dialogue Router
+        ↓
+Dialogue Engine
+        ↓
+Expression
+        ↓
+Assistant Response
+        ↓
+Dialogue Quality
+```
 
-Every downstream component depends on the World.
+---
 
-No downstream component reconstructs the testimony independently.
+## Recognition Pipeline
 
+```
+Witness Testimony
+        ↓
+Recognition
+        ↓
+Resonance
+        ↓
+Core Meaning
+        ↓
+Gateway Recognition
+        ↓
+Witness Reflection
+```
 
-## Design Principle
+---
 
-The World Model is the single source of truth.
+# Cross-Cutting Principles
 
-Witness World understands testimony before any renderer is invoked.
+The following specifications apply across multiple pipelines:
 
-Every downstream component serves that understanding.
+- Identity Fidelity
+- Principles
+- Philosophy
+- Vision
+
+These documents define system-wide behavior rather than individual pipeline behavior.
+
+---
+
+# Design Rules
+
+Every component should:
+
+- have one responsibility
+- define explicit inputs
+- define explicit outputs
+- avoid hidden assumptions
+- preserve canonical fidelity
+- preserve participant agency
+
+---
+
+# Evolution
+
+New pipelines and components may be added.
+
+However, every addition should:
+
+- preserve the architectural principles
+- avoid duplicating responsibilities
+- integrate through defined interfaces
+
+---
+
+# Canonical Architecture
+
+The architecture exists to support faithful co-creation.
+
+Its purpose is not complexity.
+
+Its purpose is clarity.
+
+Each layer exists to make the next layer simpler, more reliable, and more faithful to the participant's lived experience.
