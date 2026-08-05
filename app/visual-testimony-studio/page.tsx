@@ -412,12 +412,16 @@ async function handleGenerateVisualForm() {
           `Summary:\n${visualClarification.summary || ""}`,
           "",
           `Known Visual Facts:\n${(visualClarification.knownVisualFacts || [])
-            .map((item: string) => `- ${item}`)
-            .join("\n")}`,
-          "",
-          `Must Preserve:\n${(visualClarification.mustPreserve || [])
-            .map((item: string) => `- ${item}`)
-            .join("\n")}`,
+  .map((item: string) => `- ${item}`)
+  .join("\n")}`,
+"",
+`Temporal Timeline:\n${(visualClarification.temporalTimeline || [])
+  .map((item: string) => `- ${item}`)
+  .join("\n")}`,
+"",
+`Must Preserve:\n${(visualClarification.mustPreserve || [])
+  .map((item: string) => `- ${item}`)
+  .join("\n")}`,
           "",
           `Unknowns:\n${(visualClarification.unknowns || [])
             .map((item: string) => `- ${item}`)

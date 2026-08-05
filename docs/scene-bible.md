@@ -98,6 +98,32 @@ Never merge sequential moments into one Scene.
 
 Never move a later action into an earlier Scene.
 
+Scene selection must be based ONLY on the "Temporal Timeline" section of the Blueprint.
+
+Do not create Scenes from:
+
+- Summary
+- Known Visual Facts
+- Must Preserve
+- Unknowns
+- Character descriptions
+- Environment descriptions
+- Object descriptions
+
+Static conditions are not Scenes.
+
+A Scene must be anchored only to a witnessed action contained in the Temporal Timeline.
+
+Persistent states never begin a new Scene.
+
+Static conditions belong to:
+
+- Must Preserve
+- Spatial Relationships
+- Impossible Conditions
+
+Never create a Scene from a persistent state.
+
 ---
 
 # Inputs
@@ -210,23 +236,26 @@ Only include objects present in this scene.
 
 # Spatial Relationships
 
-Record only relationships that are true in this represented moment.
+Spatial Relationships preserve only spatial relationships
+that are true during the current Scene.
+
+Do not store:
+
+- static character attributes
+- impossible conditions
+- permanent world facts
+- scene-defining actions
+- temporal sequence
+
+Do not place actions in Spatial Relationships.
+
+Actions belong only in Actions.
 
 Examples
 
-grandmother stands near entrance
-
-witness stands in front of grandmother
-
-upper body emerges from tatami
-
-grandmother is one meter away
-
-Never estimate.
-
-Never optimize layouts.
-
-Never predict movement.
+grandmother stood near entrance
+grandmother stood in front of witness
+doorway behind grandmother
 
 ---
 

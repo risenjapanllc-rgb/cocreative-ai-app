@@ -1,4 +1,7 @@
 import { ShotGraph } from "./shot-builder";
+import type {
+  AIPriorOverride,
+} from "./build-ai-prior-override";
 import { EventGraph } from "./event-builder";
 
 import {
@@ -67,15 +70,28 @@ export type DirectorDecision = {
   mustNotShow: string[];
 
   forbidden: PlannedForbidden;
+
+    /*
+    画像AIの先入観を抑制する拘束。
+  */
+  aiPriorOverride:
+    AIPriorOverride;
 };
 
 import type { FramePlan } from "./frame-planner";
 
 type DirectSceneInput = {
   shots: ShotGraph;
+
   events: EventGraph;
+
   sceneTimeline?: SceneTimeline;
+
   framePlan?: FramePlan;
+
+  aiPriorOverride:
+    AIPriorOverride;
+
   scene?: number;
 };
 
@@ -96,6 +112,7 @@ export function directScene({
   events,
   sceneTimeline,
   framePlan,
+  aiPriorOverride,
   scene = 1,
 }: DirectSceneInput): DirectorDecision {
   const shot =
@@ -136,15 +153,28 @@ export function directScene({
       : [];
 
   const mustShow =
-  removeEmptyValues([
-    ...(shot?.mustShow ?? []),
-    ...timelineMustShow,
-    ...(framePlan?.mustShowNow ?? []),
-  ]);
-  
+  removeEmptyValues(
+    framePlan
+      ? framePlan.mustShowNow
+      : [
+          ...(shot?.mustShow ?? []),
+          ...timelineMustShow,
+        ]
+  );
+
 console.log(
-  "DIRECTOR MUST SHOW =",
-  JSON.stringify(mustShow, null, 2)
+  "MUST SHOW SOURCES =",
+  JSON.stringify(
+    {
+      shotMustShow: shot?.mustShow ?? [],
+      timelineMustShow,
+      framePlanMustShowNow:
+        framePlan?.mustShowNow ?? [],
+      finalMustShow: mustShow,
+    },
+    null,
+    2
+  )
 );
 
 
@@ -152,10 +182,19 @@ console.log(
     後の瞬間に起きる出来事は、
     現在の画像にはまだ描かない。
   */
-  const mustNotYet =
-    currentMoment?.mustNotYet ?? [];
+  /*
+  Frame Plan がある場合は、
+  選択された決定的瞬間を基準に
+  未来イベントを決める。
 
-  const mustNotShow =
+  元Timelineのscene番号基準へ戻らない。
+*/
+const mustNotYet =
+  framePlan
+    ? framePlan.stopBefore
+    : currentMoment?.mustNotYet ?? [];
+
+const mustNotShow =
   removeEmptyValues([
     ...(shot?.mustNotShow ?? []),
 
@@ -163,8 +202,6 @@ console.log(
       (futureEvent) =>
         `Future event: ${futureEvent}`
     ),
-
-    ...(framePlan?.stopBefore ?? []),
   ]);
 
   
@@ -181,7 +218,6 @@ console.log(
     `Freeze the exact instant: ${eventDescription}`,
 
   stopBefore: [
-    ...(currentMoment?.mustNotYet ?? []),
     "Any movement toward the next moment",
     "Any physical contact before it actually happens",
     "Any action that belongs to the following scene",
@@ -192,16 +228,14 @@ console.log(
       `Observe only the current witnessed moment faithfully: ${eventDescription}`,
 
     priority: [
-      "current moment",
-      "witness identity",
-      "relationship identity",
-      "event fidelity",
-      "impossible condition",
-      "environment continuity",
-      "current action",
-      "current emotion",
-      "observation",
-    ],
+  "current witnessed moment",
+  "must show facts",
+  "temporal fidelity",
+  "scene fidelity",
+  "impossible observations",
+  "current action",
+  "current emotion",
+],
 
     subject:
       planSubject({
@@ -239,5 +273,8 @@ console.log(
       : []),
   ],
 }),
+
+
+aiPriorOverride,
   };
 }

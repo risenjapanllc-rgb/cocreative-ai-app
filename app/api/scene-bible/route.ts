@@ -72,7 +72,12 @@ Use exactly this JSON shape:
         {
           role: "user",
           content:
-            `Blueprint:\n${blueprint || ""}\n\n` +
+  `TASK:\n` +
+  `First identify every chronological scene boundary from the Blueprint.\n` +
+  `Only after all scene boundaries have been determined may you assemble each Scene.\n` +
+  `Blueprint is the only authoritative source for chronological order.\n` +
+  `Never move a later action into an earlier Scene.\n\n` +
+  `Blueprint:\n${blueprint || ""}\n\n` +
             `Visual Extraction:\n${visualExtraction || ""}\n\n` +
             `Character Bible:\n${JSON.stringify(
               characterBible || {},
@@ -135,11 +140,12 @@ Use exactly this JSON shape:
         const scenes: SceneBibleItem[] = result.map(
       (item, index) => ({
         scene:
-          typeof item.scene === "number"
-            ? item.scene
-            : index + 1,
+  typeof item.scene === "number"
+    ? item.scene
+    : index + 1,
 
-        characters: Array.isArray(item.characters)
+
+characters: Array.isArray(item.characters)
           ? item.characters.filter(
               (value): value is string =>
                 typeof value === "string"

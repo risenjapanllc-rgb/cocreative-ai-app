@@ -62,6 +62,16 @@ Environment Bible performs only these tasks.
 
 Nothing else.
 
+Environment Bible never stores scene-specific state.
+
+Do not store:
+
+- current lighting caused by the moment
+- current visibility caused by viewpoint
+- temporary environmental changes
+
+Only store environmental facts that remain true across every Scene.
+
 ---
 
 # Environment Registration

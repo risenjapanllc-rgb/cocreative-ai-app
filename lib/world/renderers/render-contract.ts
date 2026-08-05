@@ -5,6 +5,8 @@ export type RenderContract = {
   continuity: string[];
   action: string[];
   emotion: string[];
+
+  coreVisualFacts: string[];
 };
 
 export type BuildRenderContractInput = {
@@ -32,20 +34,22 @@ export function buildRenderContract(
   input: BuildRenderContractInput = {}
 ): RenderContract {
   return {
-    identity: [],
+  identity: [],
 
-    environment: [],
+  environment: [],
 
-    impossible: cleanValues(
-      input.mustNotShow
-    ),
+  impossible: cleanValues(
+    input.mustNotShow
+  ),
 
-    continuity: [],
+  continuity: [],
 
-    action: cleanValues(
-      input.mustShow
-    ),
+  action: cleanValues(
+    input.mustShow
+  ),
 
-    emotion: [],
-  };
+  emotion: [],
+
+  coreVisualFacts: [],
+};
 }

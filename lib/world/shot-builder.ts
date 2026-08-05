@@ -93,8 +93,7 @@ export function buildShotGraph(
           ? sceneValue
           : {};
 
-        const sceneMustPreserve =
-          toStringArray(scene.mustPreserve);
+        
 
         const sceneMustNotShow =
           toStringArray(scene.mustNotShow);
@@ -144,14 +143,16 @@ export function buildShotGraph(
           },
 
           /*
-            Scene Bible に保存された事実を使用する。
-            特定の証言専用ルールをここへ直書きしない。
-          */
-          mustShow: sceneMustPreserve,
+  Shot Builder は Scene Bible の mustPreserve を
+  MUST SHOW へ変換しない。
+
+  現在の描画対象は Director が
+  Scene Timeline と Frame Plan から決定する。
+*/
+          mustShow: [],
 
           /*
             明示的な禁止事項だけを使用する。
-            畳、穴、扉などを一般ルールとして追加しない。
           */
           mustNotShow: sceneMustNotShow,
 

@@ -1,60 +1,103 @@
 export type PlannedAction = {
+  /*
+    この瞬間に実際に見える行為。
+  */
   visible: string;
+
+  /*
+    この瞬間に目撃された感情。
+    確認されていなければ空文字列。
+  */
   emotional: string;
 };
 
 type ActionPlannerInput = {
   eventTitle?: string;
+
   eventDescription?: string;
+
+  /*
+    Moment Evaluatorによる分類。
+    行為や感情の創作には使用しない。
+  */
+  momentReason?: string;
+
+  /*
+    Scene TimelineまたはFrame Planから渡される、
+    この瞬間に確認された感情だけを使用する。
+  */
+  visibleEmotion?: string[];
 };
+
+function cleanText(
+  value: string | undefined
+): string {
+  return typeof value === "string"
+    ? value.trim()
+    : "";
+}
+
+function cleanTextArray(
+  values: string[] | undefined
+): string[] {
+  if (!Array.isArray(values)) {
+    return [];
+  }
+
+  return Array.from(
+    new Set(
+      values
+        .map((value) =>
+          cleanText(value)
+        )
+        .filter(Boolean)
+    )
+  );
+}
 
 export function planAction({
   eventTitle = "",
   eventDescription = "",
+  momentReason = "",
+  visibleEmotion = [],
 }: ActionPlannerInput): PlannedAction {
-  const text = `${eventTitle} ${eventDescription}`.toLowerCase();
+  const description =
+    cleanText(eventDescription);
 
-  if (includesAny(text, ["deny", "denial"])) {
-    return {
-      visible: "turning away while speaking",
-      emotional: "fear and inner conflict",
-    };
-  }
+  const title =
+    cleanText(eventTitle);
 
-  if (includesAny(text, ["repent", "repentance", "weep", "cry", "tears"])) {
-    return {
-      visible: "head lowered with tears",
-      emotional: "deep remorse and surrender",
-    };
-  }
+  const reason =
+    cleanText(momentReason);
 
-  if (includesAny(text, ["pray", "prayer"])) {
-    return {
-      visible: "quietly praying",
-      emotional: "communion with God",
-    };
-  }
+  const emotions =
+    cleanTextArray(
+      visibleEmotion
+    );
 
-  if (includesAny(text, ["heal", "healing"])) {
-    return {
-      visible: "reaching out with compassion",
-      emotional: "mercy and restoration",
-    };
-  }
+  /*
+    行為は、選ばれた決定的瞬間の記述を
+    そのまま使用する。
 
-  if (includesAny(text, ["call", "calling", "follow"])) {
-    return {
-      visible: "responding to the invitation",
-      emotional: "faith awakening",
-    };
-  }
+    キーワードから別の行為を推測しない。
+  */
+  const visible =
+    description ||
+    title ||
+    reason ||
+    "No visible action recorded.";
+
+  /*
+    感情は確認済みのものだけを使用する。
+
+    recognitionだから喜び、
+    embraceだから愛情、などとは推測しない。
+  */
+  const emotional =
+    emotions.join(", ");
 
   return {
-    visible: "a quiet decisive moment",
-    emotional: "honest inner movement",
+    visible,
+    emotional,
   };
-}
-
-function includesAny(text: string, keywords: string[]): boolean {
-  return keywords.some((k) => text.includes(k));
 }

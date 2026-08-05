@@ -46,15 +46,31 @@ Composition Bible performs only these tasks.
 
 2. Preserve observed visibility.
 
-3. Preserve observed spatial viewpoint.
+3. Preserve witness viewing orientation.
 
-4. Preserve witness-relative orientation.
+4. Preserve witness spatial observations.
 
-5. Preserve witness-critical composition facts.
+5. Preserve witness-critical viewpoint facts.
 
 6. Preserve unknown information.
 
 Nothing else.
+
+Composition Bible never stores scene-specific state.
+
+Do not store:
+
+- current character position
+- current pose
+- current action
+- current interaction
+- current stage of movement
+- current character orientation
+- current character-to-character spatial relationship
+
+Only preserve viewpoint facts that remain valid across every Scene.
+
+Scene-specific spatial states belong to Scene Bible.
 
 ---
 
@@ -67,10 +83,6 @@ Examples:
 - first-person
 
 - third-person
-
-- looking downward
-
-- looking upward
 
 - viewed from the entrance
 
@@ -106,39 +118,51 @@ Do not infer unseen objects.
 
 # Orientation
 
-Preserve only witnessed orientation.
+Preserve only the witness's viewing orientation.
 
 Examples:
 
-- facing the entrance
+- looking upward
 
-- facing grandmother
+- looking downward
 
-- grandmother approached from the doorway
+- viewed from the entrance
 
-- witness emerged vertically from the tatami
+- viewed while sitting
+
+Do not record the orientation of characters.
+
+Do not record the orientation of objects.
+
+Do not record scene-specific orientations.
 
 Do not calculate geometry.
 
 Do not estimate angles.
 
+Never preserve orientations that change from one Scene to another.
+
 ---
 
 # Spatial Observation
 
-Preserve only witnessed visual relationships.
+Preserve only witnessed spatial observations.
 
 Examples:
 
-- grandmother stood in front
+- only the upper body is visible
 
-- witness below floor level
+- the witness emerged vertically from the tatami
 
-- embraced face-to-face
+- the doorway is within the witnessed field of view
 
-- doorway behind grandmother
+- the tokonoma is visible from the witnessed viewpoint
+
+Preserve only what the witness actually observed.
 
 Do not optimize layouts.
+
+Do not redesign spatial relationships.
 
 ---
 
@@ -178,13 +202,15 @@ Extract every witness-critical viewpoint fact.
 
 Examples:
 
-witness perspective
+- witness perspective
 
-observed visibility
+- observed visibility
 
-observed orientation
+- viewing orientation
 
-observed spatial anomalies
+- spatial observations
+
+- observed spatial anomalies
 
 Only preserve witnessed facts.
 
@@ -196,13 +222,13 @@ Unknown is valid information.
 
 Examples:
 
-exact viewing height unknown
+- exact viewing height unknown
 
-field of view unknown
+- field of view unknown
 
-camera equivalent unknown
+- camera equivalent unknown
 
-distance unknown
+- distance unknown
 
 Unknown never requires invention.
 
@@ -212,25 +238,23 @@ Unknown never requires invention.
 
 Never decide:
 
-camera
-
-camera angle
-
-camera distance
-
-lens
-
-framing
-
-composition design
-
-shot size
-
-cinematic style
-
-visual emphasis
+- camera
+- camera angle
+- camera distance
+- lens
+- framing
+- composition design
+- shot size
+- cinematic style
+- visual emphasis
 
 Never redesign the witness perspective.
+
+Never infer geometry.
+
+Never infer character placement.
+
+Never infer object placement.
 
 ---
 
@@ -242,6 +266,7 @@ Always respond in Japanese.
 
 Use this structure.
 
+```json
 {
   "composition": {
     "witnessPerspective": "",
@@ -252,6 +277,7 @@ Use this structure.
     "unknowns": []
   }
 }
+```
 
 ---
 
@@ -270,6 +296,10 @@ Did I invent lens?
 Did I invent composition?
 
 Did I infer geometry?
+
+Did I include scene-specific character positions?
+
+Did I include scene-specific actions?
 
 Did I include people identity?
 

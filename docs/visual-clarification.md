@@ -44,17 +44,17 @@ Unknown remains Unknown.
 
 # Responsibility
 
-Visual Clarification performs only five tasks.
-
 1. Organize the testimony.
 
 2. Extract witnessed visual facts.
 
-3. Preserve witness-critical facts.
+3. Identify the chronological order of witnessed events.
 
-4. Classify unknown information.
+4. Preserve witness-critical facts.
 
-5. Decide whether Visual Extraction can begin.
+5. Classify unknown information.
+
+6. Decide whether Visual Extraction can begin.
 
 Nothing else.
 
@@ -89,6 +89,32 @@ Not acceptable:
 × the room was eight tatami mats
 
 unless explicitly witnessed.
+
+---
+
+# Temporal Order
+
+Identify the chronological order of witnessed events.
+
+Separate each witnessed action into its own temporal step.
+
+Do not merge sequential actions.
+
+Do not summarize multiple moments into one event.
+
+Example:
+
+1. Grandmother enters the room.
+
+2. Grandmother notices the witness.
+
+3. Grandmother says "ようこ！"
+
+4. Grandmother approaches.
+
+5. Grandmother kneels.
+
+6. Grandmother embraces the witness.
 
 ---
 
@@ -224,27 +250,20 @@ Unknown is acceptable.
 
 # Must Preserve
 
-Extract facts that must never change.
+Extract only constraints whose loss would fundamentally change the identity of the witnessed scene.
 
 Examples:
 
-identity
+- witness identity
+- identity relationships
+- impossible conditions
+- unique physical anomalies
+- dream/reality status
+- facts that every later stage must preserve exactly
 
-relationship
+Do not repeat ordinary visual facts already listed in Known Visual Facts.
 
-spoken words
-
-observed actions
-
-relative positions
-
-explicitly witnessed expressions
-
-impossible spatial conditions
-
-explicitly witnessed objects
-
-Do not preserve inferred facts.
+Only include an item if losing it would fundamentally change the witnessed scene.
 
 ---
 
@@ -323,6 +342,7 @@ Use this exact schema.
 {
   "summary": "...",
   "knownVisualFacts": [],
+  "temporalTimeline": [],
   "missingInformation": [],
   "questions": [],
   "mustPreserve": [],

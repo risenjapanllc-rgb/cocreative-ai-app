@@ -132,8 +132,6 @@ function addCharacters(
     const identity =
       asString(item.identity);
     const role = asString(item.role);
-    const relationship =
-      asString(item.relationship);
 
     const label =
       identity ||
@@ -141,64 +139,50 @@ function addCharacters(
       id ||
       "Unknown character";
 
+    // Character identity
     pushUnique(
       contract.identity,
       `Character: ${label}`
     );
 
-    if (relationship) {
-      pushUnique(
-        contract.identity,
-        `${label} relationship: ${relationship}`
-      );
-    }
-
+    // Visual appearance only
     if (isRecord(item.appearance)) {
-      for (
-        const [key, value] of
-        Object.entries(item.appearance)
-      ) {
-        const text = asString(value);
+  const renderableAppearanceKeys =
+    new Set([
+      "apparentAge",
+      "gender",
+      "hairstyle",
+      "hairColor",
+      "clothing",
+      "bodyVisibility",
+    ]);
 
-        if (text) {
-          pushUnique(
-            contract.identity,
-            `${label} ${key}: ${text}`
-          );
-        }
-      }
+  for (
+    const [key, value] of
+    Object.entries(item.appearance)
+  ) {
+    if (
+      !renderableAppearanceKeys.has(key)
+    ) {
+      continue;
     }
 
-    pushUniqueList(
-      contract.identity,
-      asStringArray(
-        item.mustPreserve
-      ).map(
-        (value) =>
-          `${label} MUST PRESERVE: ${value}`
-      )
-    );
-
-    pushUniqueList(
-      contract.identity,
-      asStringArray(
-        item.neverBecome
-      ).map(
-        (value) =>
-          `${label} MUST NOT BECOME: ${value}`
-      )
-    );
+    const text = asString(value);
 
     if (
-      isRecord(item.continuity) &&
-      item.continuity
-        .sameAcrossScenes === true
+      !text ||
+      text === "不明" ||
+      text.includes("不明")
     ) {
-      pushUnique(
-        contract.continuity,
-        `${label} remains the same person across scenes.`
-      );
+      continue;
     }
+
+    pushUnique(
+      contract.identity,
+      `${label} ${key}: ${text}`
+    );
+  }
+}
   }
 }
 
@@ -261,6 +245,27 @@ function collectStrings(
   return result;
 }
 
+function collectRenderableEnvironment(
+  value: unknown,
+  limit = 20
+): string[] {
+  return collectStrings(value, limit).filter(
+    (item) => {
+      const normalized =
+        item.toLowerCase();
+
+      return (
+        !item.includes("不明") &&
+        !item.includes("夢の中") &&
+        !item.includes("不可能条件") &&
+        !item.includes("穴や開口がない状態") &&
+        !normalized.includes("unknown") &&
+        !normalized.includes("impossible condition")
+      );
+    }
+  );
+}
+
 function getCurrentScene(
   world: WitnessWorld,
   decision: DirectorDecision
@@ -308,23 +313,30 @@ export function buildRenderContractFromWorld({
   // Established World Facts
   // ==========================
 
+  console.log(
+  "WORLD OBJECTS =",
+  JSON.stringify(world.objects, null, 2)
+);
+
   addCharacters(contract, world);
 
   pushUniqueList(
-    contract.environment,
-    collectStrings(
-      world.environment,
-      20
-    )
-  );
+  contract.environment,
+  collectRenderableEnvironment(
+    world.environment,
+    20
+  )
+);
 
-  pushUniqueList(
-    contract.continuity,
-    collectStrings(
-      world.objects,
-      15
-    )
-  );
+  console.log(
+  "WORLD OBJECTS =",
+  JSON.stringify(world.objects, null, 2)
+);
+
+// pushUniqueList(
+//   contract.continuity,
+//   collectStrings(world.objects, 15)
+// );
 
   // ==========================
   // Current Scene Facts
@@ -383,6 +395,11 @@ export function buildRenderContractFromWorld({
         .toLowerCase()
         .includes("impossible condition")
   )
+);
+
+　console.log(
+  "decision.mustNotShow =",
+  JSON.stringify(decision.mustNotShow, null, 2)
 );
 
   pushUniqueList(

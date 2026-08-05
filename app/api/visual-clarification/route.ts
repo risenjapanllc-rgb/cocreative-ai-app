@@ -3,6 +3,12 @@ import path from "path";
 import OpenAI from "openai";
 import { NextResponse } from "next/server";
 
+import {
+  buildCacheKey,
+  readCache,
+  writeCache,
+} from "@/lib/cache/witness-cache";
+
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
@@ -16,6 +22,17 @@ const visualClarificationPrompt =
     ),
     "utf8"
   );
+
+type VisualClarificationResult = {
+  summary: string;
+  knownVisualFacts: string[];
+  temporalTimeline: string[];
+  missingInformation: string[];
+  questions: string[];
+  mustPreserve: string[];
+  unknowns: string[];
+  readyForVisualExtraction: boolean;
+};
 
 function toStringArray(
   value: unknown
@@ -42,6 +59,56 @@ export async function POST(
       previousClarification,
       answer,
     } = await req.json();
+
+    /*
+      Prompt・入力・モデル・バージョンを
+      全て含めてキャッシュキーを作る。
+    */
+    const key =
+      buildCacheKey({
+        version:
+          "visual-clarification-v1",
+
+        model:
+          "gpt-5",
+
+        systemPrompt:
+          visualClarificationPrompt,
+
+        testimony,
+
+        previousClarification,
+
+        answer,
+      });
+
+    /*
+      ---------- CACHE ----------
+    */
+
+    const cached =
+      await readCache<VisualClarificationResult>(
+        "visual-clarification",
+        key
+      );
+
+    if (cached) {
+      console.log(
+        "CACHE HIT (visual-clarification)"
+      );
+
+      return NextResponse.json(
+        cached
+      );
+    }
+
+    console.log(
+      "CACHE MISS (visual-clarification)"
+    );
+
+    /*
+      ---------- GPT ----------
+    */
 
     console.log(
       "=== OPENAI REQUEST START ==="
@@ -75,7 +142,7 @@ export async function POST(
                   : ""
               }\n\n` +
               `Previous Clarification:\n${JSON.stringify(
-                previousClarification ||
+                previousClarification ??
                   null,
                 null,
                 2
@@ -115,7 +182,6 @@ export async function POST(
         {
           error:
             "Failed to parse visual clarification JSON",
-
           raw: outputText,
         },
         {
@@ -150,13 +216,9 @@ export async function POST(
       );
 
     /*
-      GPT の true / false だけに依存しない。
-
-      質問が残っておらず、
-      視覚的事実と保持条件が存在するなら、
-      unknowns に細部が残っていても
-      Visual Extraction へ進める。
+      GPTのtrue/falseだけに依存しない。
     */
+
     const hasCoreVisualFacts =
       knownVisualFacts.length > 0;
 
@@ -176,25 +238,46 @@ export async function POST(
         !hasBlockingQuestions
       );
 
-    return NextResponse.json({
-      summary:
-        typeof parsed.summary ===
-        "string"
-          ? parsed.summary
-          : "",
+    const result: VisualClarificationResult =
+      {
+        summary:
+          typeof parsed.summary ===
+          "string"
+            ? parsed.summary
+            : "",
 
-      knownVisualFacts,
+        knownVisualFacts,
 
-      missingInformation,
+        temporalTimeline:
+          toStringArray(
+            parsed.temporalTimeline
+          ),
 
-      questions,
+        missingInformation,
 
-      mustPreserve,
+        questions,
 
-      unknowns,
+        mustPreserve,
 
-      readyForVisualExtraction,
-    });
+        unknowns,
+
+        readyForVisualExtraction,
+      };
+
+    /*
+      ---------- SAVE ----------
+    */
+
+    await writeCache(
+      "visual-clarification",
+      key,
+      result
+    );
+
+    return NextResponse.json(
+      result
+    );
+
   } catch (error) {
     console.error(
       "VISUAL CLARIFICATION ERROR =",

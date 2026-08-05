@@ -60,6 +60,23 @@ Character Bible performs only these tasks.
 
 Nothing else.
 
+Character Bible never stores scene-specific state.
+
+Do not store:
+
+- current position
+- current orientation
+- current pose
+- current movement
+- current action
+- current facial expression caused by an event
+
+These belong to Scene Bible.
+
+Do not store any state that changes over time.
+
+Only store attributes that remain true across every Scene.
+
 ---
 
 # Character Registration

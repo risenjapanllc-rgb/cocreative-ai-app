@@ -1,3 +1,21 @@
+/*
+  World Builder is the canonical integration layer.
+
+  Responsibilities:
+
+  - Integrate canonical Bible outputs.
+  - Build the canonical WorldModel.
+  - Build the canonical Scene Timeline.
+
+  Never infer.
+
+  Never reinterpret.
+
+  Never generate new facts.
+
+  Never modify Bible contents.
+*/
+
 import { WorldModel } from "./world-model";
 
 import {

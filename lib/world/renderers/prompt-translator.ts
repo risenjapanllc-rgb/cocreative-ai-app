@@ -37,7 +37,6 @@ export function translateForOpenAI({
 
       ...contract.coreVisualFacts,
 
-      "Depict the visible bodily reaction of recognition at this exact instant.",
      
       `Stop before: ${decision.currentBeat.stopBefore.join(", ")}`,
     ]
@@ -80,10 +79,22 @@ parts.push("");
     )
   );
 
-  parts.push(
+    parts.push(
     section(
       "CONTINUITY LOCK",
       contract.continuity
+    )
+  );
+
+  /*
+    画像AIが持つ先入観による
+    勝手な補完を禁止する。
+  */
+  parts.push(
+    section(
+      "AI PRIOR OVERRIDE",
+      decision.aiPriorOverride
+        .constraints
     )
   );
 
