@@ -87,14 +87,53 @@ parts.push("");
   );
 
   /*
-    画像AIが持つ先入観による
-    勝手な補完を禁止する。
+    画像モデルの統計的先入観が
+    証言済み事実を上書きしないよう、
+    Visual Prior Conflict Engine の拘束を
+    正式な AI PRIOR OVERRIDE として与える。
   */
   parts.push(
     section(
       "AI PRIOR OVERRIDE",
-      decision.aiPriorOverride
+      decision
+        .visualPriorConflicts
         .constraints
+    )
+  );
+
+  /*
+    Scene Bible に記録された
+    現在Sceneの確認済み状態を、
+    推論せずそのまま画像AIへ渡す。
+  */
+  parts.push(
+    section(
+      "WITNESS STATE",
+      [
+        ...decision.witnessState.characters.map(
+          (value) => `Character: ${value}`
+        ),
+
+        ...decision.witnessState.characterRelationships.map(
+          (value) => `Character relationship: ${value}`
+        ),
+
+        ...decision.witnessState.environmentRelationships.map(
+          (value) => `Environment relationship: ${value}`
+        ),
+
+        ...decision.witnessState.actions.map(
+          (value) => `Observed action: ${value}`
+        ),
+
+        ...decision.witnessState.mustPreserve.map(
+          (value) => `Must preserve: ${value}`
+        ),
+
+        ...decision.witnessState.unknowns.map(
+          (value) => `Unknown: ${value}`
+        ),
+      ]
     )
   );
 
@@ -124,6 +163,8 @@ parts.push("");
       `Beat description: ${decision.currentBeat.description}`,
       `Stop before: ${decision.currentBeat.stopBefore.join(", ")}`,
       `Primary subject: ${decision.subject.primary}`,
+      `Secondary subjects: ${decision.subject.secondary.join(", ")}`,
+      `Subject relationship: ${decision.subject.focus}`,
       `Visible action: ${decision.action.visible}`,
       `Viewpoint: ${decision.camera.viewpoint}`,
       `Position: ${decision.camera.position}`,

@@ -1,8 +1,14 @@
-import { ShotGraph } from "./shot-builder";
 import type {
-  AIPriorOverride,
-} from "./build-ai-prior-override";
-import { EventGraph } from "./event-builder";
+  ShotGraph,
+} from "./shot-builder";
+
+import type {
+  EventGraph,
+} from "./event-builder";
+
+import type {
+  VisualPriorConflictPlan,
+} from "./build-visual-prior-conflicts";
 
 import {
   type SceneTimeline,
@@ -11,37 +17,45 @@ import {
 
 import {
   planCamera,
-  PlannedCamera,
+  type PlannedCamera,
 } from "./director/camera-planner";
 
 import {
   planSubject,
-  PlannedSubject,
+  type PlannedSubject,
 } from "./director/subject-planner";
 
 import {
   planAction,
-  PlannedAction,
+  type PlannedAction,
 } from "./director/action-planner";
 
 import {
   planForbidden,
-  PlannedForbidden,
+  type PlannedForbidden,
 } from "./director/forbidden-planner";
 
+import type {
+  FramePlan,
+} from "./frame-planner";
 
+import type {
+  WitnessState,
+} from "./build-witness-state";
 
 export type DirectorDecision = {
   currentShot: number;
+
   currentEvent: string;
 
   currentBeat: {
-  title: string;
-  description: string;
-  stopBefore: string[];
-};
+    title: string;
+    description: string;
+    stopBefore: string[];
+  };
+
   /*
-    Scene Bible に記録された出来事を、
+    Scene Bibleに記録された出来事を、
     今回どのように観測するかを示す。
     新しい出来事や意味を創作しない。
   */
@@ -49,16 +63,18 @@ export type DirectorDecision = {
 
   /*
     描画時に優先して保持する順序。
-    World の事実そのものは Render Contract が保持する。
+    Worldの事実そのものは
+    Render Contractが保持する。
   */
   priority: string[];
 
   subject: PlannedSubject;
+
   action: PlannedAction;
 
   /*
-    Camera は今回の観測方法として
-    Director が決定する。
+    Cameraは今回の観測方法として
+    Directorが決定する。
   */
   camera: PlannedCamera;
 
@@ -67,18 +83,21 @@ export type DirectorDecision = {
   };
 
   mustShow: string[];
+
   mustNotShow: string[];
 
   forbidden: PlannedForbidden;
 
-    /*
-    画像AIの先入観を抑制する拘束。
+  /*
+    画像AIが持つ視覚的先入観と、
+    それを抑制するための拘束。
   */
-  aiPriorOverride:
-    AIPriorOverride;
-};
+  visualPriorConflicts:
+    VisualPriorConflictPlan;
 
-import type { FramePlan } from "./frame-planner";
+  witnessState:
+    WitnessState;
+};
 
 type DirectSceneInput = {
   shots: ShotGraph;
@@ -89,8 +108,11 @@ type DirectSceneInput = {
 
   framePlan?: FramePlan;
 
-  aiPriorOverride:
-    AIPriorOverride;
+  visualPriorConflicts:
+    VisualPriorConflictPlan;
+
+  witnessState:
+    WitnessState;
 
   scene?: number;
 };
@@ -101,8 +123,14 @@ function removeEmptyValues(
   return Array.from(
     new Set(
       values
-        .map((value) => value.trim())
-        .filter((value) => value.length > 0)
+        .map(
+          (value) =>
+            value.trim()
+        )
+        .filter(
+          (value) =>
+            value.length > 0
+        )
     )
   );
 }
@@ -112,7 +140,8 @@ export function directScene({
   events,
   sceneTimeline,
   framePlan,
-  aiPriorOverride,
+  visualPriorConflicts,
+  witnessState,
   scene = 1,
 }: DirectSceneInput): DirectorDecision {
   const shot =
@@ -124,11 +153,13 @@ export function directScene({
   const currentMoment:
     | TimelineMoment
     | undefined =
-    sceneTimeline?.moments[scene - 1];
+    sceneTimeline
+      ?.moments[scene - 1];
 
   /*
-    Timeline があれば、
-    物語全体ではなく現在の瞬間だけを使う。
+    Timelineがあれば、
+    物語全体ではなく
+    現在の瞬間だけを使う。
   */
   const currentEvent =
     currentMoment?.title ||
@@ -136,10 +167,10 @@ export function directScene({
     `Scene ${scene}`;
 
   const eventDescription =
-  framePlan?.exactMoment ||
-  currentMoment?.description ||
-  event?.description ||
-  currentEvent;
+    framePlan?.exactMoment ||
+    currentMoment?.description ||
+    event?.description ||
+    currentEvent;
 
   /*
     今この瞬間に見える内容。
@@ -147,105 +178,126 @@ export function directScene({
   const timelineMustShow =
     currentMoment
       ? [
-          ...currentMoment.visibleAction,
-          ...currentMoment.visibleEmotion,
+          ...currentMoment
+            .visibleAction,
+
+          ...currentMoment
+            .visibleEmotion,
         ]
       : [];
 
+  /*
+    Frame Planが存在する場合は、
+    選択されたBeatだけを正本にする。
+  */
   const mustShow =
-  removeEmptyValues(
-    framePlan
-      ? framePlan.mustShowNow
-      : [
-          ...(shot?.mustShow ?? []),
-          ...timelineMustShow,
-        ]
+    removeEmptyValues(
+      framePlan
+        ? framePlan.mustShowNow
+        : [
+            ...(
+              shot?.mustShow ??
+              []
+            ),
+
+            ...timelineMustShow,
+          ]
+    );
+
+  console.log(
+    "MUST SHOW SOURCES =",
+    JSON.stringify(
+      {
+        shotMustShow:
+          shot?.mustShow ?? [],
+
+        timelineMustShow,
+
+        framePlanMustShowNow:
+          framePlan?.mustShowNow ??
+          [],
+
+        finalMustShow:
+          mustShow,
+      },
+      null,
+      2
+    )
   );
 
-console.log(
-  "MUST SHOW SOURCES =",
-  JSON.stringify(
-    {
-      shotMustShow: shot?.mustShow ?? [],
-      timelineMustShow,
-      framePlanMustShowNow:
-        framePlan?.mustShowNow ?? [],
-      finalMustShow: mustShow,
-    },
-    null,
-    2
-  )
-);
-
-
   /*
-    後の瞬間に起きる出来事は、
-    現在の画像にはまだ描かない。
+    Frame Planがある場合は、
+    選択された決定的瞬間を基準に
+    未来イベントを決める。
+
+    元Timelineのscene番号基準へ
+    戻らない。
   */
-  /*
-  Frame Plan がある場合は、
-  選択された決定的瞬間を基準に
-  未来イベントを決める。
+  const mustNotYet =
+    framePlan
+      ? framePlan.stopBefore
+      : currentMoment
+          ?.mustNotYet ?? [];
 
-  元Timelineのscene番号基準へ戻らない。
-*/
-const mustNotYet =
-  framePlan
-    ? framePlan.stopBefore
-    : currentMoment?.mustNotYet ?? [];
+  const mustNotShow =
+    removeEmptyValues([
+      ...(
+        shot?.mustNotShow ??
+        []
+      ),
 
-const mustNotShow =
-  removeEmptyValues([
-    ...(shot?.mustNotShow ?? []),
-
-    ...mustNotYet.map(
-      (futureEvent) =>
-        `Future event: ${futureEvent}`
-    ),
-  ]);
-
-  
+      ...mustNotYet.map(
+        (futureEvent) =>
+          `Future event: ${futureEvent}`
+      ),
+    ]);
 
   return {
     currentShot:
       shot?.shot ?? scene,
 
     currentEvent,
+
     currentBeat: {
-  title: currentEvent,
+      title:
+        currentEvent,
 
-  description:
-    `Freeze the exact instant: ${eventDescription}`,
+      description:
+        `Freeze the exact instant: ${eventDescription}`,
 
-  stopBefore: [
-    "Any movement toward the next moment",
-    "Any physical contact before it actually happens",
-    "Any action that belongs to the following scene",
-  ],
-},
+      stopBefore: [
+        "Any movement toward the next moment",
+        "Any physical contact before it actually happens",
+        "Any action that belongs to the following scene",
+      ],
+    },
 
     intent:
       `Observe only the current witnessed moment faithfully: ${eventDescription}`,
 
     priority: [
-  "current witnessed moment",
-  "must show facts",
-  "temporal fidelity",
-  "scene fidelity",
-  "impossible observations",
-  "current action",
-  "current emotion",
-],
+      "current witnessed moment",
+      "must show facts",
+      "temporal fidelity",
+      "scene fidelity",
+      "impossible observations",
+      "current action",
+      "current emotion",
+    ],
 
     subject:
       planSubject({
         mustShow,
-        eventTitle: currentEvent,
+        eventTitle:
+          currentEvent,
+        witnessState,
       }),
 
     action:
       planAction({
-        eventTitle: currentEvent,
+        eventTitle:
+          currentEvent,
+
         eventDescription,
       }),
 
@@ -254,27 +306,38 @@ const mustNotShow =
       planCamera({
         mustShow,
         mustNotShow,
-        eventTitle: currentEvent,
+
+        eventTitle:
+          currentEvent,
+
         eventDescription,
       }),
 
     timing: {
-      moment: eventDescription,
+      moment:
+        eventDescription,
     },
 
     mustShow,
 
     mustNotShow,
 
-    forbidden: planForbidden({
-  extraRules: [
-    ...(framePlan
-      ? [framePlan.temporalInstruction]
-      : []),
-  ],
-}),
+    forbidden:
+      planForbidden({
+        extraRules: [
+          ...(
+            framePlan
+              ? [
+                  framePlan
+                    .temporalInstruction,
+                ]
+              : []
+          ),
+        ],
+      }),
 
+    visualPriorConflicts,
 
-aiPriorOverride,
+    witnessState,
   };
 }

@@ -32,6 +32,10 @@ type BuildVisualPriorConflictsInput = {
   environmentBible?: unknown;
 
   sceneBible?: unknown;
+
+  sourceStartIndex?: number;
+
+  sourceEndIndex?: number;
 };
 
 type UnknownRecord =
@@ -106,7 +110,9 @@ function getCharacters(
 }
 
 function getScenes(
-  sceneBible: unknown
+  sceneBible: unknown,
+  sourceStartIndex?: number,
+  sourceEndIndex?: number
 ): UnknownRecord[] {
   if (!isRecord(sceneBible)) {
     return [];
@@ -120,8 +126,29 @@ function getScenes(
     return [];
   }
 
-  return sceneBible.scenes.filter(
-    isRecord
+  const scenes =
+    sceneBible.scenes.filter(
+      isRecord
+    );
+
+  if (
+    typeof sourceStartIndex !== "number" ||
+    !Number.isInteger(sourceStartIndex) ||
+    sourceStartIndex < 0
+  ) {
+    return scenes;
+  }
+
+  const end =
+    typeof sourceEndIndex === "number" &&
+    Number.isInteger(sourceEndIndex) &&
+    sourceEndIndex >= sourceStartIndex
+      ? sourceEndIndex
+      : sourceStartIndex;
+
+  return scenes.slice(
+    sourceStartIndex,
+    end + 1
   );
 }
 
@@ -419,11 +446,15 @@ function buildBodyVisibilityConflict(
   sceneの文脈に対する一般的な演出抑制として扱う。
 */
 function buildSceneStyleConflicts(
-  sceneBible: unknown
+  sceneBible: unknown,
+  sourceStartIndex?: number,
+  sourceEndIndex?: number
 ): VisualPriorConflict[] {
   const scenes =
     getScenes(
-      sceneBible
+      sceneBible,
+      sourceStartIndex,
+      sourceEndIndex
     );
 
   if (
@@ -440,34 +471,57 @@ function buildSceneStyleConflicts(
   const conflicts:
     VisualPriorConflict[] = [];
 
-  const containsDreamContext =
-    sceneText.includes("夢");
+  const normalizedSceneText =
+    sceneText.toLowerCase();
 
-  if (containsDreamContext) {
+  const styleContextTokens = [
+    "夢",
+    "dream",
+    "記憶",
+    "memory",
+    "回想",
+    "象徴",
+    "symbolic",
+    "symbol",
+    "幻想",
+    "fantasy",
+    "幻覚",
+    "vision",
+  ];
+
+  const containsStyleContext =
+    styleContextTokens.some(
+      (token) =>
+        normalizedSceneText.includes(
+          token
+        )
+    );
+
+  if (containsStyleContext) {
     addConflict(
       conflicts,
       {
         id:
-          "scene-dream-stereotype",
+          "scene-style-context-stereotype",
 
         source:
           "scene",
 
         subject:
-          "scene style",
+          "scene style context",
 
         confirmedFact:
-          "The event is identified as a dream.",
+          "A style-biased context marker (dream, memory, symbolic, or related wording) is present in scene testimony.",
 
         likelyPrior:
-          "The image model may add stereotypical dream or fantasy styling.",
+          "The image model may add stylized fantasy, memory haze, symbolism, or surreal rendering that was not witnessed.",
 
         override: [
-          "Do not add fantasy glow merely because the event is a dream.",
+          "Do not add fantasy glow, memory haze, symbolic effects, or surreal color grading merely from contextual labels.",
 
-          "Do not add magical particles, mist, aura, dream haze, symbolic light, or surreal color grading unless explicitly witnessed.",
+          "Do not add magical particles, mist, aura, symbolic light, montage texture, or abstract overlays unless explicitly witnessed.",
 
-          "Dream context must not replace the confirmed realistic visual appearance of the scene.",
+          "Context words such as dream, memory, or symbolic must not replace confirmed witnessed visual facts.",
         ],
       }
     );
@@ -477,15 +531,67 @@ function buildSceneStyleConflicts(
 }
 
 /*
+  未確認情報を画像モデルが補完して
+  既知事実より目立たせることを防ぐ。
+*/
+function buildUnknownDetailConflict(
+  characterBible: unknown,
+  environmentBible: unknown,
+  sceneBible: unknown
+): VisualPriorConflict | null {
+  const hasAnyWitnessInput =
+    JSON.stringify([
+      characterBible,
+      environmentBible,
+      sceneBible,
+    ]).length > 6;
+
+  if (!hasAnyWitnessInput) {
+    return null;
+  }
+
+  return {
+    id:
+      "global-unknown-detail-completion",
+
+    source:
+      "global",
+
+    subject:
+      "unknown details",
+
+    confirmedFact:
+      "Only confirmed witness facts are renderable constraints. Unknown details remain unknown.",
+
+    likelyPrior:
+      "The image model may auto-complete unknown details with statistically common defaults.",
+
+    override: [
+      "Do not auto-complete unknown details with stereotypical defaults.",
+
+      "Do not convert missing witness information into concrete visual claims.",
+
+      "If a detail is unconfirmed, keep it visually non-dominant and non-committal.",
+
+      "Do not promote inferred background objects, style motifs, or character attributes above confirmed facts.",
+    ],
+  };
+}
+
+/*
   Scene BibleのmustPreserveを、
   通常化禁止として保持する。
 */
 function buildSceneConstraintConflicts(
-  sceneBible: unknown
+  sceneBible: unknown,
+  sourceStartIndex?: number,
+  sourceEndIndex?: number
 ): VisualPriorConflict[] {
   const scenes =
     getScenes(
-      sceneBible
+      sceneBible,
+      sourceStartIndex,
+      sourceEndIndex
     );
 
   const conflicts:
@@ -595,6 +701,8 @@ export function buildVisualPriorConflicts({
   characterBible,
   environmentBible,
   sceneBible,
+  sourceStartIndex,
+  sourceEndIndex,
 }: BuildVisualPriorConflictsInput): VisualPriorConflictPlan {
   const conflicts:
     VisualPriorConflict[] = [];
@@ -650,7 +758,9 @@ export function buildVisualPriorConflicts({
   for (
     const conflict of
     buildSceneStyleConflicts(
-      sceneBible
+      sceneBible,
+      sourceStartIndex,
+      sourceEndIndex
     )
   ) {
     addConflict(
@@ -662,7 +772,9 @@ export function buildVisualPriorConflicts({
   for (
     const conflict of
     buildSceneConstraintConflicts(
-      sceneBible
+      sceneBible,
+      sourceStartIndex,
+      sourceEndIndex
     )
   ) {
     addConflict(
@@ -680,6 +792,20 @@ export function buildVisualPriorConflicts({
     addConflict(
       conflicts,
       conflict
+    );
+  }
+
+  const unknownDetailConflict =
+    buildUnknownDetailConflict(
+      characterBible,
+      environmentBible,
+      sceneBible
+    );
+
+  if (unknownDetailConflict) {
+    addConflict(
+      conflicts,
+      unknownDetailConflict
     );
   }
 
